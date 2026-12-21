@@ -1,0 +1,2190 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Beginner-friendly Windows & Linux red team / blue team command reference">
+      
+      
+      
+      
+        <link rel="prev" href="../hyper-v/">
+      
+      
+        <link rel="next" href="../vmware/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>VirtualBox - Cybersecurity Command Notes</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#oracle-virtualbox" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Cybersecurity Command Notes" class="md-header__button md-logo" aria-label="Cybersecurity Command Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Cybersecurity Command Notes
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              VirtualBox
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../network-tools/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Network Tools
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../windows-red-team/" class="md-tabs__link">
+          
+  
+  
+  Windows
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../linux-red-team/" class="md-tabs__link">
+          
+  
+  
+  Linux
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../hyper-v/" class="md-tabs__link">
+          
+  
+  
+  Virtualization & Labs
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Cybersecurity Command Notes" class="md-nav__button md-logo" aria-label="Cybersecurity Command Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Cybersecurity Command Notes
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Windows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../windows-red-team/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Red Team
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../windows-blue-team/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blue Team
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Linux
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../linux-red-team/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Red Team
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../linux-blue-team/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blue Team
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Virtualization & Labs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Virtualization & Labs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hyper-v/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hyper-V
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VirtualBox
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VirtualBox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-installing-and-checking-virtualbox" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Installing and checking VirtualBox
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Installing and checking VirtualBox">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#install-and-verify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install and verify
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#extension-pack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extension Pack
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-creating-a-vm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Creating a VM
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Creating a VM">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vboxmanage-createvm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VBoxManage createvm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vboxmanage-modifyvm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VBoxManage modifyvm
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-virtual-disks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Virtual disks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Virtual disks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vboxmanage-createhd-createmedium" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VBoxManage createhd / createmedium
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vboxmanage-storagectl-and-storageattach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VBoxManage storagectl and storageattach
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#attaching-an-iso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attaching an ISO
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-networking-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Networking modes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Networking modes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NAT
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bridged" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bridged
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#internal-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Internal Network
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#host-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Host-only
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nat-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NAT Network
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-snapshots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Snapshots
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Snapshots">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vboxmanage-snapshot-take" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VBoxManage snapshot take
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vboxmanage-snapshot-restore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VBoxManage snapshot restore
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vboxmanage-snapshot-delete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VBoxManage snapshot delete
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-starting-and-stopping-vms-headless" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Starting and stopping VMs headless
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Starting and stopping VMs headless">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vboxmanage-startvm-type-headless" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VBoxManage startvm --type headless
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vboxmanage-controlvm-poweroff-acpipowerbutton" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VBoxManage controlvm poweroff / acpipowerbutton
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-shared-folders-and-clipboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Shared folders and clipboard
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Shared folders and clipboard">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#shared-folders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shared folders
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-to-disable-shared-foldersclipboard-for-malware-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why to disable shared folders/clipboard for malware analysis
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-cloning-vms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Cloning VMs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Cloning VMs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vboxmanage-clonevm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VBoxManage clonevm
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-exporting-and-importing-ova-appliances" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Exporting and importing OVA appliances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Exporting and importing OVA appliances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vboxmanage-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VBoxManage export
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vboxmanage-import" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VBoxManage import
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-guest-additions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Guest Additions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Guest Additions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-they-are" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What they are
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-you-might-skip-them-on-a-victim-vm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why you might skip them on a victim VM
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-resource-and-display-tweaks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Resource and display tweaks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Resource and display tweaks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vboxmanage-modifyvm-memory-cpus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VBoxManage modifyvm --memory / --cpus
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vboxmanage-modifyvm-nested-hw-virt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VBoxManage modifyvm --nested-hw-virt
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vmware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VMware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../other-virtualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WSL2 / QEMU-KVM / Proxmox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-installing-and-checking-virtualbox" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Installing and checking VirtualBox
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Installing and checking VirtualBox">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#install-and-verify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install and verify
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#extension-pack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extension Pack
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-creating-a-vm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Creating a VM
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Creating a VM">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vboxmanage-createvm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VBoxManage createvm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vboxmanage-modifyvm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VBoxManage modifyvm
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-virtual-disks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Virtual disks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Virtual disks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vboxmanage-createhd-createmedium" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VBoxManage createhd / createmedium
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vboxmanage-storagectl-and-storageattach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VBoxManage storagectl and storageattach
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#attaching-an-iso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attaching an ISO
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-networking-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Networking modes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Networking modes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NAT
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bridged" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bridged
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#internal-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Internal Network
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#host-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Host-only
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nat-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NAT Network
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-snapshots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Snapshots
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Snapshots">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vboxmanage-snapshot-take" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VBoxManage snapshot take
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vboxmanage-snapshot-restore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VBoxManage snapshot restore
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vboxmanage-snapshot-delete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VBoxManage snapshot delete
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-starting-and-stopping-vms-headless" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Starting and stopping VMs headless
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Starting and stopping VMs headless">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vboxmanage-startvm-type-headless" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VBoxManage startvm --type headless
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vboxmanage-controlvm-poweroff-acpipowerbutton" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VBoxManage controlvm poweroff / acpipowerbutton
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-shared-folders-and-clipboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Shared folders and clipboard
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Shared folders and clipboard">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#shared-folders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shared folders
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-to-disable-shared-foldersclipboard-for-malware-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why to disable shared folders/clipboard for malware analysis
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-cloning-vms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Cloning VMs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Cloning VMs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vboxmanage-clonevm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VBoxManage clonevm
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-exporting-and-importing-ova-appliances" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Exporting and importing OVA appliances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Exporting and importing OVA appliances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vboxmanage-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VBoxManage export
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vboxmanage-import" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VBoxManage import
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-guest-additions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Guest Additions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Guest Additions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-they-are" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What they are
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-you-might-skip-them-on-a-victim-vm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why you might skip them on a victim VM
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-resource-and-display-tweaks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Resource and display tweaks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Resource and display tweaks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vboxmanage-modifyvm-memory-cpus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VBoxManage modifyvm --memory / --cpus
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vboxmanage-modifyvm-nested-hw-virt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VBoxManage modifyvm --nested-hw-virt
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="oracle-virtualbox">Oracle VirtualBox<a class="headerlink" href="#oracle-virtualbox" title="Permanent link">&para;</a></h1>
+<p>Every security practitioner needs a home lab, and VirtualBox is the free, cross-platform option that
+runs the same way on Windows, Linux, and macOS. Its <code>VBoxManage</code> CLI makes labs scriptable and
+reproducible, which matters when you need to spin up disposable attacker/victim pairs, malware
+analysis sandboxes, or a VulnHub box over and over.</p>
+<blockquote>
+<p>Run malware/exploits only in isolated VMs with networking disabled or host-only, never bridged to
+a production network without explicit authorization.</p>
+</blockquote>
+<p>Interface used below: <strong><code>VBoxManage</code></strong> (cross-platform CLI). VirtualBox Manager GUI equivalents are
+noted where useful.</p>
+<hr />
+<h2 id="1-installing-and-checking-virtualbox">1. Installing and checking VirtualBox<a class="headerlink" href="#1-installing-and-checking-virtualbox" title="Permanent link">&para;</a></h2>
+<h3 id="install-and-verify">Install and verify<a class="headerlink" href="#install-and-verify" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Confirms VirtualBox and its version are installed and working.</li>
+<li><strong>Use case:</strong> First check after install, and when troubleshooting a feature that depends on a
+  specific version.</li>
+<li><strong>Example:</strong> <code>VBoxManage --version</code></li>
+<li><strong>Explain:</strong> Returns the installed VirtualBox version string (e.g. <code>7.0.18r162988</code>). Mismatches
+  between this and an installed Extension Pack version are a common source of errors.</li>
+</ul>
+<h3 id="extension-pack">Extension Pack<a class="headerlink" href="#extension-pack" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Adds USB 2.0/3.0 support, RDP, PXE boot for Intel NICs, and disk encryption.</li>
+<li><strong>Use case:</strong> Needed if a lab VM requires USB passthrough or you want to RDP into a headless VM.</li>
+<li><strong>Example:</strong> <code>VBoxManage list extpacks</code></li>
+<li><strong>Explain:</strong> Lists installed extension packs and their versions. Install with
+  <code>VBoxManage extpack install &lt;file&gt;.vbox-extpack</code>; the version must match your VirtualBox version
+  exactly.</li>
+</ul>
+<hr />
+<h2 id="2-creating-a-vm">2. Creating a VM<a class="headerlink" href="#2-creating-a-vm" title="Permanent link">&para;</a></h2>
+<h3 id="vboxmanage-createvm"><code>VBoxManage createvm</code><a class="headerlink" href="#vboxmanage-createvm" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Creates a new VM definition and registers it.</li>
+<li><strong>Example:</strong> <code>VBoxManage createvm --name "Victim-Win10" --ostype "Windows10_64" --register</code></li>
+<li><strong>Explain:</strong> <code>--ostype</code> picks sane defaults for the guest OS (run <code>VBoxManage list ostypes</code> to see
+  valid values). <code>--register</code> makes the VM visible in VirtualBox Manager immediately.</li>
+</ul>
+<h3 id="vboxmanage-modifyvm"><code>VBoxManage modifyvm</code><a class="headerlink" href="#vboxmanage-modifyvm" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Changes VM settings such as memory and CPU count.</li>
+<li><strong>Example:</strong> <code>VBoxManage modifyvm "Victim-Win10" --memory 4096 --cpus 2 --ioapic on</code></li>
+<li><strong>Explain:</strong> <code>--memory</code> is in MB. <code>--cpus</code> sets virtual CPU count. <code>--ioapic on</code> is required for
+  multi-core guests and most 64-bit OSes to boot correctly.</li>
+</ul>
+<hr />
+<h2 id="3-virtual-disks">3. Virtual disks<a class="headerlink" href="#3-virtual-disks" title="Permanent link">&para;</a></h2>
+<h3 id="vboxmanage-createhd-createmedium"><code>VBoxManage createhd</code> / <code>createmedium</code><a class="headerlink" href="#vboxmanage-createhd-createmedium" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Creates a new virtual disk image.</li>
+<li><strong>Example:</strong> <code>VBoxManage createmedium disk --filename "D:\Labs\Victim-Win10.vdi" --size 61440 --format VDI</code></li>
+<li><strong>Explain:</strong> <code>--size</code> is in MB (61440 MB = 60 GB). <code>createhd</code> is the older alias for the same
+  operation; <code>createmedium</code> is the current, more general command.</li>
+</ul>
+<h3 id="vboxmanage-storagectl-and-storageattach"><code>VBoxManage storagectl</code> and <code>storageattach</code><a class="headerlink" href="#vboxmanage-storagectl-and-storageattach" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Adds a storage controller to the VM, then attaches a disk or ISO to it.</li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>VBoxManage storagectl "Victim-Win10" --name "SATA Controller" --add sata --controller IntelAhci
+VBoxManage storageattach "Victim-Win10" --storagectl "SATA Controller" --port 0 --device 0 --type hdd --medium "D:\Labs\Victim-Win10.vdi"
+</code></pre></div></li>
+<li><strong>Explain:</strong> A VM needs a controller before anything can be attached to it. <code>--port</code>/<code>--device</code>
+  identify the slot on the controller; <code>--type hdd</code> attaches a disk versus <code>--type dvddrive</code> for optical
+  media.</li>
+</ul>
+<h3 id="attaching-an-iso">Attaching an ISO<a class="headerlink" href="#attaching-an-iso" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Mounts an installer ISO to a virtual optical drive.</li>
+<li><strong>Example:</strong> <code>VBoxManage storageattach "Victim-Win10" --storagectl "SATA Controller" --port 1 --device 0 --type dvddrive --medium "D:\ISOs\Win10_22H2.iso"</code></li>
+<li><strong>Explain:</strong> Use a separate port from the hard disk. Unmount later with <code>--medium emptydrive</code>.</li>
+</ul>
+<hr />
+<h2 id="4-networking-modes">4. Networking modes<a class="headerlink" href="#4-networking-modes" title="Permanent link">&para;</a></h2>
+<p>This is the most important section for lab isolation — choosing the wrong mode can let malware or
+exploit traffic reach your real network.</p>
+<h3 id="nat"><code>NAT</code><a class="headerlink" href="#nat" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Gives the VM outbound internet access through the host, with no inbound access
+  and no visibility to other devices on your LAN.</li>
+<li><strong>Use case:</strong> A VM that needs to download tools or updates but should not be directly reachable, and
+  does not need to talk to another lab VM.</li>
+<li><strong>Example:</strong> <code>VBoxManage modifyvm "Attacker-Kali" --nic1 nat</code></li>
+<li><strong>Explain:</strong> Simple and safe for single-VM internet access, but two VMs each on their own NAT cannot
+  see each other — not suitable for an attacker/victim pair that needs to interact.</li>
+</ul>
+<h3 id="bridged"><code>Bridged</code><a class="headerlink" href="#bridged" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Puts the VM directly on your physical network as if it were another real device
+  with its own IP.</li>
+<li><strong>Use case:</strong> Rarely appropriate for offensive testing labs. Avoid for anything running malware or
+  exploit code.</li>
+<li><strong>Example:</strong> <code>VBoxManage modifyvm "Victim-Win10" --nic1 bridged --bridgeadapter1 "Ethernet"</code></li>
+<li><strong>Explain:</strong> Traffic from the VM is indistinguishable from traffic from your real machine on the
+  LAN — this is the mode most likely to cause real-world harm if a lab VM is compromised or hostile.</li>
+</ul>
+<h3 id="internal-network"><code>Internal Network</code><a class="headerlink" href="#internal-network" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Connects VMs to each other on a private virtual network with no path to the host
+  or the internet.</li>
+<li><strong>Use case:</strong> The standard choice for an attacker/victim pair in a malware or exploit lab.</li>
+<li><strong>Example:</strong> <code>VBoxManage modifyvm "Attacker-Kali" --nic1 intnet --intnet1 "lab-net"</code> and
+  <code>VBoxManage modifyvm "Victim-Win10" --nic1 intnet --intnet1 "lab-net"</code></li>
+<li><strong>Explain:</strong> Both VMs must use the same <code>--intnet1</code> name to see each other. Nothing outside the
+  named internal network — not the host, not the internet — can reach either VM.</li>
+</ul>
+<h3 id="host-only"><code>Host-only</code><a class="headerlink" href="#host-only" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Connects VMs to each other <em>and</em> to the host, but not to the internet or physical
+  LAN.</li>
+<li><strong>Use case:</strong> Similar isolation to Internal Network, but useful when you need the host to reach the
+  lab (e.g. to serve files, run a listener, or manage VMs via SSH/WinRM from the host).</li>
+<li><strong>Example:</strong> <code>VBoxManage modifyvm "Victim-Win10" --nic1 hostonly --hostonlyadapter1 vboxnet0</code></li>
+<li><strong>Explain:</strong> Create the host-only adapter first with <code>VBoxManage hostonlyif create</code>. Remember the
+  host now has a path into the lab network, which is a small trade-off against pure isolation.</li>
+</ul>
+<h3 id="nat-network"><code>NAT Network</code><a class="headerlink" href="#nat-network" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Like NAT, but allows multiple VMs on the same NAT network to see each other while
+  still sharing one outbound internet path.</li>
+<li><strong>Use case:</strong> A multi-VM lab that needs both internet access and inter-VM communication — accept
+  that this gives every VM an outbound path, which is undesirable for live malware.</li>
+<li><strong>Example:</strong> <code>VBoxManage natnetwork add --netname "LabNatNet" --network "10.10.10.0/24" --enable</code> then
+  <code>VBoxManage modifyvm "Victim-Win10" --nic1 natnetwork --nat-network1 "LabNatNet"</code></li>
+<li><strong>Explain:</strong> For a safe attacker/victim pair, prefer <strong>Internal Network</strong> or <strong>Host-only</strong> — only
+  reach for NAT or NAT Network when the lab genuinely needs internet access, and understand that
+  choice removes the air gap.</li>
+</ul>
+<hr />
+<h2 id="5-snapshots">5. Snapshots<a class="headerlink" href="#5-snapshots" title="Permanent link">&para;</a></h2>
+<h3 id="vboxmanage-snapshot-take"><code>VBoxManage snapshot take</code><a class="headerlink" href="#vboxmanage-snapshot-take" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Captures a point-in-time snapshot of a VM's disk and state.</li>
+<li><strong>Use case:</strong> Take a snapshot of a clean victim VM before detonating malware so it can be reverted
+  instantly instead of rebuilt.</li>
+<li><strong>Example:</strong> <code>VBoxManage snapshot "Victim-Win10" take "Clean-Baseline"</code></li>
+<li><strong>Explain:</strong> Essential for malware analysis — never trust a VM to be clean after running a sample;
+  always revert to a known-good snapshot instead.</li>
+</ul>
+<h3 id="vboxmanage-snapshot-restore"><code>VBoxManage snapshot restore</code><a class="headerlink" href="#vboxmanage-snapshot-restore" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Reverts the VM to a named snapshot.</li>
+<li><strong>Example:</strong> <code>VBoxManage snapshot "Victim-Win10" restore "Clean-Baseline"</code></li>
+<li><strong>Explain:</strong> The VM must be powered off first. Everything that happened since the snapshot is
+  discarded.</li>
+</ul>
+<h3 id="vboxmanage-snapshot-delete"><code>VBoxManage snapshot delete</code><a class="headerlink" href="#vboxmanage-snapshot-delete" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Removes a snapshot (merging its disk changes into the parent).</li>
+<li><strong>Example:</strong> <code>VBoxManage snapshot "Victim-Win10" delete "Old-Snapshot"</code></li>
+<li><strong>Explain:</strong> Use to clean up old snapshots and reclaim disk space once they're no longer needed.</li>
+</ul>
+<hr />
+<h2 id="6-starting-and-stopping-vms-headless">6. Starting and stopping VMs headless<a class="headerlink" href="#6-starting-and-stopping-vms-headless" title="Permanent link">&para;</a></h2>
+<h3 id="vboxmanage-startvm-type-headless"><code>VBoxManage startvm --type headless</code><a class="headerlink" href="#vboxmanage-startvm-type-headless" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Starts a VM without opening a GUI window.</li>
+<li><strong>Use case:</strong> Running lab VMs on a server or in the background without the VirtualBox display
+  console, useful for scripted or automated labs.</li>
+<li><strong>Example:</strong> <code>VBoxManage startvm "Victim-Win10" --type headless</code></li>
+<li><strong>Explain:</strong> Connect later with the VirtualBox Remote Display Protocol (VRDP) if you need a console,
+  or manage the VM purely through <code>VBoxManage</code> and SSH/RDP into the guest.</li>
+</ul>
+<h3 id="vboxmanage-controlvm-poweroff-acpipowerbutton"><code>VBoxManage controlvm poweroff</code> / <code>acpipowerbutton</code><a class="headerlink" href="#vboxmanage-controlvm-poweroff-acpipowerbutton" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Stops a running VM.</li>
+<li><strong>Example:</strong> <code>VBoxManage controlvm "Victim-Win10" poweroff</code> or <code>VBoxManage controlvm "Victim-Win10" acpipowerbutton</code></li>
+<li><strong>Explain:</strong> <code>poweroff</code> is a hard cut (like pulling the plug) — use when malware has hung the guest.
+  <code>acpipowerbutton</code> sends a graceful shutdown signal the guest OS can respond to, preferable for a
+  clean state before taking a snapshot.</li>
+</ul>
+<hr />
+<h2 id="7-shared-folders-and-clipboard">7. Shared folders and clipboard<a class="headerlink" href="#7-shared-folders-and-clipboard" title="Permanent link">&para;</a></h2>
+<h3 id="shared-folders">Shared folders<a class="headerlink" href="#shared-folders" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Exposes a folder on the host as a mounted drive inside the guest.</li>
+<li><strong>Use case:</strong> Convenient for moving tools or samples in and out of a VM during normal lab setup.</li>
+<li><strong>Example:</strong> <code>VBoxManage sharedfolder add "Victim-Win10" --name "LabTools" --hostpath "D:\Labs\Tools" --readonly</code></li>
+<li><strong>Explain:</strong> <code>--readonly</code> prevents the guest from writing back to the host folder, which matters when
+  the guest may be compromised.</li>
+</ul>
+<h3 id="why-to-disable-shared-foldersclipboard-for-malware-analysis">Why to disable shared folders/clipboard for malware analysis<a class="headerlink" href="#why-to-disable-shared-foldersclipboard-for-malware-analysis" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Shared folders and clipboard sharing create a data path between a potentially
+  hostile guest and the host filesystem/clipboard.</li>
+<li><strong>Use case:</strong> For a malware analysis VM, disable both to remove an easy escape or exfiltration
+  channel.</li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>VBoxManage sharedfolder remove "Victim-Win10" --name "LabTools"
+VBoxManage modifyvm "Victim-Win10" --clipboard-mode disabled --draganddrop disabled
+</code></pre></div></li>
+<li><strong>Explain:</strong> Malware or an attacker inside the guest could otherwise write files directly to the
+  host's filesystem through a shared folder, or exfiltrate data via clipboard contents. Treat these
+  features as conveniences for benign labs only, not for anything running live malicious code.</li>
+</ul>
+<hr />
+<h2 id="8-cloning-vms">8. Cloning VMs<a class="headerlink" href="#8-cloning-vms" title="Permanent link">&para;</a></h2>
+<h3 id="vboxmanage-clonevm"><code>VBoxManage clonevm</code><a class="headerlink" href="#vboxmanage-clonevm" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Duplicates an existing VM.</li>
+<li><strong>Use case:</strong> Fast way to spin up disposable lab machines from a known-good base image.</li>
+<li><strong>Example:</strong> <code>VBoxManage clonevm "Victim-Win10-Base" --name "Victim-Win10-Disposable1" --register</code></li>
+<li><strong>Explain:</strong> By default this is a <strong>full clone</strong> (independent copy of all disks). Add <code>--options link</code>
+  for a <strong>linked clone</strong>, which reuses the base image's disk and stores only the differences — much
+  faster to create and uses far less disk space, ideal for throwaway malware detonation VMs you'll
+  discard after one run.</li>
+</ul>
+<hr />
+<h2 id="9-exporting-and-importing-ova-appliances">9. Exporting and importing OVA appliances<a class="headerlink" href="#9-exporting-and-importing-ova-appliances" title="Permanent link">&para;</a></h2>
+<h3 id="vboxmanage-export"><code>VBoxManage export</code><a class="headerlink" href="#vboxmanage-export" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Packages a VM into a portable OVA/OVF appliance file.</li>
+<li><strong>Use case:</strong> Distributing a prebuilt lab VM to teammates or the community.</li>
+<li><strong>Example:</strong> <code>VBoxManage export "Victim-Win10" --output "D:\Labs\Victim-Win10.ova"</code></li>
+<li><strong>Explain:</strong> The resulting <code>.ova</code> file bundles the disk and configuration into one archive that any
+  VirtualBox (or compatible hypervisor) install can import.</li>
+</ul>
+<h3 id="vboxmanage-import"><code>VBoxManage import</code><a class="headerlink" href="#vboxmanage-import" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Imports a VM from an OVA/OVF appliance file.</li>
+<li><strong>Use case:</strong> Standing up a prebuilt vulnerable VM, such as one downloaded from VulnHub, for
+  practice.</li>
+<li><strong>Example:</strong> <code>VBoxManage import "D:\Downloads\VulnVM.ova"</code></li>
+<li><strong>Explain:</strong> Always verify the download source and checksum before importing an appliance from the
+  internet, and keep it on an Internal or Host-only network until you've assessed it — a vulnerable VM
+  from an untrusted source should be treated with the same caution as unknown malware.</li>
+</ul>
+<hr />
+<h2 id="10-guest-additions">10. Guest Additions<a class="headerlink" href="#10-guest-additions" title="Permanent link">&para;</a></h2>
+<h3 id="what-they-are">What they are<a class="headerlink" href="#what-they-are" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> A set of drivers and utilities installed inside the guest OS that improve
+  performance (better graphics, mouse integration) and enable shared folders, clipboard, and
+  time sync.</li>
+<li><strong>Use case:</strong> Generally helpful for day-to-day convenience in a lab VM you administer yourself.</li>
+<li><strong>Example:</strong> Mount with <code>VBoxManage storageattach "VM" --storagectl "SATA Controller" --port 2 --device 0 --type dvddrive --medium additions</code></li>
+<li><strong>Explain:</strong> <code>--medium additions</code> mounts VirtualBox's built-in Guest Additions ISO without needing to
+  download it separately.</li>
+</ul>
+<h3 id="why-you-might-skip-them-on-a-victim-vm">Why you might skip them on a victim VM<a class="headerlink" href="#why-you-might-skip-them-on-a-victim-vm" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Installing Guest Additions adds extra drivers, services, and (if enabled) data
+  channels like shared folders and clipboard inside the guest.</li>
+<li><strong>Use case:</strong> For pure isolation testing — e.g. a victim VM used purely to detonate malware and
+  observe behavior — skipping Guest Additions keeps the guest closer to a stock, unmodified system and
+  avoids adding any extra software surface or host-interaction channel.</li>
+<li><strong>Explain:</strong> A real-world victim machine wouldn't have Guest Additions installed either, so omitting
+  them also makes the analysis environment more representative of what the malware would encounter in
+  the wild.</li>
+</ul>
+<hr />
+<h2 id="11-resource-and-display-tweaks">11. Resource and display tweaks<a class="headerlink" href="#11-resource-and-display-tweaks" title="Permanent link">&para;</a></h2>
+<h3 id="vboxmanage-modifyvm-memory-cpus"><code>VBoxManage modifyvm --memory</code> / <code>--cpus</code><a class="headerlink" href="#vboxmanage-modifyvm-memory-cpus" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Sets RAM (MB) and virtual CPU count for a VM.</li>
+<li><strong>Example:</strong> <code>VBoxManage modifyvm "Victim-Win10" --memory 4096 --cpus 2</code></li>
+<li><strong>Explain:</strong> Balance against how many VMs you intend to run simultaneously on the host — a laptop
+  running an attacker and victim VM at once should keep both modest.</li>
+</ul>
+<h3 id="vboxmanage-modifyvm-nested-hw-virt"><code>VBoxManage modifyvm --nested-hw-virt</code><a class="headerlink" href="#vboxmanage-modifyvm-nested-hw-virt" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Enables nested virtualization, letting the guest run its own hypervisor.</li>
+<li><strong>Use case:</strong> Running a nested Kali/VirtualBox instance inside a VirtualBox VM, or testing
+  hypervisor-aware malware.</li>
+<li><strong>Example:</strong> <code>VBoxManage modifyvm "Attacker-Kali" --nested-hw-virt on</code></li>
+<li><strong>Explain:</strong> Requires a host CPU that supports nested virtualization extensions (most modern Intel
+  VT-x/AMD-V CPUs do) and the VM must be powered off to change this setting.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.top", "navigation.instant", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

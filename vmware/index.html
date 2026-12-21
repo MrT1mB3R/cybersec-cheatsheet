@@ -1,0 +1,1853 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Beginner-friendly Windows & Linux red team / blue team command reference">
+      
+      
+      
+      
+        <link rel="prev" href="../virtualbox/">
+      
+      
+        <link rel="next" href="../docker/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>VMware - Cybersecurity Command Notes</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#vmware-for-security-home-labs" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Cybersecurity Command Notes" class="md-header__button md-logo" aria-label="Cybersecurity Command Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Cybersecurity Command Notes
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              VMware
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../network-tools/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Network Tools
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../windows-red-team/" class="md-tabs__link">
+          
+  
+  
+  Windows
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../linux-red-team/" class="md-tabs__link">
+          
+  
+  
+  Linux
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../hyper-v/" class="md-tabs__link">
+          
+  
+  
+  Virtualization & Labs
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Cybersecurity Command Notes" class="md-nav__button md-logo" aria-label="Cybersecurity Command Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Cybersecurity Command Notes
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Windows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../windows-red-team/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Red Team
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../windows-blue-team/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blue Team
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Linux
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../linux-red-team/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Red Team
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../linux-blue-team/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blue Team
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Virtualization & Labs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Virtualization & Labs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hyper-v/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hyper-V
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../virtualbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VirtualBox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VMware
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VMware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-workstation-vs-player-vs-esxivsphere" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Workstation vs Player vs ESXi/vSphere
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Workstation vs Player vs ESXi/vSphere">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#choosing-a-hypervisor-tier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing a hypervisor tier
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-creating-and-controlling-vms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Creating and controlling VMs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Creating and controlling VMs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#new-virtual-machine-wizard-workstation-gui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New Virtual Machine Wizard (Workstation GUI)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vmrun-start-vmrun-stop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vmrun start / vmrun stop
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vmrun-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vmrun list
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-virtual-disks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Virtual disks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Virtual disks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vmdk-basics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .vmdk basics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vmware-vdiskmanager-resizing-a-disk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vmware-vdiskmanager — resizing a disk
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#thin-vs-thick-provisioning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thin vs thick provisioning
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-networking-modes-lab-isolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Networking modes (lab isolation)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Networking modes (lab isolation)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bridged-nat-host-only-and-custom-networks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bridged, NAT, Host-only, and Custom networks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-snapshots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Snapshots
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Snapshots">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gui-take-snapshot-revert-to-snapshot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GUI: Take Snapshot / Revert to Snapshot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vmrun-snapshot-vmrun-reverttosnapshot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vmrun snapshot / vmrun revertToSnapshot
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-shared-folders-and-drag-and-drop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Shared folders and drag-and-drop
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Shared folders and drag-and-drop">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#disabling-shared-folders-drag-and-drop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Disabling shared folders / drag-and-drop
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-esxi-basics-for-a-more-advanced-home-lab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. ESXi basics for a more advanced home lab
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. ESXi basics for a more advanced home lab">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-esxi-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What ESXi is
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#esxcli-basics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        esxcli basics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#creating-a-vm-via-the-esxi-web-client" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creating a VM via the ESXi web client
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#port-groups-and-vswitches-for-isolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Port groups and vSwitches for isolation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-ovfova-import-and-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. OVF/OVA import and export
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. OVF/OVA import and export">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ovftool-importing-a-prebuilt-vulnerable-vm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ovftool — importing a prebuilt vulnerable VM
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-nested-virtualization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Nested virtualization
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Nested virtualization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vhvenable-true-in-the-vmx-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vhv.enable = "TRUE" in the .vmx file
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../other-virtualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WSL2 / QEMU-KVM / Proxmox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-workstation-vs-player-vs-esxivsphere" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Workstation vs Player vs ESXi/vSphere
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Workstation vs Player vs ESXi/vSphere">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#choosing-a-hypervisor-tier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing a hypervisor tier
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-creating-and-controlling-vms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Creating and controlling VMs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Creating and controlling VMs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#new-virtual-machine-wizard-workstation-gui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New Virtual Machine Wizard (Workstation GUI)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vmrun-start-vmrun-stop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vmrun start / vmrun stop
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vmrun-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vmrun list
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-virtual-disks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Virtual disks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Virtual disks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vmdk-basics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .vmdk basics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vmware-vdiskmanager-resizing-a-disk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vmware-vdiskmanager — resizing a disk
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#thin-vs-thick-provisioning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thin vs thick provisioning
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-networking-modes-lab-isolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Networking modes (lab isolation)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Networking modes (lab isolation)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bridged-nat-host-only-and-custom-networks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bridged, NAT, Host-only, and Custom networks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-snapshots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Snapshots
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Snapshots">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gui-take-snapshot-revert-to-snapshot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GUI: Take Snapshot / Revert to Snapshot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vmrun-snapshot-vmrun-reverttosnapshot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vmrun snapshot / vmrun revertToSnapshot
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-shared-folders-and-drag-and-drop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Shared folders and drag-and-drop
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Shared folders and drag-and-drop">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#disabling-shared-folders-drag-and-drop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Disabling shared folders / drag-and-drop
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-esxi-basics-for-a-more-advanced-home-lab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. ESXi basics for a more advanced home lab
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. ESXi basics for a more advanced home lab">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-esxi-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What ESXi is
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#esxcli-basics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        esxcli basics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#creating-a-vm-via-the-esxi-web-client" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creating a VM via the ESXi web client
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#port-groups-and-vswitches-for-isolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Port groups and vSwitches for isolation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-ovfova-import-and-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. OVF/OVA import and export
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. OVF/OVA import and export">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ovftool-importing-a-prebuilt-vulnerable-vm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ovftool — importing a prebuilt vulnerable VM
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-nested-virtualization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Nested virtualization
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Nested virtualization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vhvenable-true-in-the-vmx-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vhv.enable = "TRUE" in the .vmx file
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="vmware-for-security-home-labs">VMware for Security Home Labs<a class="headerlink" href="#vmware-for-security-home-labs" title="Permanent link">&para;</a></h1>
+<p>Every security practitioner needs a home lab, and VMware's desktop and bare-metal hypervisors are
+the most common way to build one: disposable attacker/victim VMs, isolated networks, and
+point-in-time snapshots you can revert in seconds after a test goes wrong.</p>
+<blockquote>
+<p>Run malware, exploits, or untrusted VMs only on isolated networks (Host-only or an isolated
+Custom vmnet), never Bridged to a production network, without explicit authorization.</p>
+</blockquote>
+<p>Tools used below: <strong>VMware Workstation Pro/Player</strong> (GUI + <code>vmrun</code> CLI), <strong>VMware ESXi/vSphere</strong>
+(<code>esxcli</code>, web client), and <strong>ovftool</strong> for VM import/export.</p>
+<hr />
+<h2 id="1-workstation-vs-player-vs-esxivsphere">1. Workstation vs Player vs ESXi/vSphere<a class="headerlink" href="#1-workstation-vs-player-vs-esxivsphere" title="Permanent link">&para;</a></h2>
+<h3 id="choosing-a-hypervisor-tier">Choosing a hypervisor tier<a class="headerlink" href="#choosing-a-hypervisor-tier" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> VMware offers three tiers: Workstation Pro (full-featured desktop hypervisor
+  with snapshots, cloning, and multiple network editors), Workstation Player (free, simplified,
+  single-VM-focused), and ESXi/vSphere (bare-metal, type-1 hypervisor for running many VMs on
+  dedicated server hardware).</li>
+<li><strong>Use case:</strong> A home-lab security practitioner typically starts with Workstation Pro on a laptop
+  or desktop for day-to-day testing (snapshots, isolated networks, cloning a vulnerable VM before
+  attacking it), then adds ESXi on a dedicated box once the lab grows to multiple persistent VMs
+  (a domain controller, several workstations, an attack box) that need to run 24/7 without tying
+  up a personal machine.</li>
+<li><strong>Example:</strong> Workstation Pro for <code>Kali</code> + <code>Metasploitable</code> on a laptop; ESXi on an old desktop
+  repurposed as a dedicated lab server.</li>
+<li><strong>Explain:</strong> Player lacks snapshots on older versions and the advanced virtual network editor,
+  which makes true lab isolation harder — Pro or ESXi are preferred once isolation matters.</li>
+</ul>
+<hr />
+<h2 id="2-creating-and-controlling-vms">2. Creating and controlling VMs<a class="headerlink" href="#2-creating-and-controlling-vms" title="Permanent link">&para;</a></h2>
+<h3 id="new-virtual-machine-wizard-workstation-gui">New Virtual Machine Wizard (Workstation GUI)<a class="headerlink" href="#new-virtual-machine-wizard-workstation-gui" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Walks through creating a VM: guest OS type, disk size, memory, and network
+  type.</li>
+<li><strong>Use case:</strong> The normal way to build a new attacker or victim VM interactively.</li>
+<li><strong>Example:</strong> <code>File &gt; New Virtual Machine &gt; Typical &gt; point to an ISO &gt; set disk to 60GB &gt; Finish</code></li>
+<li><strong>Explain:</strong> Pick <strong>Host-only</strong> or a <strong>Custom</strong> network at creation time, not Bridged, if this VM
+  will ever touch untrusted or malicious code.</li>
+</ul>
+<h3 id="vmrun-start-vmrun-stop"><code>vmrun start</code> / <code>vmrun stop</code><a class="headerlink" href="#vmrun-start-vmrun-stop" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Starts or stops a VM from the command line, without opening the GUI.</li>
+<li><strong>Use case:</strong> Scripting a lab reset: stop every VM, revert snapshots, start them again in order.</li>
+<li><strong>Example:</strong> <code>vmrun -T ws start "C:\VMs\Kali\Kali.vmx" nogui</code></li>
+<li><strong>Explain:</strong> <code>-T ws</code> targets Workstation. <code>nogui</code> starts the VM headless. <code>stop</code> takes the same
+  <code>.vmx</code> path plus <code>hard</code> or <code>soft</code> for the shutdown method.</li>
+</ul>
+<h3 id="vmrun-list"><code>vmrun list</code><a class="headerlink" href="#vmrun-list" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Lists all currently running VMs.</li>
+<li><strong>Example:</strong> <code>vmrun list</code></li>
+<li><strong>Explain:</strong> Useful in a script to confirm a VM actually started before running the next step.</li>
+</ul>
+<hr />
+<h2 id="3-virtual-disks">3. Virtual disks<a class="headerlink" href="#3-virtual-disks" title="Permanent link">&para;</a></h2>
+<h3 id="vmdk-basics"><code>.vmdk</code> basics<a class="headerlink" href="#vmdk-basics" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> A <code>.vmdk</code> file is the virtual hard disk VMware presents to the guest OS.</li>
+<li><strong>Use case:</strong> Understanding this matters when copying, resizing, or mounting a VM's disk outside
+  the VM (for forensics or malware analysis).</li>
+<li><strong>Example:</strong> A VM named <code>Victim</code> typically has <code>Victim.vmdk</code> (or split <code>-s001.vmdk</code> files) next
+  to its <code>.vmx</code> file.</li>
+<li><strong>Explain:</strong> Don't edit a <code>.vmdk</code> while its VM is running — power it off first.</li>
+</ul>
+<h3 id="vmware-vdiskmanager-resizing-a-disk"><code>vmware-vdiskmanager</code> — resizing a disk<a class="headerlink" href="#vmware-vdiskmanager-resizing-a-disk" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Grows (or shrinks/defragments) a virtual disk from the command line.</li>
+<li><strong>Use case:</strong> A vulnerable VM download is too small for the tools you want to install.</li>
+<li><strong>Example:</strong> <code>vmware-vdiskmanager -x 80GB "C:\VMs\Victim\Victim.vmdk"</code></li>
+<li><strong>Explain:</strong> <code>-x 80GB</code> sets the new maximum size. The guest OS still needs to extend its
+  partition/filesystem afterward (e.g. <code>diskpart</code> on Windows, <code>growpart</code> on Linux) — this only
+  resizes the virtual container.</li>
+</ul>
+<h3 id="thin-vs-thick-provisioning">Thin vs thick provisioning<a class="headerlink" href="#thin-vs-thick-provisioning" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Thin provisioning allocates disk space on the host as the guest writes data;
+  thick provisioning reserves the full size up front.</li>
+<li><strong>Use case:</strong> Thin provisioning saves host disk space across many lab VMs; thick provisioning
+  gives slightly more consistent I/O performance.</li>
+<li><strong>Example:</strong> Chosen in the New Virtual Machine Wizard disk screen, or via <code>-t 0</code> (thick) / default
+  thin in <code>vmware-vdiskmanager -c</code>.</li>
+<li><strong>Explain:</strong> For a lab with many short-lived VMs, thin is almost always the right default.</li>
+</ul>
+<hr />
+<h2 id="4-networking-modes-lab-isolation">4. Networking modes (lab isolation)<a class="headerlink" href="#4-networking-modes-lab-isolation" title="Permanent link">&para;</a></h2>
+<h3 id="bridged-nat-host-only-and-custom-networks">Bridged, NAT, Host-only, and Custom networks<a class="headerlink" href="#bridged-nat-host-only-and-custom-networks" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Determines what network a VM can reach. <strong>Bridged</strong> puts the VM directly on
+  the physical LAN with its own IP. <strong>NAT</strong> shares the host's IP and outbound internet access.
+  <strong>Host-only</strong> creates a private network between the host and its VMs, with no path to the
+  physical LAN. <strong>Custom</strong> lets you create additional isolated <code>vmnetX</code> segments.</li>
+<li><strong>Use case:</strong> This is the single most important setting for lab safety. An attacker VM and a
+  victim VM should sit on a <strong>Host-only</strong> network or a dedicated <strong>Custom</strong> vmnet (e.g. <code>vmnet2</code>)
+  so exploit traffic, malware beaconing, or scanning never reaches the real LAN or internet.</li>
+<li><strong>Example:</strong> <code>Edit &gt; Virtual Network Editor &gt; Add Network... &gt; VMnet2 &gt; Host-only</code> then set both
+  <code>Kali</code> and <code>Metasploitable</code> to use <code>VMnet2</code> in their VM settings.</li>
+<li><strong>Explain:</strong> Never set a malware or exploit-testing VM to <strong>Bridged</strong> — that puts it on the same
+  broadcast domain as production devices. Host-only/Custom networks keep traffic contained to the
+  host.</li>
+</ul>
+<hr />
+<h2 id="5-snapshots">5. Snapshots<a class="headerlink" href="#5-snapshots" title="Permanent link">&para;</a></h2>
+<h3 id="gui-take-snapshot-revert-to-snapshot">GUI: Take Snapshot / Revert to Snapshot<a class="headerlink" href="#gui-take-snapshot-revert-to-snapshot" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Captures the VM's full state (disk, memory, settings) at a point in time, and
+  restores it later.</li>
+<li><strong>Use case:</strong> Snapshot a clean VM before running an exploit, malware sample, or risky config
+  change, then revert instantly instead of rebuilding the VM.</li>
+<li><strong>Example:</strong> <code>VM &gt; Snapshot &gt; Take Snapshot...</code> then later <code>VM &gt; Snapshot &gt; Revert to Snapshot</code></li>
+<li><strong>Explain:</strong> Take a snapshot immediately after a fresh OS install and patching — that becomes
+  your reusable "clean slate."</li>
+</ul>
+<h3 id="vmrun-snapshot-vmrun-reverttosnapshot"><code>vmrun snapshot</code> / <code>vmrun revertToSnapshot</code><a class="headerlink" href="#vmrun-snapshot-vmrun-reverttosnapshot" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Same snapshot operations, scriptable from the command line.</li>
+<li><strong>Example:</strong> <code>vmrun -T ws snapshot "C:\VMs\Victim\Victim.vmx" "clean-install"</code> and
+  <code>vmrun -T ws revertToSnapshot "C:\VMs\Victim\Victim.vmx" "clean-install"</code></li>
+<li><strong>Explain:</strong> The quoted string is the snapshot name you chose. Scripting this lets a lab reset
+  itself between CTF attempts or automated test runs.</li>
+</ul>
+<hr />
+<h2 id="6-shared-folders-and-drag-and-drop">6. Shared folders and drag-and-drop<a class="headerlink" href="#6-shared-folders-and-drag-and-drop" title="Permanent link">&para;</a></h2>
+<h3 id="disabling-shared-folders-drag-and-drop">Disabling shared folders / drag-and-drop<a class="headerlink" href="#disabling-shared-folders-drag-and-drop" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Workstation can expose a host folder inside the guest, or let files be dragged
+  between host and guest.</li>
+<li><strong>Use case:</strong> Convenient for moving tools into a lab VM — but it is also a direct bridge out of
+  an otherwise isolated VM.</li>
+<li><strong>Example:</strong> <code>VM &gt; Settings &gt; Options &gt; Shared Folders &gt; Disabled</code>, and uncheck
+  <code>Enable drag and drop</code> / <code>Enable copy and paste</code> under <code>Options &gt; Guest Isolation</code>.</li>
+<li><strong>Explain:</strong> Disable both before running untrusted code in a VM — they are designed to punch a
+  hole through VM isolation, which is exactly what you don't want for a malware sample.</li>
+</ul>
+<hr />
+<h2 id="7-esxi-basics-for-a-more-advanced-home-lab">7. ESXi basics for a more advanced home lab<a class="headerlink" href="#7-esxi-basics-for-a-more-advanced-home-lab" title="Permanent link">&para;</a></h2>
+<h3 id="what-esxi-is">What ESXi is<a class="headerlink" href="#what-esxi-is" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> ESXi is a bare-metal (type-1) hypervisor installed directly on server hardware,
+  with no host OS in between — unlike Workstation, which runs as an application on Windows/Linux.</li>
+<li><strong>Use case:</strong> For a home lab outgrowing a single desktop, ESXi on a dedicated machine hosts many
+  VMs (AD lab, vulnerable targets, attack boxes) that persist independently of any personal laptop.</li>
+<li><strong>Example:</strong> Install ESXi from ISO onto a spare PC or a used enterprise server, then manage it
+  from a browser via its web client.</li>
+</ul>
+<h3 id="esxcli-basics"><code>esxcli</code> basics<a class="headerlink" href="#esxcli-basics" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> A command-line tool for managing an ESXi host directly (networking, storage,
+  VM lifecycle) over SSH or the local shell.</li>
+<li><strong>Example:</strong> <code>esxcli network vswitch standard list</code> and <code>esxcli vm process list</code></li>
+<li><strong>Explain:</strong> <code>vswitch standard list</code> shows virtual switches on the host; <code>vm process list</code> shows
+  running VMs with their World ID, useful for scripted management.</li>
+</ul>
+<h3 id="creating-a-vm-via-the-esxi-web-client">Creating a VM via the ESXi web client<a class="headerlink" href="#creating-a-vm-via-the-esxi-web-client" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> The web UI's "Create/Register VM" wizard builds a new VM on the host.</li>
+<li><strong>Use case:</strong> The normal, GUI-driven way to stand up a lab VM on ESXi.</li>
+<li><strong>Example:</strong> <code>vSphere Web Client &gt; Virtual Machines &gt; Create/Register VM &gt; New VM &gt; select datastore and ISO</code></li>
+<li><strong>Explain:</strong> Since ESXi is managed entirely through its web UI (or vCenter), most day-to-day VM
+  creation here is conceptual/GUI-driven rather than scripted, unlike <code>vmrun</code> on Workstation.</li>
+</ul>
+<h3 id="port-groups-and-vswitches-for-isolation">Port groups and vSwitches for isolation<a class="headerlink" href="#port-groups-and-vswitches-for-isolation" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> A vSwitch is ESXi's virtual network switch; a port group is a labeled subset of
+  a vSwitch that VMs attach to, optionally tagged to a VLAN.</li>
+<li><strong>Use case:</strong> Same lab-isolation goal as Host-only on Workstation: create a vSwitch with no
+  physical uplink, and a port group on it, so attacker/victim VMs on ESXi can't reach the real LAN.</li>
+<li><strong>Example:</strong> <code>Networking &gt; Virtual switches &gt; Add standard virtual switch</code> (no physical NIC
+  attached) then <code>Add port group</code> on that switch, named <code>lab-isolated</code>.</li>
+<li><strong>Explain:</strong> A vSwitch with zero physical NICs attached is the ESXi equivalent of a Host-only
+  network — traffic stays contained to VMs on that port group.</li>
+</ul>
+<hr />
+<h2 id="8-ovfova-import-and-export">8. OVF/OVA import and export<a class="headerlink" href="#8-ovfova-import-and-export" title="Permanent link">&para;</a></h2>
+<h3 id="ovftool-importing-a-prebuilt-vulnerable-vm"><code>ovftool</code> — importing a prebuilt vulnerable VM<a class="headerlink" href="#ovftool-importing-a-prebuilt-vulnerable-vm" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Converts and imports/exports VMs in the OVF/OVA format, which many prebuilt
+  vulnerable VMs (VulnHub, some CTF images) ship in.</li>
+<li><strong>Use case:</strong> Deploying a downloaded vulnerable VM into Workstation or ESXi without manually
+  recreating its configuration.</li>
+<li><strong>Example:</strong> <code>ovftool "Metasploitable2.ova" "C:\VMs\Metasploitable2\Metasploitable2.vmx"</code></li>
+<li><strong>Explain:</strong> The first argument is the source <code>.ova</code>/<code>.ovf</code>, the second is the destination —
+  a local <code>.vmx</code> path for Workstation, or a <code>vi://user:pass@esxi-host</code> URI to deploy straight to
+  ESXi.</li>
+</ul>
+<hr />
+<h2 id="9-nested-virtualization">9. Nested virtualization<a class="headerlink" href="#9-nested-virtualization" title="Permanent link">&para;</a></h2>
+<h3 id="vhvenable-true-in-the-vmx-file"><code>vhv.enable = "TRUE"</code> in the <code>.vmx</code> file<a class="headerlink" href="#vhvenable-true-in-the-vmx-file" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Enables nested virtualization, letting a VM itself run a hypervisor (e.g. Kali
+  running VirtualBox, or a nested ESXi for vSphere practice).</li>
+<li><strong>Use case:</strong> Running a second layer of virtualization inside a lab VM, useful for practicing
+  vSphere administration or running Kali with its own VMs without consuming separate host
+  resources.</li>
+<li><strong>Example:</strong> Power off the VM, edit its <code>.vmx</code> file, and add or change the line:
+  <code>vhv.enable = "TRUE"</code></li>
+<li><strong>Explain:</strong> The VM's own CPU must also expose virtualization extensions to its guest, which this
+  setting enables; the physical host CPU still needs VT-x/AMD-V support regardless.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.top", "navigation.instant", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -25,7 +25,7 @@
     
     
       
-        <title>Windows Blue Team - Cybersecurity Command Notes</title>
+        <title>Blue Team - Cybersecurity Command Notes</title>
       
     
     
@@ -110,7 +110,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Windows Blue Team
+              Blue Team
             
           </span>
         </div>
@@ -247,39 +247,21 @@
   
   
   
-  
-    <li class="md-tabs__item">
-      <a href="../windows-red-team/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Windows Red Team
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
     
   
   
-    <li class="md-tabs__item md-tabs__item--active">
-      <a href="./" class="md-tabs__link">
-        
-  
-  
     
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../windows-red-team/" class="md-tabs__link">
+          
   
-  Windows Blue Team
+  
+  Windows
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -288,17 +270,18 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="../linux-red-team/" class="md-tabs__link">
-        
-  
-  
     
+    
+      <li class="md-tabs__item">
+        <a href="../linux-red-team/" class="md-tabs__link">
+          
   
-  Linux Red Team
+  
+  Linux
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -307,17 +290,18 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="../linux-blue-team/" class="md-tabs__link">
-        
-  
-  
     
+    
+      <li class="md-tabs__item">
+        <a href="../hyper-v/" class="md-tabs__link">
+          
   
-  Linux Blue Team
+  
+  Virtualization & Labs
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -412,6 +396,61 @@
       
   
   
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Windows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
   
   
     <li class="md-nav__item">
@@ -422,7 +461,7 @@
   <span class="md-ellipsis">
     
   
-    Windows Red Team
+    Red Team
   
 
     
@@ -434,9 +473,10 @@
     </li>
   
 
-    
-      
-      
+              
+            
+              
+                
   
   
     
@@ -458,7 +498,7 @@
   <span class="md-ellipsis">
     
   
-    Windows Blue Team
+    Blue Team
   
 
     
@@ -476,7 +516,7 @@
   <span class="md-ellipsis">
     
   
-    Windows Blue Team
+    Blue Team
   
 
     
@@ -911,6 +951,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#defender-exclusion-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Defender exclusion review
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -983,6 +1034,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#outbound-rules-and-default-deny-posture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outbound rules and default-deny posture
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1027,6 +1089,17 @@
     <span class="md-ellipsis">
       
         Audit policy (what events are being logged)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#which-audit-subcategories-matter-most" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which audit subcategories matter most
       
     </span>
   </a>
@@ -1091,6 +1164,234 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="8. Incident response checklist (quick)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#isolating-a-host-without-losing-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Isolating a host without losing evidence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#preserving-volatile-data-before-anything-else" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preserving volatile data before anything else
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-sysmon-enhanced-process-and-network-visibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Sysmon — enhanced process and network visibility
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Sysmon — enhanced process and network visibility">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-sysmon-is-and-why-teams-install-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Sysmon is and why teams install it
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-sysmon-event-ids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Sysmon Event IDs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#querying-sysmon-process-creation-events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Querying Sysmon process-creation events
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#querying-sysmon-for-credential-access-indicators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Querying Sysmon for credential-access indicators
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-powershell-logging-module-and-script-block-logging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. PowerShell logging (module and script block logging)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. PowerShell logging (module and script block logging)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#module-logging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Module logging
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#script-block-logging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Script block logging
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-the-logs-land-and-how-to-search-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the logs land and how to search them
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-windows-update-and-patch-compliance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Windows Update and patch compliance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Windows Update and patch compliance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#get-hotfix-quick-local-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Get-HotFix (quick local check)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wsus-patch-status-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WSUS / patch status check
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#checking-for-pending-reboots-patches-installed-but-not-active" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checking for pending reboots (patches installed but not active)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-bitlocker-and-disk-encryption-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. BitLocker and disk encryption status
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. BitLocker and disk encryption status">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#get-bitlockervolume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Get-BitLockerVolume
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manage-bde-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        manage-bde -status
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -1100,9 +1401,67 @@
     </li>
   
 
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
     
       
       
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Linux
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
   
   
   
@@ -1115,7 +1474,7 @@
   <span class="md-ellipsis">
     
   
-    Linux Red Team
+    Red Team
   
 
     
@@ -1127,9 +1486,10 @@
     </li>
   
 
-    
-      
-      
+              
+            
+              
+                
   
   
   
@@ -1142,7 +1502,7 @@
   <span class="md-ellipsis">
     
   
-    Linux Blue Team
+    Blue Team
   
 
     
@@ -1151,6 +1511,211 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Virtualization & Labs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Virtualization & Labs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hyper-v/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hyper-V
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../virtualbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VirtualBox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vmware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VMware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../other-virtualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WSL2 / QEMU-KVM / Proxmox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -1591,6 +2156,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#defender-exclusion-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Defender exclusion review
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1663,6 +2239,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#outbound-rules-and-default-deny-posture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outbound rules and default-deny posture
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1707,6 +2294,17 @@
     <span class="md-ellipsis">
       
         Audit policy (what events are being logged)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#which-audit-subcategories-matter-most" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which audit subcategories matter most
       
     </span>
   </a>
@@ -1770,6 +2368,234 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="8. Incident response checklist (quick)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#isolating-a-host-without-losing-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Isolating a host without losing evidence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#preserving-volatile-data-before-anything-else" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preserving volatile data before anything else
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-sysmon-enhanced-process-and-network-visibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Sysmon — enhanced process and network visibility
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Sysmon — enhanced process and network visibility">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-sysmon-is-and-why-teams-install-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Sysmon is and why teams install it
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-sysmon-event-ids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Sysmon Event IDs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#querying-sysmon-process-creation-events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Querying Sysmon process-creation events
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#querying-sysmon-for-credential-access-indicators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Querying Sysmon for credential-access indicators
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-powershell-logging-module-and-script-block-logging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. PowerShell logging (module and script block logging)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. PowerShell logging (module and script block logging)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#module-logging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Module logging
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#script-block-logging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Script block logging
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-the-logs-land-and-how-to-search-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the logs land and how to search them
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-windows-update-and-patch-compliance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Windows Update and patch compliance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Windows Update and patch compliance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#get-hotfix-quick-local-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Get-HotFix (quick local check)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wsus-patch-status-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WSUS / patch status check
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#checking-for-pending-reboots-patches-installed-but-not-active" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checking for pending reboots (patches installed but not active)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-bitlocker-and-disk-encryption-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. BitLocker and disk encryption status
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. BitLocker and disk encryption status">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#get-bitlockervolume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Get-BitLockerVolume
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manage-bde-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        manage-bde -status
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2038,6 +2864,12 @@ Key event IDs to remember:</p>
 <li><strong>Explain:</strong> <code>Status: Valid</code> and a Microsoft publisher means the signature is good. <code>NotSigned</code> or
   <code>HashMismatch</code> on a system file is a serious finding.</li>
 </ul>
+<h3 id="defender-exclusion-review">Defender exclusion review<a class="headerlink" href="#defender-exclusion-review" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Lists paths, processes, and extensions excluded from Defender scanning.</li>
+<li><strong>Example:</strong> <code>Get-MpPreference | Select-Object -ExpandProperty ExclusionPath</code> and <code>Get-MpPreference | Select-Object -ExpandProperty ExclusionProcess</code></li>
+<li><strong>Explain:</strong> Attackers who gain admin sometimes add an exclusion for their own tooling's folder so Defender never scans it again. Any exclusion you can't tie to a known, approved application (backup agent, EDR, dev tooling) is a finding — check who added it and when via Event ID 5007 (Defender configuration change) if available.</li>
+</ul>
 <hr />
 <h2 id="6-network-triage-and-firewall">6. Network triage and firewall<a class="headerlink" href="#6-network-triage-and-firewall" title="Permanent link">&para;</a></h2>
 <h3 id="firewall-profiles">Firewall profiles<a class="headerlink" href="#firewall-profiles" title="Permanent link">&para;</a></h3>
@@ -2065,6 +2897,12 @@ Key event IDs to remember:</p>
 <li><strong>Example:</strong> <code>Get-DnsClientCache | Select-Object Entry, Data | Select-Object -First 50</code></li>
 <li><strong>Explain:</strong> Shows recently resolved domains. Look for random-looking domains (DGA-style) or known-bad names.</li>
 </ul>
+<h3 id="outbound-rules-and-default-deny-posture">Outbound rules and default-deny posture<a class="headerlink" href="#outbound-rules-and-default-deny-posture" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> <code>Get-NetFirewallRule -Direction Outbound -Action Allow -Enabled True | Select-Object DisplayName, Profile</code> lists what is explicitly allowed out; the opposite query counts how much outbound blocking actually exists.</li>
+<li><strong>Example:</strong> <code>Get-NetFirewallRule -Direction Outbound -Action Block -Enabled True | Measure-Object | Select-Object Count</code></li>
+<li><strong>Explain:</strong> Windows Firewall defaults to <strong>allow all outbound</strong> unless changed — most malware command-and-control traffic leaves a host unimpeded by default. A low or zero count of outbound block rules means there is no outbound filtering at all; recommend moving toward default-deny outbound with explicit allow rules for known-good destinations, especially on servers.</li>
+</ul>
 <hr />
 <h2 id="7-integrity-and-hardening-checks">7. Integrity and hardening checks<a class="headerlink" href="#7-integrity-and-hardening-checks" title="Permanent link">&para;</a></h2>
 <h3 id="system-file-integrity">System file integrity<a class="headerlink" href="#system-file-integrity" title="Permanent link">&para;</a></h3>
@@ -2082,6 +2920,12 @@ Key event IDs to remember:</p>
 <li><strong>Example:</strong> <code>auditpol /get /category:*</code></li>
 <li><strong>Explain:</strong> Shows which success and failure events are enabled. Missing "Logon" or "Process Creation"
   auditing means you will have blind spots.</li>
+</ul>
+<h3 id="which-audit-subcategories-matter-most">Which audit subcategories matter most<a class="headerlink" href="#which-audit-subcategories-matter-most" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> <code>auditpol /get /category:*</code> dumps every category; this narrows to the handful that catch most attacker activity.</li>
+<li><strong>Example:</strong> <code>auditpol /get /subcategory:"Logon","Process Creation","Security System Extension","Other Object Access Events"</code></li>
+<li><strong>Explain:</strong> If you only have budget to fix a few, prioritize <strong>Logon/Logoff</strong> (4624/4625/4634), <strong>Account Logon</strong> (Kerberos, 4768/4769), <strong>Process Creation</strong> (4688, pair with command-line auditing below), <strong>Account Management</strong> (4720/4732), and <strong>Security System Extension</strong> (new SSP/authentication package registration — rare and usually malicious). These five cover most attacker activity.</li>
 </ul>
 <h3 id="enable-command-line-process-auditing-change-needs-admin">Enable command-line process auditing (change, needs admin)<a class="headerlink" href="#enable-command-line-process-auditing-change-needs-admin" title="Permanent link">&para;</a></h3>
 <ul>
@@ -2116,6 +2960,144 @@ Key event IDs to remember:</p>
 <p>Export a log for evidence:
 - <strong>Example:</strong> <code>wevtutil epl Security C:\IR\Security-2026-12-21.evtx</code>
 - <strong>Explain:</strong> <code>epl</code> exports the log to an <code>.evtx</code> file you can open later with Event Viewer. Keep an original copy untouched.</p>
+<h3 id="isolating-a-host-without-losing-evidence">Isolating a host without losing evidence<a class="headerlink" href="#isolating-a-host-without-losing-evidence" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Cuts network access while keeping the machine running, so memory and running-process evidence survive.</li>
+<li><strong>Example:</strong> <code>Get-NetAdapter | Where-Object {$_.Status -eq 'Up'} | Disable-NetAdapter -Confirm:$false</code></li>
+<li><strong>Explain:</strong> <code>Disable-NetAdapter</code> drops the host off the network at the OS level without a reboot. Prefer EDR-based network containment if it's available — it's faster and reversible from a console — and fall back to this only when EDR isolation isn't an option. <strong>Never power off or reboot</strong> a potentially compromised host before volatile data is collected; that discards memory contents and any in-flight attacker activity.</li>
+</ul>
+<h3 id="preserving-volatile-data-before-anything-else">Preserving volatile data before anything else<a class="headerlink" href="#preserving-volatile-data-before-anything-else" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Captures the state that disappears on reboot: running processes, network connections, logged-on users, and loaded drivers.</li>
+<li><strong>Example:</strong>
+<div class="highlight"><pre><span></span><code><span class="nb">Get-Process</span> <span class="p">|</span> <span class="nb">Export-Csv</span> <span class="n">C</span><span class="p">:\</span><span class="n">IR</span><span class="p">\</span><span class="n">processes</span><span class="p">.</span><span class="n">csv</span> <span class="n">-NoTypeInformation</span>
+<span class="nb">Get-NetTCPConnection</span> <span class="p">|</span> <span class="nb">Export-Csv</span> <span class="n">C</span><span class="p">:\</span><span class="n">IR</span><span class="p">\</span><span class="n">netconns</span><span class="p">.</span><span class="n">csv</span> <span class="n">-NoTypeInformation</span>
+<span class="n">query</span> <span class="n">user</span> <span class="p">&gt;</span> <span class="n">C</span><span class="p">:\</span><span class="n">IR</span><span class="p">\</span><span class="n">loggedon</span><span class="p">.</span><span class="n">txt</span>
+<span class="nb">Get-CimInstance</span> <span class="n">Win32_SystemDriver</span> <span class="p">|</span> <span class="nb">Export-Csv</span> <span class="n">C</span><span class="p">:\</span><span class="n">IR</span><span class="p">\</span><span class="n">drivers</span><span class="p">.</span><span class="n">csv</span> <span class="n">-NoTypeInformation</span>
+</code></pre></div></li>
+<li><strong>Explain:</strong> Capture this <strong>before</strong> disabling network adapters where possible, and always before any shutdown. Copy the exported files off the host (to a share or removable media) rather than leaving the only copy on a machine you are about to remediate.</li>
+</ul>
+<hr />
+<h2 id="9-sysmon-enhanced-process-and-network-visibility">9. Sysmon — enhanced process and network visibility<a class="headerlink" href="#9-sysmon-enhanced-process-and-network-visibility" title="Permanent link">&para;</a></h2>
+<p>Sysmon (System Monitor, a free Sysinternals tool) is not installed by default, but is one of the highest-value additions a blue team can make — it logs far more detail than native Windows auditing, into its own dedicated event log.</p>
+<h3 id="what-sysmon-is-and-why-teams-install-it">What Sysmon is and why teams install it<a class="headerlink" href="#what-sysmon-is-and-why-teams-install-it" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> A lightweight driver and service that logs detailed system activity — process creation with full command line and file hashes, network connections, file creation, registry changes, and more — to <code>Microsoft-Windows-Sysmon/Operational</code>.</li>
+<li><strong>Use case:</strong> Native Windows auditing (Event 4688) often lacks reliable parent-process hashes and network-connection correlation; Sysmon fills that gap and is a near-universal SOC baseline.</li>
+<li><strong>Example:</strong> <code>sysmon64.exe -i sysmonconfig.xml</code> (install with a config) and <code>sysmon64.exe -c</code> (show the current config).</li>
+<li><strong>Explain:</strong> <code>-i</code> installs the driver and service; the config XML defines what to log and what to exclude for noise reduction. A minimal config typically includes process creation, network connect, and file/registry rules for common persistence locations — tune it, don't ship the unfiltered default or you will drown in event volume.</li>
+</ul>
+<h3 id="key-sysmon-event-ids">Key Sysmon Event IDs<a class="headerlink" href="#key-sysmon-event-ids" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Event ID</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Process creation (full command line, hash, parent)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Network connection</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Process terminated</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Image/DLL loaded</td>
+</tr>
+<tr>
+<td>8</td>
+<td>CreateRemoteThread (cross-process injection indicator)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>ProcessAccess (e.g. a handle opened to <code>lsass.exe</code> — credential-access indicator)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>File created</td>
+</tr>
+<tr>
+<td>12 / 13 / 14</td>
+<td>Registry object created/deleted, value set, object renamed</td>
+</tr>
+<tr>
+<td>22</td>
+<td>DNS query</td>
+</tr>
+</tbody>
+</table>
+<h3 id="querying-sysmon-process-creation-events">Querying Sysmon process-creation events<a class="headerlink" href="#querying-sysmon-process-creation-events" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Example:</strong> <code>Get-WinEvent -LogName "Microsoft-Windows-Sysmon/Operational" -FilterXPath "*[System[EventID=1]]" -MaxEvents 20 | Select-Object TimeCreated, Message</code></li>
+<li><strong>Explain:</strong> <code>-FilterXPath</code> is faster than <code>Where-Object</code> on large Sysmon logs. Event ID 1 includes a <code>Hashes</code> field — pivot a suspicious hash straight into threat intel.</li>
+</ul>
+<h3 id="querying-sysmon-for-credential-access-indicators">Querying Sysmon for credential-access indicators<a class="headerlink" href="#querying-sysmon-for-credential-access-indicators" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Example:</strong> <code>Get-WinEvent -LogName "Microsoft-Windows-Sysmon/Operational" -FilterXPath "*[System[EventID=10]] and *[EventData[Data[@Name='TargetImage']='C:\Windows\system32\lsass.exe']]" -MaxEvents 20</code></li>
+<li><strong>Explain:</strong> Filters Event ID 10 (<code>ProcessAccess</code>) down to handles opened specifically against <code>lsass.exe</code> — the single highest-value Sysmon query for catching credential-dumping attempts (see <a href="../windows-red-team/">Windows Red Team - Section 9</a> for why this matters from the attacker's side).</li>
+</ul>
+<hr />
+<h2 id="10-powershell-logging-module-and-script-block-logging">10. PowerShell logging (module and script block logging)<a class="headerlink" href="#10-powershell-logging-module-and-script-block-logging" title="Permanent link">&para;</a></h2>
+<p>Native PowerShell can log far more than the default — enabling these two settings is usually a quick, high-value win.</p>
+<h3 id="module-logging">Module logging<a class="headerlink" href="#module-logging" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Logs the pipeline execution details of specified (or all, with <code>*</code>) PowerShell modules, as Event ID 4103.</li>
+<li><strong>Example (GPO path, preferred over a raw registry edit):</strong> <code>Administrative Templates &gt; Windows Components &gt; Windows PowerShell &gt; Turn on Module Logging</code>, with <code>Module Names</code> set to <code>*</code>.</li>
+<li><strong>Explain:</strong> Enable this via Group Policy rather than editing <code>HKLM\SOFTWARE\Policies\Microsoft\Windows\PowerShell\ModuleLogging</code> directly, so the setting survives GPO refresh and stays centrally managed.</li>
+</ul>
+<h3 id="script-block-logging">Script block logging<a class="headerlink" href="#script-block-logging" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Logs the full text of PowerShell script blocks as they execute, as Event ID 4104 — including content reconstructed from obfuscated or encoded commands.</li>
+<li><strong>Example (GPO path):</strong> <code>Administrative Templates &gt; Windows Components &gt; Windows PowerShell &gt; Turn on PowerShell Script Block Logging</code></li>
+<li><strong>Explain:</strong> This is the single most valuable PowerShell logging setting — it defeats most "just base64-encode it" evasion attempts, because PowerShell logs the de-obfuscated content right before it runs.</li>
+</ul>
+<h3 id="where-the-logs-land-and-how-to-search-them">Where the logs land and how to search them<a class="headerlink" href="#where-the-logs-land-and-how-to-search-them" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Both log types write to <code>Microsoft-Windows-PowerShell/Operational</code> — script block logging as Event ID 4104, module logging as Event ID 4103.</li>
+<li><strong>Example:</strong> <code>Get-WinEvent -LogName "Microsoft-Windows-PowerShell/Operational" -FilterXPath "*[System[(EventID=4104)]]" -MaxEvents 50 | Select-Object TimeCreated, Message</code></li>
+<li><strong>Explain:</strong> Search <code>Message</code> for suspicious cmdlets (<code>Invoke-Expression</code>, <code>DownloadString</code>, <code>FromBase64String</code>, <code>-EncodedCommand</code>) — these appear in plain text in the logged script block even when the original command line looked obfuscated.</li>
+</ul>
+<hr />
+<h2 id="11-windows-update-and-patch-compliance">11. Windows Update and patch compliance<a class="headerlink" href="#11-windows-update-and-patch-compliance" title="Permanent link">&para;</a></h2>
+<h3 id="get-hotfix-quick-local-check"><code>Get-HotFix</code> (quick local check)<a class="headerlink" href="#get-hotfix-quick-local-check" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Lists installed updates on the local machine.</li>
+<li><strong>Example:</strong> <code>Get-HotFix | Sort-Object InstalledOn -Descending | Select-Object -First 10</code></li>
+<li><strong>Explain:</strong> A fleet-wide version of this check (via your patch management tool or a scripted sweep) is how you confirm patch compliance after a push, not just on one box.</li>
+</ul>
+<h3 id="wsus-patch-status-check">WSUS / patch status check<a class="headerlink" href="#wsus-patch-status-check" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Reconstructs the readable Windows Update log from ETW traces, showing the Update Agent's detection and installation state.</li>
+<li><strong>Example:</strong> <code>Get-WindowsUpdateLog -LogPath C:\IR\WindowsUpdate.log</code></li>
+<li><strong>Explain:</strong> Use this when a host seems stuck not receiving patches — look for repeated failures or a stale "last successful scan" time, which often indicates a broken WSUS client registration rather than a genuinely missing patch.</li>
+</ul>
+<h3 id="checking-for-pending-reboots-patches-installed-but-not-active">Checking for pending reboots (patches installed but not active)<a class="headerlink" href="#checking-for-pending-reboots-patches-installed-but-not-active" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Example:</strong> <code>Test-Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending"</code></li>
+<li><strong>Explain:</strong> <code>True</code> means updates are installed but waiting on a restart to take effect — a host can look "patched" in reporting while still running the old, vulnerable binaries in memory.</li>
+</ul>
+<hr />
+<h2 id="12-bitlocker-and-disk-encryption-status">12. BitLocker and disk encryption status<a class="headerlink" href="#12-bitlocker-and-disk-encryption-status" title="Permanent link">&para;</a></h2>
+<h3 id="get-bitlockervolume"><code>Get-BitLockerVolume</code><a class="headerlink" href="#get-bitlockervolume" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> PowerShell-native view of BitLocker protection status for all volumes.</li>
+<li><strong>Example:</strong> <code>Get-BitLockerVolume | Select-Object MountPoint, VolumeStatus, EncryptionPercentage, ProtectionStatus</code></li>
+<li><strong>Explain:</strong> <code>ProtectionStatus: Off</code> on a volume that should be encrypted (especially laptops) is a reportable gap — it is a direct data-exposure risk if the device is lost or stolen.</li>
+</ul>
+<h3 id="manage-bde-status"><code>manage-bde -status</code><a class="headerlink" href="#manage-bde-status" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Legacy command-line equivalent, useful on servers or when the BitLocker PowerShell module isn't loaded.</li>
+<li><strong>Example:</strong> <code>manage-bde -status C:</code></li>
+<li><strong>Explain:</strong> Shows the same protection status plus the key protector types in use (TPM, TPM+PIN, recovery password). Confirm a recovery key is escrowed (AD or Azure AD) before relying on BitLocker in an incident — without an escrowed key, a locked drive can become unrecoverable.</li>
+</ul>
 
 
 
