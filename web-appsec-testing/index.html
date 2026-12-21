@@ -1,0 +1,2353 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Beginner-friendly Windows & Linux red team / blue team command reference">
+      
+      
+      
+      
+        <link rel="prev" href="../linux-blue-team/">
+      
+      
+        <link rel="next" href="../cloud-security/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Web App Security - Cybersecurity Command Notes</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#web-application-security-testing" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Cybersecurity Command Notes" class="md-header__button md-logo" aria-label="Cybersecurity Command Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Cybersecurity Command Notes
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Web App Security
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../network-tools/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Recon & Network
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../windows-red-team/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Windows
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../linux-red-team/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Linux
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Specialized Testing
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../digital-forensics/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Defense & Response
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../mitre-attack-mapping/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  MITRE ATT&CK Mapping
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../hyper-v/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Virtualization & Labs
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Cybersecurity Command Notes" class="md-nav__button md-logo" aria-label="Cybersecurity Command Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Cybersecurity Command Notes
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recon & Network
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Recon & Network
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../osint-threat-intel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OSINT & Threat Intel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ssh-remote-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSH Remote Access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Windows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../windows-red-team/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Red Team
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../windows-blue-team/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blue Team
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Linux
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../linux-red-team/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Red Team
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../linux-blue-team/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blue Team
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specialized Testing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Specialized Testing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web App Security
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web App Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-burp-suite-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Burp Suite workflow
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Burp Suite workflow">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#setting-the-browser-proxy-to-burp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Setting the browser proxy to Burp
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#installing-burps-ca-certificate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installing Burp's CA certificate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#core-tabs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core tabs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#target-scope-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Target scope settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-owasp-zap-as-the-free-alternative" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. OWASP ZAP as the free alternative
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. OWASP ZAP as the free alternative">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#automated-scan-vs-burps-manual-first-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automated scan vs. Burp's manual-first workflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quick-start-pointing-zaps-browser-at-a-target-and-running-a-baselineactive-scan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick-start: pointing ZAP's browser at a target and running a baseline/active scan
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-a-team-picks-zap-over-burp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When a team picks ZAP over Burp
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-sql-injection-testing-with-sqlmap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. SQL injection testing with SQLMap
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. SQL injection testing with SQLMap">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sqlmap-u-urlid1-dbs-database-enumeration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sqlmap -u "&lt;url&gt;?id=1" --dbs - database enumeration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-batch-non-interactive-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        --batch - non-interactive runs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-p-targeting-a-specific-parameter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        -p - targeting a specific parameter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-risk-level-tradeoffs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        --risk / --level tradeoffs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-cross-site-scripting-xss-testing-basics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Cross-Site Scripting (XSS) testing basics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Cross-Site Scripting (XSS) testing basics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-three-xss-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The three XSS types
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manual-testing-with-a-simple-clearly-non-malicious-payload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manual testing with a simple, clearly-non-malicious payload
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#automated-xss-scanners-brief" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automated XSS scanners (brief)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-api-security-testing-basics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. API security testing basics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. API security testing basics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#manually-exploring-a-rest-api-with-curl-or-postman" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manually exploring a REST API with curl or Postman
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#checking-for-idor-by-changing-an-id-parameter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checking for IDOR by changing an ID parameter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jwt-inspection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JWT inspection
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-csrf-testing-basics-concept" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. CSRF testing basics (concept)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. CSRF testing basics (concept)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-csrf-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What CSRF is
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#checking-whether-state-changing-requests-have-an-anti-csrf-token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checking whether state-changing requests have an anti-CSRF token
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-samesite-is-the-modern-mitigation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why SameSite is the modern mitigation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-secrets-scanning-in-source-code-repos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Secrets scanning in source code / repos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Secrets scanning in source code / repos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gitleaks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gitleaks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trufflehog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        trufflehog
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-checking-git-history-matters-not-just-current-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why checking git history matters, not just current files
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-directoryfile-fuzzing-recap-and-cross-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Directory/file fuzzing recap and cross-reference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Directory/file fuzzing recap and cross-reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fuzzing-for-common-backupconfig-file-extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fuzzing for common backup/config file extensions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-a-practical-web-app-testing-checklist-methodology" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. A practical web-app testing checklist (methodology)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cloud-security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wireless-security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wireless Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exploitation-frameworks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exploitation Frameworks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Defense & Response
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Defense & Response
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../digital-forensics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Digital Forensics & IR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../malware-analysis-basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Malware Analysis Basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../siem-log-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SIEM & Log Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mitre-attack-mapping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MITRE ATT&CK Mapping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Virtualization & Labs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Virtualization & Labs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hyper-v/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hyper-V
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../virtualbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VirtualBox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vmware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VMware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../other-virtualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WSL2 / QEMU-KVM / Proxmox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="web-application-security-testing">Web Application Security Testing<a class="headerlink" href="#web-application-security-testing" title="Permanent link">&para;</a></h1>
+<p>Web applications are still the most common initial-access vector in real-world engagements - they are
+internet-facing by design, change constantly, and often glue together first-party code with third-party
+libraries and APIs. <code>network-tools.md</code> and <code>linux-red-team.md</code> already cover the quick recon commands
+(<code>curl -I</code>, <code>gobuster</code>, <code>ffuf</code>, a conceptual mention of Burp/ZAP); this page goes deeper into an actual
+web application testing workflow - the tools, the manual checks that should come first, and how they fit
+together into one methodology.</p>
+<blockquote>
+<p>Test only applications you are explicitly authorized to test. Tools like SQLMap and active scanners
+send real payloads that can modify data, trigger unintended state changes, or crash a fragile app -
+always confirm scope and get explicit sign-off before running anything beyond passive recon against a
+live target. For practice, use a deliberately vulnerable lab target such as DVWA, OWASP Juice Shop, or
+a similar local lab instead of a live site.</p>
+</blockquote>
+<hr />
+<h2 id="1-burp-suite-workflow">1. Burp Suite workflow<a class="headerlink" href="#1-burp-suite-workflow" title="Permanent link">&para;</a></h2>
+<p>Burp Suite (Community/Pro) is an intercepting proxy: it sits between your browser and the target app so
+every request and response can be viewed, paused, and replayed before it continues. <code>network-tools.md</code>
+section 13 introduces it conceptually; this section covers the actual setup and core tabs.</p>
+<h3 id="setting-the-browser-proxy-to-burp">Setting the browser proxy to Burp<a class="headerlink" href="#setting-the-browser-proxy-to-burp" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Routes all of the browser's HTTP(S) traffic through Burp instead of straight to the
+  internet.</li>
+<li><strong>Use case:</strong> The first step on any engagement - without this, Burp sees nothing.</li>
+<li><strong>Example:</strong> In the browser's network/proxy settings, set the manual proxy to <code>127.0.0.1</code> port <code>8080</code>
+  (Burp's default listener).</li>
+<li><strong>Explain:</strong> <code>127.0.0.1:8080</code> is the loopback address and port Burp's embedded proxy listens on by
+  default (configurable under <strong>Proxy &gt; Options</strong>). A dedicated browser profile, or Burp's own built-in
+  Chromium browser, avoids having to toggle the proxy on and off for everyday browsing.</li>
+</ul>
+<h3 id="installing-burps-ca-certificate">Installing Burp's CA certificate<a class="headerlink" href="#installing-burps-ca-certificate" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Installs Burp's self-signed Certificate Authority into the browser/OS trust store so
+  HTTPS traffic can be decrypted and inspected, not just HTTP.</li>
+<li><strong>Use case:</strong> Required for testing almost any modern app, since nearly everything is HTTPS-only now.
+  Without it, the browser shows certificate warnings and Burp cannot read the request/response content.</li>
+<li><strong>Example:</strong> With the proxy set to <code>127.0.0.1:8080</code>, visit <code>http://burp</code> (or <code>http://burpsuite</code> in
+  newer versions) in the browser and download the CA certificate from there, then import it into the
+  browser's or OS's certificate store as a trusted root.</li>
+<li><strong>Explain:</strong> Burp terminates the HTTPS connection itself, acting as a man-in-the-middle it fully
+  controls - the browser trusts Burp's CA, so it accepts the certificate Burp generates on the fly for
+  each site, and Burp can then re-encrypt the traffic on its way to the real server.</li>
+</ul>
+<h3 id="core-tabs">Core tabs<a class="headerlink" href="#core-tabs" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Burp organizes testing around a handful of tabs that each do one job well.</li>
+<li><strong>Use case:</strong></li>
+<li><strong>Proxy / HTTP history:</strong> Every request and response that passed through the proxy, in order -
+    the raw material for everything else. Start here to understand how the app actually talks to its
+    backend.</li>
+<li><strong>Repeater:</strong> Takes one captured request and lets you replay it over and over with manual edits -
+    change a parameter, a header, a cookie - to see how the server's response changes. The core tool for
+    manual, one-request-at-a-time testing (confirming a suspected SQLi, tampering with an ID for IDOR,
+    adjusting a JWT).</li>
+<li><strong>Intruder:</strong> Automates sending many variations of one request - substituting a wordlist into a
+    chosen position (a parameter value, a header) and comparing response size/status/content across all
+    of them. Conceptually similar to <code>ffuf</code>/<code>wfuzz</code> but working against an already-captured, fully
+    authenticated request rather than a bare URL. (Attack-type detail - Sniper, Battering ram, Pitchfork,
+    Cluster bomb - is its own topic; the concept to remember is "send a captured request many times with
+    one piece swapped out, then look for the response that doesn't match the rest.")</li>
+<li><strong>Example:</strong> Browse the target normally with the proxy on, right-click an interesting request in
+  <strong>Proxy &gt; HTTP history</strong>, and choose <strong>Send to Repeater</strong> to start editing and replaying it.</li>
+<li><strong>Explain:</strong> This loop - capture in Proxy, send to Repeater to test manually, send to Intruder to
+  fuzz at scale - is the backbone of most manual Burp testing sessions.</li>
+</ul>
+<h3 id="target-scope-settings">Target scope settings<a class="headerlink" href="#target-scope-settings" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Defines which hosts/URLs Burp should treat as "in scope," filtering what Proxy
+  history, Repeater, and other tools display and act on.</li>
+<li><strong>Use case:</strong> Defining scope before scanning anything matters for two reasons: it keeps Burp's history
+  from filling up with noise from ads, CDNs, and third-party trackers the browser also loads, and - far
+  more importantly on a real engagement - it reduces the risk of accidentally sending test traffic,
+  Intruder payloads, or an active scan to a host that was never authorized.</li>
+<li><strong>Example:</strong> In <strong>Target &gt; Scope</strong>, add the authorized target's URL(s) to the include list, then
+  enable <strong>Proxy &gt; Options &gt; "Show only in-scope items"</strong> (or the equivalent filter) so the UI reflects
+  only what's actually in scope.</li>
+<li><strong>Explain:</strong> Scope is a configuration safeguard, not a technical control that blocks traffic by
+  itself in the Community edition - it still relies on the tester to also point tools (Intruder, any
+  scanning) only at in-scope targets, so it complements, rather than replaces, careful target selection.</li>
+</ul>
+<hr />
+<h2 id="2-owasp-zap-as-the-free-alternative">2. OWASP ZAP as the free alternative<a class="headerlink" href="#2-owasp-zap-as-the-free-alternative" title="Permanent link">&para;</a></h2>
+<p>OWASP ZAP (Zed Attack Proxy) is a free, open-source intercepting proxy with the same core idea as Burp -
+browser traffic routed through a local proxy for inspection - but it leans more toward automated scanning
+out of the box, where Burp's free tier leans more toward manual testing.</p>
+<h3 id="automated-scan-vs-burps-manual-first-workflow">Automated scan vs. Burp's manual-first workflow<a class="headerlink" href="#automated-scan-vs-burps-manual-first-workflow" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> ZAP's Automated Scan feature crawls a target (spidering every link it can find) and
+  then runs an active scan against everything it discovered, with comparatively little manual setup.</li>
+<li><strong>Use case:</strong> A quick, broad first pass on a target when the priority is coverage over precision -
+  Burp's Community edition has no automated active scanner at all (that's a Pro-only feature), so ZAP is
+  often the free tool reached for when an automated sweep is wanted alongside manual testing.</li>
+<li><strong>Explain:</strong> "Automated" trades some precision for speed - a scanner cannot understand business logic
+  or multi-step workflows the way a human tester manually walking through Repeater can, so ZAP's scan
+  results still need manual triage, not blind trust.</li>
+</ul>
+<h3 id="quick-start-pointing-zaps-browser-at-a-target-and-running-a-baselineactive-scan">Quick-start: pointing ZAP's browser at a target and running a baseline/active scan<a class="headerlink" href="#quick-start-pointing-zaps-browser-at-a-target-and-running-a-baselineactive-scan" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> ZAP can launch its own browser (already wired through its proxy) and drive a scan
+  from the GUI, or run headless from the command line for a quick pass/fail check.</li>
+<li><strong>Use case:</strong> <code>zap-baseline.py</code> is specifically designed to be fast and <em>passive</em> - it spiders the
+  target and reports on passive findings (missing security headers, information disclosure) without
+  sending attack payloads, making it safe to run against almost anything in scope. A full <em>active</em> scan
+  (ZAP's equivalent of Burp's active scanner) does send attack payloads and carries the same "can modify
+  data/crash a fragile app" caution as SQLMap.</li>
+<li><strong>Example (GUI quick-start):</strong> Launch ZAP, choose <strong>Automated Scan</strong>, enter the target URL, and click
+  <strong>Attack</strong> - ZAP opens its own proxied browser, spiders the site, then runs the active scan.</li>
+<li><strong>Example (CLI baseline scan):</strong> <code>docker run -t ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t https://10.0.0.15</code></li>
+<li><strong>Explain:</strong> <code>-t</code> sets the target URL. <code>zap-baseline.py</code> runs the passive-only baseline scan described
+  above and exits with a status code reflecting how many warnings/failures it found - convenient for
+  scripting and CI/CD.</li>
+</ul>
+<h3 id="when-a-team-picks-zap-over-burp">When a team picks ZAP over Burp<a class="headerlink" href="#when-a-team-picks-zap-over-burp" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Both tools solve the same core problem, so the choice usually comes down to budget
+  and integration needs rather than capability gaps.</li>
+<li><strong>Use case:</strong></li>
+<li><strong>Budget:</strong> ZAP is entirely free; Burp's most powerful features (full active scanner, more Intruder
+    throughput) sit behind a paid Pro license. Teams or individual learners without a budget for tooling
+    default to ZAP for anything beyond manual Repeater-style testing.</li>
+<li><strong>CI/CD integration:</strong> <code>zap-baseline.py</code> (and ZAP's other automation scripts) are built to run
+    headless inside a pipeline and return a pass/fail exit code, which fits naturally into an automated
+    build/deploy process. Burp's automation story (Burp Suite Enterprise) exists but is a separate,
+    also-paid product aimed squarely at that use case.</li>
+<li><strong>Explain:</strong> Many practitioners use both: Burp Pro for hands-on manual testing during an engagement,
+  and ZAP's baseline scan wired into CI/CD for continuous, lightweight regression checking on every build.</li>
+</ul>
+<hr />
+<h2 id="3-sql-injection-testing-with-sqlmap">3. SQL injection testing with SQLMap<a class="headerlink" href="#3-sql-injection-testing-with-sqlmap" title="Permanent link">&para;</a></h2>
+<p>SQLMap automates detecting and exploiting SQL injection once a vulnerable parameter is suspected. It is
+an <em>active</em> tool - it sends real payloads to the target - so scope confirmation matters more here than
+almost anywhere else on this page.</p>
+<blockquote>
+<p>Manual confirmation should come first. A single quote (<code>'</code>) appended to a parameter causing a database
+error, or a crafted <code>UNION SELECT</code> payload returning extra columns of data, is enough to confirm SQL
+injection exists before reaching for an automated tool. Jumping straight to SQLMap against an unconfirmed
+parameter on a live app risks unnecessary load and unnecessary payloads for a finding you could have
+proven with one request in Repeater or <code>curl</code>.</p>
+</blockquote>
+<h3 id="sqlmap-u-urlid1-dbs-database-enumeration"><code>sqlmap -u "&lt;url&gt;?id=1" --dbs</code> - database enumeration<a class="headerlink" href="#sqlmap-u-urlid1-dbs-database-enumeration" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Tests the <code>id</code> parameter for SQL injection and, if found, enumerates the names of
+  every database the backend account can see.</li>
+<li><strong>Use case:</strong> The standard first SQLMap run once manual testing suggests a parameter is injectable -
+  confirms the finding and shows how much the injected account can reach.</li>
+<li><strong>Example:</strong> <code>sqlmap -u "https://10.0.0.15/product.php?id=1" --dbs</code></li>
+<li><strong>Explain:</strong> <code>-u</code> the target URL with the parameter to test already in it (<code>id=1</code> is the baseline
+  value). <code>--dbs</code> lists database names once injection is confirmed, which is usually SQLMap's first
+  real output beyond "this parameter is injectable."</li>
+</ul>
+<h3 id="-batch-non-interactive-runs"><code>--batch</code> - non-interactive runs<a class="headerlink" href="#-batch-non-interactive-runs" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Answers every SQLMap prompt with its default suggestion instead of pausing to ask.</li>
+<li><strong>Use case:</strong> Letting SQLMap run unattended (e.g. inside a longer automated test or when you've already
+  reviewed its defaults and trust them for this target) instead of babysitting a dozen yes/no prompts.</li>
+<li><strong>Example:</strong> <code>sqlmap -u "https://10.0.0.15/product.php?id=1" --batch --dbs</code></li>
+<li><strong>Explain:</strong> Without <code>--batch</code>, SQLMap stops to ask things like "do you want to test other injection
+  techniques too?" - useful the first time against a target, but repetitive on follow-up runs where the
+  defaults are already known to be fine.</li>
+</ul>
+<h3 id="-p-targeting-a-specific-parameter"><code>-p</code> - targeting a specific parameter<a class="headerlink" href="#-p-targeting-a-specific-parameter" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Tells SQLMap exactly which parameter to test, instead of testing every parameter it
+  can find in the URL/body/cookies.</li>
+<li><strong>Use case:</strong> A request with many parameters where only one is suspected (from manual testing) to be
+  injectable - narrows SQLMap's work and avoids noisy, slow testing of parameters that were never the
+  concern.</li>
+<li><strong>Example:</strong> <code>sqlmap -u "https://10.0.0.15/search.php?id=1&amp;category=books" -p id --batch --dbs</code></li>
+<li><strong>Explain:</strong> <code>-p id</code> restricts testing to the <code>id</code> parameter only; <code>category</code> is left untouched even
+  though it's present in the same URL.</li>
+</ul>
+<h3 id="-risk-level-tradeoffs"><code>--risk</code> / <code>--level</code> tradeoffs<a class="headerlink" href="#-risk-level-tradeoffs" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> <code>--risk</code> (1-3) controls how aggressive/potentially-damaging the payloads SQLMap tries
+  (higher risk includes payloads that can modify data, e.g. time-based heavy queries or payloads known to
+  occasionally cause issues on fragile backends); <code>--level</code> (1-5) controls how thoroughly SQLMap tests -
+  more injection points (cookies, headers, more parameters) and more payload variations per point.</li>
+<li><strong>Use case:</strong> Both default to the lowest setting (<code>--risk 1 --level 1</code>) for good reason - a live,
+  possibly fragile production application should start there. Raise <code>--level</code> first if the default misses
+  an injection you've manually confirmed exists (e.g. it's in a header SQLMap doesn't test by default at
+  level 1); only raise <code>--risk</code> deliberately, and only against a target you're confident can tolerate more
+  aggressive payloads, since a higher risk setting is explicitly trading "more findings" for "more chance
+  of an unintended side effect on the target."</li>
+<li><strong>Example (cautious default, explicit):</strong> <code>sqlmap -u "https://10.0.0.15/product.php?id=1" --risk=1 --level=1 --batch</code></li>
+<li><strong>Explain:</strong> Defaulting to low risk/level on a live application isn't just caution for its own sake -
+  it directly reduces the odds of the tool itself causing a data-integrity issue or an outage during
+  testing, which is exactly the scenario the safety note above the whole page is warning about.</li>
+</ul>
+<hr />
+<h2 id="4-cross-site-scripting-xss-testing-basics">4. Cross-Site Scripting (XSS) testing basics<a class="headerlink" href="#4-cross-site-scripting-xss-testing-basics" title="Permanent link">&para;</a></h2>
+<p>XSS happens when an application includes attacker-controlled input in a page without properly
+neutralizing it, letting that input run as script in another user's browser.</p>
+<h3 id="the-three-xss-types">The three XSS types<a class="headerlink" href="#the-three-xss-types" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Reflected XSS:</strong> The payload comes in with the request (e.g. a URL query parameter) and is echoed
+  straight back in that same response - it only fires if a victim is tricked into clicking a crafted
+  link containing the payload.</li>
+<li><strong>Stored XSS:</strong> The payload is saved server-side (a comment field, a profile bio, a support ticket) and
+  then rendered later to <em>any</em> user who views that stored content - no crafted link needed, which makes
+  it generally more dangerous since it can hit many victims automatically.</li>
+<li><strong>DOM-based XSS:</strong> The payload never even reaches the server - client-side JavaScript on the page reads
+  attacker-controlled data (e.g. <code>location.hash</code>, <code>document.referrer</code>) and writes it into the DOM in an
+  unsafe way, so the vulnerability lives entirely in the page's own JS, not in server-side rendering.</li>
+</ul>
+<h3 id="manual-testing-with-a-simple-clearly-non-malicious-payload">Manual testing with a simple, clearly-non-malicious payload<a class="headerlink" href="#manual-testing-with-a-simple-clearly-non-malicious-payload" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Confirms the application fails to neutralize special characters/script content before
+  rendering it back, using a payload whose only effect is a visible, harmless proof.</li>
+<li><strong>Use case:</strong> The standard first manual check on any input field, URL parameter, or header that gets
+  reflected somewhere in a response - before reaching for an automated scanner.</li>
+<li><strong>Example:</strong> Submit <code>&lt;script&gt;alert(1)&lt;/script&gt;</code> (or <code>"&gt;&lt;svg onload=alert(1)&gt;</code> if angle brackets alone
+  get stripped) into the field or parameter, then check whether a JavaScript alert box actually pops when
+  the page renders.</li>
+<li><strong>Explain:</strong> A pop-up <code>alert(1)</code> is the conventional "harmless proof-of-concept" payload in the
+  security community precisely <em>because</em> it does nothing beyond demonstrate that arbitrary script ran -
+  it doesn't steal a cookie, redirect the page, or touch any other user's session. This is the meaningful
+  difference between confirming a vulnerability responsibly and writing a real attack payload (e.g. one
+  that exfiltrates <code>document.cookie</code> to an attacker-controlled server) - the latter should only ever
+  appear in an authorized proof-of-concept deliverable, never run casually against a live target "just to
+  see."</li>
+</ul>
+<h3 id="automated-xss-scanners-brief">Automated XSS scanners (brief)<a class="headerlink" href="#automated-xss-scanners-brief" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What they do:</strong> Tools like <strong>XSStrike</strong> and <strong>dalfox</strong> automate the same idea as the manual check
+  above - injecting a range of payload variations into parameters and inspecting responses/DOM behavior
+  for signs the payload executed - across many parameters and pages far faster than testing by hand.</li>
+<li><strong>Use case:</strong> Reach for one once manual spot-checks suggest the app is generally weak on output
+  encoding, to sweep the rest of the application for the same class of issue.</li>
+<li><strong>Example:</strong> <code>dalfox url https://10.0.0.15/search?q=test</code></li>
+<li><strong>Explain:</strong> <code>dalfox</code> fuzzes the <code>q</code> parameter with its built-in payload set and reports which ones
+  appear to have triggered. As with any automated scanner, treat hits as leads to manually confirm (with
+  the simple <code>alert()</code>-style payload above), not as a final report-ready finding on their own.</li>
+</ul>
+<hr />
+<h2 id="5-api-security-testing-basics">5. API security testing basics<a class="headerlink" href="#5-api-security-testing-basics" title="Permanent link">&para;</a></h2>
+<p>Modern web apps are frequently a thin frontend over a REST (or GraphQL) API - testing the API directly,
+rather than only through the rendered UI, often surfaces issues the frontend's own validation hides.</p>
+<h3 id="manually-exploring-a-rest-api-with-curl-or-postman">Manually exploring a REST API with curl or Postman<a class="headerlink" href="#manually-exploring-a-rest-api-with-curl-or-postman" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Sends requests directly to API endpoints with full control over method, headers,
+  auth tokens, and body - without the frontend's JavaScript shaping what gets sent.</li>
+<li><strong>Use case:</strong> Confirming what an endpoint actually accepts and returns, independent of whatever the
+  official frontend happens to send - frontend validation is not server-side validation, and an API often
+  accepts more (or less) than the UI ever exercises.</li>
+<li><strong>Example:</strong> <code>curl -s -H "Authorization: Bearer &lt;token&gt;" -H "Content-Type: application/json" https://10.0.0.15/api/v1/users/42</code></li>
+<li><strong>Explain:</strong> <code>-H "Authorization: Bearer &lt;token&gt;"</code> sends a captured auth token the way the real app
+  would (grab one from Burp's Proxy history or the browser's dev tools network tab). Swapping headers,
+  the HTTP method (<code>-X PUT</code>/<code>-X DELETE</code>), or the body on the same endpoint is exactly the kind of quick
+  experimentation curl is well suited for; Postman offers the same capability with a saved, organized
+  collection of requests, which is more convenient once there are many endpoints to track across a
+  session.</li>
+</ul>
+<h3 id="checking-for-idor-by-changing-an-id-parameter">Checking for IDOR by changing an ID parameter<a class="headerlink" href="#checking-for-idor-by-changing-an-id-parameter" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Tests whether the API enforces that the <em>authenticated</em> user is actually allowed to
+  access the specific record being requested, rather than just checking that <em>some</em> valid session exists.</li>
+<li><strong>Use case:</strong> This is one of the most common real findings in API security testing - request a record
+  by its own account's ID, confirm it returns the expected data, then request the same endpoint with a
+  <em>different</em> ID (a user's own next-door ID, a sequential integer, another account's known ID) using the
+  same session/token, and see whether another user's data comes back.</li>
+<li><strong>Example:</strong> <code>curl -s -H "Authorization: Bearer &lt;your-token&gt;" https://10.0.0.15/api/v1/invoices/1001</code> then
+  <code>curl -s -H "Authorization: Bearer &lt;your-token&gt;" https://10.0.0.15/api/v1/invoices/1002</code></li>
+<li><strong>Explain:</strong> If <code>1002</code> belongs to a different account and still returns full invoice data using <em>your</em>
+  token, the endpoint is checking "is this a valid request" but not "is this requester authorized to see
+  <em>this specific</em> record" - a textbook Insecure Direct Object Reference (IDOR).</li>
+</ul>
+<h3 id="jwt-inspection">JWT inspection<a class="headerlink" href="#jwt-inspection" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Looks inside a JSON Web Token's header and payload to see what claims (user ID,
+  roles, expiry) it actually carries.</li>
+<li><strong>Use case:</strong> A surprisingly common beginner misunderstanding is worth calling out explicitly: a JWT's
+  header and payload are just <strong>base64-encoded</strong>, not encrypted - anyone holding the token can read every
+  claim inside it without the server's signing key. Only the signature at the end is cryptographically
+  protected (to stop <em>tampering</em>), not the data itself (which is never <em>confidential</em>). Never put secrets
+  (passwords, internal-only data) in a JWT payload expecting them to stay hidden from the client holding
+  the token.</li>
+<li><strong>Example (concept):</strong> Paste a captured JWT into <a href="https://jwt.io">jwt.io</a> to see its header/payload/
+  signature broken out visually (note: avoid pasting a <em>live</em> production token into a third-party site;
+  decode locally instead when that matters).</li>
+<li><strong>Example (decode locally):</strong> <code>echo -n '&lt;base64-header&gt;' | base64 -d</code> and <code>echo -n '&lt;base64-payload&gt;' | base64 -d</code></li>
+<li><strong>Explain:</strong> A JWT is three base64url-encoded segments joined by dots: <code>header.payload.signature</code>. Take
+  the first (<code>header</code>) or second (<code>payload</code>) segment, pad it if needed, and pipe it through <code>base64 -d</code>
+  to get the raw JSON - no key, decryption, or special tool required, which is exactly the point this
+  check demonstrates. See <code>docs/exploitation-frameworks.md</code> or a JWT-focused reference for attacking the
+  <em>signature</em> itself (e.g. <code>alg: none</code>, weak secret brute-forcing) - this section is only about reading
+  what's already in a token you've captured.</li>
+</ul>
+<hr />
+<h2 id="6-csrf-testing-basics-concept">6. CSRF testing basics (concept)<a class="headerlink" href="#6-csrf-testing-basics-concept" title="Permanent link">&para;</a></h2>
+<h3 id="what-csrf-is">What CSRF is<a class="headerlink" href="#what-csrf-is" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Cross-Site Request Forgery tricks a victim's browser into submitting a state-changing request (change
+  password, transfer funds, change email) to an app the victim is already authenticated to, using the
+  victim's own existing session cookie - the victim never has to see or click anything related to the
+  malicious site beyond loading a page that auto-submits a hidden form or request in the background.</li>
+<li>It works because browsers attach cookies to a request based on the <em>destination</em> domain, not based on
+  which site the request originated from - so a form hosted on <code>evil.example</code> that POSTs to
+  <code>bank.example</code> still carries the victim's <code>bank.example</code> session cookie along with it.</li>
+</ul>
+<h3 id="checking-whether-state-changing-requests-have-an-anti-csrf-token">Checking whether state-changing requests have an anti-CSRF token<a class="headerlink" href="#checking-whether-state-changing-requests-have-an-anti-csrf-token" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Confirms whether a sensitive action's request includes a server-issued, unpredictable
+  token that an attacker's page could not know or guess in advance.</li>
+<li><strong>Use case:</strong> For any state-changing endpoint (not a plain <code>GET</code> that only reads data), check the
+  request body/headers captured in Burp or <code>curl -v</code> for a token field (commonly named something like
+  <code>csrf_token</code>, <code>_token</code>, or sent as a custom header) tied to the session, then confirm the server
+  actually rejects the request when that token is removed or replaced with an invalid value - many apps
+  include a token field but fail to validate it server-side, which is the same as having no protection.</li>
+<li><strong>Example:</strong> Replay a captured state-changing request in Repeater with the CSRF token field deleted (or
+  set to an obviously wrong value) and see if the server still processes it (HTTP 200 and the state
+  actually changes) instead of rejecting it.</li>
+</ul>
+<h3 id="why-samesite-is-the-modern-mitigation">Why SameSite is the modern mitigation<a class="headerlink" href="#why-samesite-is-the-modern-mitigation" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> The <code>SameSite</code> cookie attribute tells the browser itself whether to attach a cookie
+  on a cross-site request at all, rather than relying on the application to validate a token.</li>
+<li><strong>Use case:</strong> <code>SameSite=Strict</code> or <code>SameSite=Lax</code> (the current browser default when the attribute is
+  absent) means the session cookie simply isn't sent on most cross-site requests in the first place,
+  closing off the attack at the browser level regardless of whether the app remembered to check a token.</li>
+<li><strong>Explain:</strong> <code>Strict</code> never sends the cookie cross-site (even following a link from another site);
+  <code>Lax</code> sends it for plain top-level navigation (clicking a link) but not for cross-site POSTs/background
+  requests, which covers the classic CSRF scenario while keeping normal link-clicking usable. Anti-CSRF
+  tokens remain a useful defense-in-depth layer, but <code>SameSite</code> cookies have become the baseline modern
+  mitigation because they require no per-form server-side code to get right.</li>
+</ul>
+<hr />
+<h2 id="7-secrets-scanning-in-source-code-repos">7. Secrets scanning in source code / repos<a class="headerlink" href="#7-secrets-scanning-in-source-code-repos" title="Permanent link">&para;</a></h2>
+<p>Credentials and API keys accidentally committed to a git repository are a persistent, high-impact finding
+class - and one of the easiest to check for mechanically.</p>
+<h3 id="gitleaks"><code>gitleaks</code><a class="headerlink" href="#gitleaks" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Scans a git repository (working tree and, importantly, its full commit history) for
+  patterns matching API keys, tokens, private keys, and other credential formats.</li>
+<li><strong>Use case:</strong> A fast first check against any repository in scope - internal source, a client's
+  open-sourced project, or your own codebase before a public release.</li>
+<li><strong>Example:</strong> <code>gitleaks detect --source . -v</code></li>
+<li><strong>Explain:</strong> <code>detect</code> runs the scan, <code>--source .</code> points it at the current directory's git repo, <code>-v</code>
+  prints each match verbosely instead of only a summary count.</li>
+</ul>
+<h3 id="trufflehog"><code>trufflehog</code><a class="headerlink" href="#trufflehog" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Similar goal to gitleaks - scans for secrets using both regex patterns and (in newer
+  versions) live credential verification against the provider's API, so it can tell you whether a found
+  key is still active, not just that it matches a pattern.</li>
+<li><strong>Use case:</strong> A good second opinion alongside gitleaks, especially when "is this still a live
+  credential" matters for prioritizing which finding to report first.</li>
+<li><strong>Example:</strong> <code>trufflehog filesystem .</code></li>
+<li><strong>Explain:</strong> <code>filesystem</code> mode scans a local path (<code>.</code> = current directory) rather than reaching out to
+  a remote repository URL; trufflehog also supports scanning git history directly with <code>trufflehog git
+  file://.</code>, and remote sources like <code>trufflehog github --repo=&lt;url&gt;</code>.</li>
+</ul>
+<h3 id="why-checking-git-history-matters-not-just-current-files">Why checking git history matters, not just current files<a class="headerlink" href="#why-checking-git-history-matters-not-just-current-files" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does/why it matters:</strong> A secret that was committed and later "deleted" in a follow-up commit
+  is <strong>not actually gone</strong> - git keeps every prior version of every file by default, so the original
+  commit containing the secret is still sitting in the repository's history, recoverable by anyone who
+  can clone it and check out (or simply <code>git log -p</code> through) an old commit.</li>
+<li><strong>Use case:</strong> This is why both tools above default to scanning the full commit history, not just the
+  files currently on disk - a repository can look perfectly clean in its current <code>HEAD</code> while still
+  leaking a production API key three commits back. If a real secret is found this way, the fix is
+  rotating the credential itself, not just removing it from the latest commit - removing it from history
+  (e.g. with <code>git filter-repo</code> or BFG Repo-Cleaner) is a good hygiene step but doesn't undo exposure if
+  the repo was ever cloned or pushed publicly before the cleanup.</li>
+</ul>
+<hr />
+<h2 id="8-directoryfile-fuzzing-recap-and-cross-reference">8. Directory/file fuzzing recap and cross-reference<a class="headerlink" href="#8-directoryfile-fuzzing-recap-and-cross-reference" title="Permanent link">&para;</a></h2>
+<p><code>network-tools.md</code> section 20 already covers <code>ffuf</code> (and <code>wfuzz</code>) in depth for directory and parameter
+fuzzing - see that section for the full <code>-w</code>/<code>-u</code>/<code>FUZZ</code>/<code>-fc</code>/<code>-fs</code> workflow rather than duplicating it
+here. One high-value addition worth calling out on its own:</p>
+<h3 id="fuzzing-for-common-backupconfig-file-extensions">Fuzzing for common backup/config file extensions<a class="headerlink" href="#fuzzing-for-common-backupconfig-file-extensions" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Specifically targets file extensions that editors, deployment scripts, and sloppy
+  manual edits commonly leave behind - <code>.bak</code>, <code>.old</code>, <code>.env</code>, and version-control leftovers like
+  <code>.git/config</code> - rather than only the page/directory names a normal content fuzz checks.</li>
+<li><strong>Use case:</strong> A quick, high-value check on any target: these files frequently contain database
+  credentials, API keys, or full source that was never meant to be web-accessible, and they're easy to
+  miss with a content-only wordlist since the <em>filename</em> that matters is a known-good page with an
+  unexpected extension tacked on (e.g. <code>config.php.bak</code> sitting next to the real <code>config.php</code>).</li>
+<li><strong>Example:</strong> <code>ffuf -w /usr/share/wordlists/dirb/common.txt -u https://10.0.0.15/FUZZ -e .bak,.old,.env -fc 404</code></li>
+<li><strong>Explain:</strong> <code>-e .bak,.old,.env</code> appends each extension to every wordlist entry in turn (the same role
+  <code>-e</code> plays for <code>dirsearch</code> in <code>linux-red-team.md</code> section 6). Always also try the <code>.git/config</code> path
+  directly (<code>curl -s https://10.0.0.15/.git/config</code>) - an exposed <code>.git</code> directory on a live site is one
+  of the single highest-value findings a quick fuzz can turn up, since tools like <code>git-dumper</code> can then
+  reconstruct the entire source tree from it.</li>
+</ul>
+<hr />
+<h2 id="9-a-practical-web-app-testing-checklist-methodology">9. A practical web-app testing checklist (methodology)<a class="headerlink" href="#9-a-practical-web-app-testing-checklist-methodology" title="Permanent link">&para;</a></h2>
+<p>Tying the sections above (and the recon already covered elsewhere on this site) into one end-to-end
+pass:</p>
+<ol>
+<li><strong>Recon</strong> - map what you're actually testing before touching anything active.</li>
+<li>Web-specific recon from <code>linux-red-team.md</code> section 6 (<code>curl -I</code>, headers, <code>robots.txt</code>).</li>
+<li>Port/service discovery from <code>network-tools.md</code> (<code>nmap -sV</code> on the web ports, <code>dirsearch</code>/<code>gobuster</code>
+     for content discovery).</li>
+<li><strong>Proxy everything through Burp or ZAP</strong> - get the browser's traffic flowing through Section 1 or 2's
+   setup before doing anything else manual, so every subsequent request is captured for replay/review.</li>
+<li><strong>Manually test authentication and session handling</strong> - login flow, password reset, logout, session
+   cookie attributes (<code>Secure</code>, <code>HttpOnly</code>, <code>SameSite</code> - Section 6), and whether a session actually
+   invalidates on logout.</li>
+<li><strong>Test for injection</strong> - SQL injection (Section 3: manual confirmation first, then SQLMap) and
+   Cross-Site Scripting (Section 4: manual payload first, then an automated scanner for coverage) on
+   every input point: form fields, URL parameters, headers, JSON bodies.</li>
+<li><strong>Test for IDOR / broken access control</strong> - systematically swap IDs and roles across API calls and
+   UI actions (Section 5) to confirm authorization is enforced per-record, not just per-session.</li>
+<li><strong>Check for exposed secrets</strong> - run <code>gitleaks</code>/<code>trufflehog</code> (Section 7) against any repository you can
+   reach (an exposed <code>.git/config</code> from Section 8's fuzz check is itself a way <em>into</em> a repo to scan), and
+   check for leftover backup/config files directly on the live app.</li>
+<li><strong>Report</strong> - for every confirmed finding, record the request/response evidence, impact, and a concrete
+   fix, following the same discipline as <code>linux-red-team.md</code> section 11 (command, timestamp, host, output
+   snippet, impact, fix) - adapted here to "request, response, endpoint, impact, fix."</li>
+</ol>
+<blockquote>
+<p>This checklist assumes everything above is in scope and sign-off was obtained before Section 1; if any
+step would move from passive recon to active testing on a target you're unsure about, stop and confirm
+scope first.</p>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.instant", "navigation.indexes", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

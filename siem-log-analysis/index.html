@@ -1,0 +1,2167 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Beginner-friendly Windows & Linux red team / blue team command reference">
+      
+      
+      
+      
+        <link rel="prev" href="../malware-analysis-basics/">
+      
+      
+        <link rel="next" href="../mitre-attack-mapping/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>SIEM & Log Analysis - Cybersecurity Command Notes</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#siem-and-log-analysis" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Cybersecurity Command Notes" class="md-header__button md-logo" aria-label="Cybersecurity Command Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Cybersecurity Command Notes
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              SIEM & Log Analysis
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../network-tools/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Recon & Network
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../windows-red-team/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Windows
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../linux-red-team/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Linux
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../web-appsec-testing/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Specialized Testing
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../digital-forensics/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Defense & Response
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../mitre-attack-mapping/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  MITRE ATT&CK Mapping
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../hyper-v/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Virtualization & Labs
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Cybersecurity Command Notes" class="md-nav__button md-logo" aria-label="Cybersecurity Command Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Cybersecurity Command Notes
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recon & Network
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Recon & Network
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../osint-threat-intel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OSINT & Threat Intel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ssh-remote-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSH Remote Access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Windows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../windows-red-team/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Red Team
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../windows-blue-team/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blue Team
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Linux
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../linux-red-team/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Red Team
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../linux-blue-team/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blue Team
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specialized Testing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Specialized Testing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-appsec-testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web App Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cloud-security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wireless-security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wireless Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exploitation-frameworks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exploitation Frameworks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Defense & Response
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Defense & Response
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../digital-forensics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Digital Forensics & IR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../malware-analysis-basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Malware Analysis Basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SIEM & Log Analysis
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SIEM & Log Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-what-a-siem-actually-does-concept" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. What a SIEM actually does (concept)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. What a SIEM actually does (concept)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ingest-normalize-search-alert" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ingest, normalize, search, alert
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-splunk-search-processing-language-spl-basics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Splunk Search Processing Language (SPL) basics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Splunk Search Processing Language (SPL) basics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#basic-search-syntax" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Basic search syntax
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#piping-into-stats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Piping into stats
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#table-and-sort" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        | table and | sort
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-splunk-a-practical-detection-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Splunk: a practical detection example
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Splunk: a practical detection example">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#building-toward-a-brute-force-detection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Building toward a brute-force detection
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-elastic-stack-elk-basics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Elastic Stack (ELK) basics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Elastic Stack (ELK) basics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-three-pieces-of-the-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The three pieces of the pipeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kibana-query-language-kql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kibana Query Language (KQL)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lucene-syntax-the-older-alternative" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lucene syntax (the older alternative)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#discover-tab-vs-building-a-visualization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discover tab vs. building a visualization
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-elastic-a-practical-detection-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Elastic: a practical detection example
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Elastic: a practical detection example">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-same-brute-force-logic-in-kql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The same brute-force logic in KQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#elastics-detection-rules-feature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Elastic's detection rules feature
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-sigma-rules-concept" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Sigma rules (concept)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Sigma rules (concept)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-sigma-is-and-why-it-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Sigma is, and why it matters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-tiny-example-rule-field-by-field" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A tiny example rule, field by field
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-correlating-multiple-log-sources-methodology" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Correlating multiple log sources (methodology)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Correlating multiple log sources (methodology)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#worked-example-failed-logons-plus-new-process-creation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Worked example: failed logons plus new process creation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-dashboards-and-alerting-basics-concept" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Dashboards and alerting basics (concept)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Dashboards and alerting basics (concept)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-a-soc-dashboard-typically-shows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a SOC dashboard typically shows
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scheduled-searchalert-vs-real-time-alerting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scheduled search/alert vs. real-time alerting
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alert-fatigue-operational-reality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alert fatigue (operational reality)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-freeopen-source-options-for-a-home-lab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Free/open-source options for a home lab
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Free/open-source options for a home lab">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wazuh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wazuh
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#security-onion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security Onion
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mitre-attack-mapping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MITRE ATT&CK Mapping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Virtualization & Labs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Virtualization & Labs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hyper-v/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hyper-V
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../virtualbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VirtualBox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vmware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VMware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../other-virtualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WSL2 / QEMU-KVM / Proxmox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="siem-and-log-analysis">SIEM and Log Analysis<a class="headerlink" href="#siem-and-log-analysis" title="Permanent link">&para;</a></h1>
+<p>This is where the individual host-level log sections across this site come together. <a href="../windows-blue-team/#15-windows-event-forwarding-wef-basics">Windows Event
+Forwarding</a> and
+<a href="../linux-blue-team/#16-centralized-logging">rsyslog centralized logging</a> get logs <em>off</em> individual
+hosts and into one place — but once you have thousands of hosts' worth of logs sitting in a central
+store, something still has to search across all of them and tell you when something bad happened.
+That "something" is a SIEM (Security Information and Event Management system).</p>
+<blockquote>
+<p>This page covers SIEM query syntax and detection concepts — the part an analyst actually touches
+day to day. Deploying a SIEM (sizing, indexers, ingest pipelines, licensing) is its own large topic
+and is not covered here beyond brief pointers in Section 9.</p>
+</blockquote>
+<hr />
+<h2 id="1-what-a-siem-actually-does-concept">1. What a SIEM actually does (concept)<a class="headerlink" href="#1-what-a-siem-actually-does-concept" title="Permanent link">&para;</a></h2>
+<h3 id="ingest-normalize-search-alert">Ingest, normalize, search, alert<a class="headerlink" href="#ingest-normalize-search-alert" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> A SIEM pulls in logs from many different sources (Windows hosts via WEF, Linux
+  hosts via rsyslog, firewalls, cloud services, applications), normalizes them into a common format
+  so a Windows event and a Linux syslog line can be searched the same way, lets an analyst search
+  across all of it from one place, and can trigger an alert automatically when a search pattern
+  matches.</li>
+<li><strong>Use case:</strong> This matters purely because of scale. One analyst can read one host's logs by hand
+  for an hour. No analyst can manually read the logs from 10,000 hosts every day — a SIEM is what
+  makes "did this happen anywhere in our environment" an answerable question instead of an
+  impossible one.</li>
+<li><strong>Explain:</strong> The four jobs — ingest, normalize, search, alert — are the mental model for every SIEM
+  product. Splunk and the Elastic Stack (covered below) are the two most common implementations of
+  this same model, with different query languages and different names for the pieces.</li>
+</ul>
+<hr />
+<h2 id="2-splunk-search-processing-language-spl-basics">2. Splunk Search Processing Language (SPL) basics<a class="headerlink" href="#2-splunk-search-processing-language-spl-basics" title="Permanent link">&para;</a></h2>
+<h3 id="basic-search-syntax">Basic search syntax<a class="headerlink" href="#basic-search-syntax" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Filters events down to a specific index, sourcetype, and field value.</li>
+<li><strong>Use case:</strong> The starting point of almost every Splunk search — narrow to the data source you
+  care about before doing anything else.</li>
+<li><strong>Example:</strong> <code>index=main sourcetype=windows EventCode=4625</code></li>
+<li><strong>Explain:</strong> <code>index=main</code> searches the <code>main</code> index (Splunk's data is partitioned into indexes,
+  often by log source or retention policy). <code>sourcetype=windows</code> narrows to events tagged as Windows
+  logs. <code>EventCode=4625</code> matches the failed-logon event ID from
+  <a href="../windows-blue-team/#1-event-logs-the-core-of-detection">Windows Event IDs</a>. Space between terms
+  is an implicit AND.</li>
+</ul>
+<h3 id="piping-into-stats">Piping into <code>stats</code><a class="headerlink" href="#piping-into-stats" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Aggregates matched events into summary statistics.</li>
+<li><strong>Use case:</strong> Turning thousands of raw event lines into a short, readable count.</li>
+<li><strong>Example:</strong> <code>index=main sourcetype=windows EventCode=4625 | stats count by src_ip</code></li>
+<li><strong>Explain:</strong> <code>|</code> pipes the search results into the next command, the same way a Unix pipe chains
+  commands. <code>stats count by src_ip</code> counts how many matching events came from each source IP,
+  producing one row per IP with its count.</li>
+</ul>
+<h3 id="table-and-sort"><code>| table</code> and <code>| sort</code><a class="headerlink" href="#table-and-sort" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> <code>table</code> picks which fields to display and in what order; <code>sort</code> orders the
+  results.</li>
+<li><strong>Use case:</strong> Cleaning up a stats result into a presentable list, e.g. for a report or a
+  dashboard panel.</li>
+<li><strong>Example:</strong> <code>index=main sourcetype=windows EventCode=4625 | stats count by src_ip | table src_ip count | sort -count | head 10</code></li>
+<li><strong>Explain:</strong> <code>table src_ip count</code> keeps only those two columns in that order. <code>sort -count</code> sorts
+  descending by count (the <code>-</code> means descending; omit it for ascending). <code>head 10</code> keeps the top 10
+  rows — together this is the realistic "top 10 source IPs for failed logons" query.</li>
+</ul>
+<hr />
+<h2 id="3-splunk-a-practical-detection-example">3. Splunk: a practical detection example<a class="headerlink" href="#3-splunk-a-practical-detection-example" title="Permanent link">&para;</a></h2>
+<h3 id="building-toward-a-brute-force-detection">Building toward a brute-force detection<a class="headerlink" href="#building-toward-a-brute-force-detection" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Counts failed logons per user/source-IP pair and filters down to pairs that
+  crossed a threshold.</li>
+<li><strong>Use case:</strong> A single failed logon is normal — someone fat-fingered a password. Ten or more failed
+  logons for the same account from the same source in a short window is a brute-force attempt, not a
+  typo.</li>
+<li><strong>Example:</strong> <code>index=windows EventCode=4625 | stats count by user, src_ip | where count &gt; 10</code></li>
+<li><strong>Explain, piece by piece:</strong></li>
+<li><code>index=windows EventCode=4625</code> — pull failed-logon events, same as Section 2.</li>
+<li><code>stats count by user, src_ip</code> — group events by the <em>combination</em> of user and source IP (not
+    just one or the other), so you catch one IP hammering one account specifically.</li>
+<li><code>where count &gt; 10</code> — keep only the rows where that pair's count exceeds 10. The threshold is a
+    judgment call: too low and you drown in false positives from normal typos; too high and you miss
+    slow, deliberate brute-forcing. Add a time window (<code>earliest=-1h</code>) in a real search — this example
+    omits it for clarity.</li>
+</ul>
+<hr />
+<h2 id="4-elastic-stack-elk-basics">4. Elastic Stack (ELK) basics<a class="headerlink" href="#4-elastic-stack-elk-basics" title="Permanent link">&para;</a></h2>
+<h3 id="the-three-pieces-of-the-pipeline">The three pieces of the pipeline<a class="headerlink" href="#the-three-pieces-of-the-pipeline" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Elasticsearch is the search-and-storage engine that indexes and queries the log
+  data. Logstash (or its lighter sibling, Beats) parses and ships logs into Elasticsearch. Kibana is
+  the web UI used to search, visualize, and build dashboards on top of what Elasticsearch holds.</li>
+<li><strong>Use case:</strong> Knowing which piece does what matters when something breaks — a missing log usually
+  means a shipping problem (Logstash/Beats), while a slow or wrong search result usually means an
+  Elasticsearch query or indexing problem.</li>
+<li><strong>Explain:</strong> "ELK" is shorthand for Elasticsearch + Logstash + Kibana; the modern marketing name for
+  the whole bundle is the "Elastic Stack," and it's common to swap Logstash for lightweight Beats
+  agents (Winlogbeat, Filebeat) doing the shipping instead.</li>
+</ul>
+<h3 id="kibana-query-language-kql">Kibana Query Language (KQL)<a class="headerlink" href="#kibana-query-language-kql" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Kibana's default, simpler query syntax for filtering documents by field value.</li>
+<li><strong>Example:</strong> <code>event.code: 4625 and user.name: "admin"</code></li>
+<li><strong>Explain:</strong> <code>field: value</code> matches a field to a value; <code>and</code>/<code>or</code>/<code>not</code> combine conditions.
+  <code>event.code</code> and <code>user.name</code> follow the Elastic Common Schema (ECS) — the normalized field naming
+  Elastic uses so a Windows event and a Linux auth event can share the same field names.</li>
+</ul>
+<h3 id="lucene-syntax-the-older-alternative">Lucene syntax (the older alternative)<a class="headerlink" href="#lucene-syntax-the-older-alternative" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> The original query syntax Elasticsearch/Kibana supported before KQL existed.</li>
+<li><strong>Use case:</strong> Still available as a toggle in Kibana's search bar, and still commonly seen in older
+  dashboards, saved searches, and tutorials — worth recognizing even if you default to KQL for new
+  work.</li>
+<li><strong>Example:</strong> <code>event.code:4625 AND user.name:"admin"</code></li>
+<li><strong>Explain:</strong> Nearly identical to KQL for simple cases (note the capitalized <code>AND</code>), but Lucene
+  syntax supports things like field-level boosting and fuzzy matching (<code>~</code>) that KQL does not, while
+  KQL is generally easier to read and is what Elastic recommends for new searches.</li>
+</ul>
+<h3 id="discover-tab-vs-building-a-visualization">Discover tab vs. building a visualization<a class="headerlink" href="#discover-tab-vs-building-a-visualization" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> The Discover tab shows a raw, scrollable, filterable list of matching documents —
+  one row per log event. A visualization (built in Kibana's visualization/Lens editor) aggregates
+  those documents into a chart, table, or metric.</li>
+<li><strong>Use case:</strong> Use Discover when you're actively hunting and need to read individual events; build a
+  visualization once you know what you want tracked continuously, so it can live on a dashboard
+  instead of being re-run as a manual search every time.</li>
+<li><strong>Explain:</strong> This maps directly to the Splunk distinction in Section 2 — Discover is roughly
+  equivalent to a raw search before any <code>| stats</code>, and a visualization is roughly equivalent to the
+  aggregated table/chart a <code>stats</code> pipeline produces.</li>
+</ul>
+<hr />
+<h2 id="5-elastic-a-practical-detection-example">5. Elastic: a practical detection example<a class="headerlink" href="#5-elastic-a-practical-detection-example" title="Permanent link">&para;</a></h2>
+<h3 id="the-same-brute-force-logic-in-kql">The same brute-force logic in KQL<a class="headerlink" href="#the-same-brute-force-logic-in-kql" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Filters to failed-logon events as a starting point for the same detection logic
+  built in Splunk above.</li>
+<li><strong>Example:</strong> <code>event.code: 4625</code></li>
+<li><strong>Explain:</strong> This alone is just a filter, not a detection — Elastic detections generally aren't
+  built as a single ad hoc query the way SPL's <code>| stats ... | where</code> pipeline is. Instead, you'd point
+  a <strong>detection rule</strong> (see below) at this same filter and configure its own threshold and time
+  window around it.</li>
+</ul>
+<h3 id="elastics-detection-rules-feature">Elastic's detection rules feature<a class="headerlink" href="#elastics-detection-rules-feature" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> A rules engine (part of Elastic Security) that runs a query on a schedule and
+  alerts when it matches — including a built-in <strong>threshold rule type</strong> that counts matching events
+  grouped by a field (e.g. <code>user.name</code>) over a time window and fires when the count exceeds a value,
+  which is the Elastic-native equivalent of the Splunk <code>stats | where count &gt; 10</code> pattern above.</li>
+<li><strong>Use case:</strong> Elastic ships prebuilt detection rules (covering common attack patterns out of the
+  box) that you enable rather than write from scratch, similar in spirit to community Sigma rules
+  (Section 6) — you still review and tune the threshold before relying on one.</li>
+<li><strong>Explain:</strong> A threshold rule configured with query <code>event.code: 4625</code>, group-by <code>user.name</code> and
+  <code>source.ip</code>, and threshold <code>10</code> over a 5-minute window reproduces the brute-force detection from
+  Section 3 natively in Elastic, without hand-building a scheduled search.</li>
+</ul>
+<hr />
+<h2 id="6-sigma-rules-concept">6. Sigma rules (concept)<a class="headerlink" href="#6-sigma-rules-concept" title="Permanent link">&para;</a></h2>
+<h3 id="what-sigma-is-and-why-it-matters">What Sigma is, and why it matters<a class="headerlink" href="#what-sigma-is-and-why-it-matters" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Sigma is a generic, SIEM-agnostic rule format for log-based detections, written
+  once in YAML and then converted (via the <code>sigma-cli</code>/<code>pySigma</code> tooling) into the native query
+  syntax of whatever SIEM you actually run — SPL, KQL, or others.</li>
+<li><strong>Use case:</strong> Without Sigma, a detection written for Splunk has to be manually rewritten to run on
+  Elastic, and again for the next tool. Sigma lets the security community (and your own team, moving
+  between SIEM products) share and reuse detection logic once instead of maintaining parallel
+  versions in every query language.</li>
+<li><strong>Explain:</strong> Think of Sigma as doing for detections what a normalized log schema does for log
+  fields — it's a shared format that different tools can each translate into their own native
+  language.</li>
+</ul>
+<h3 id="a-tiny-example-rule-field-by-field">A tiny example rule, field by field<a class="headerlink" href="#a-tiny-example-rule-field-by-field" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Multiple Failed Logons for Single Account</span>
+<span class="nt">logsource</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">product</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">windows</span>
+<span class="w">    </span><span class="nt">service</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">security</span>
+<span class="nt">detection</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">selection</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">EventID</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4625</span>
+<span class="w">    </span><span class="nt">condition</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">selection | count() by TargetUserName &gt; 10</span>
+</code></pre></div></li>
+<li><strong>Explain, piece by piece:</strong></li>
+<li><code>title</code> — a human-readable name for the rule, shown in the alert.</li>
+<li><code>logsource</code> — which product and log (<code>windows</code>/<code>security</code>) this rule expects to run against,
+    so the conversion tooling knows how to map <code>EventID</code> to the target SIEM's actual field name.</li>
+<li><code>detection</code> — the matching logic: <code>selection</code> defines what counts as a hit (<code>EventID: 4625</code>,
+    same event as the brute-force examples above), and <code>condition</code> is the rule applied to the
+    matched events — here, a count-by-field threshold, the same brute-force pattern expressed a
+    third way after SPL and Elastic above.</li>
+</ul>
+<hr />
+<h2 id="7-correlating-multiple-log-sources-methodology">7. Correlating multiple log sources (methodology)<a class="headerlink" href="#7-correlating-multiple-log-sources-methodology" title="Permanent link">&para;</a></h2>
+<h3 id="worked-example-failed-logons-plus-new-process-creation">Worked example: failed logons plus new process creation<a class="headerlink" href="#worked-example-failed-logons-plus-new-process-creation" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Looks for a failed-logon spike on a host — Windows Event 4625 (see
+  <a href="../windows-blue-team/#1-event-logs-the-core-of-detection">Windows Event IDs</a>) or a Linux
+  <a href="../linux-blue-team/#2-authentication-logs"><code>auth.log</code> failure burst</a> — and checks whether a new
+  process was created on that <em>same host</em> within a short window afterward, via
+  <a href="../windows-blue-team/#9-sysmon-enhanced-process-and-network-visibility">Sysmon Event ID 1</a>.</li>
+<li><strong>Use case:</strong> Either signal alone is weak. A failed-logon spike alone is often just a user who
+  forgot their password, or a misconfigured service account retrying. A new process alone is just...
+  a process starting, which happens constantly. But a failed-logon spike <em>immediately followed by</em> an
+  unexpected new process on the same host — especially if the account that eventually succeeded
+  logging in is not the one that normally uses that host — is a much stronger signal of a successful
+  brute-force followed by the attacker executing something.</li>
+<li><strong>Explain:</strong> In SPL this looks like running the Section 3 query, then for any host/time that
+  crosses the threshold, running a second search against Sysmon Event ID 1 data scoped to the same
+  host and a window of, say, 10 minutes after the last failed logon. Some SIEMs support this as a
+  single correlated search (Splunk's <code>transaction</code> or a sub-search; Elastic's sequence-based EQL
+  rules); conceptually it is always "signal A, then signal B, same host, short window" — correlating
+  two medium-confidence signals into one higher-confidence alert is the core idea to take away, more
+  than any specific query syntax.</li>
+</ul>
+<hr />
+<h2 id="8-dashboards-and-alerting-basics-concept">8. Dashboards and alerting basics (concept)<a class="headerlink" href="#8-dashboards-and-alerting-basics-concept" title="Permanent link">&para;</a></h2>
+<h3 id="what-a-soc-dashboard-typically-shows">What a SOC dashboard typically shows<a class="headerlink" href="#what-a-soc-dashboard-typically-shows" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> A single screen, usually built from several saved searches/visualizations, giving
+  an at-a-glance view of security posture.</li>
+<li><strong>Use case:</strong> Common panels include alert volume over time (is today busier than usual?), top
+  offenders (which users, hosts, or source IPs are generating the most alerts?), and open incidents
+  (what's still unresolved and who owns it?) — the things an analyst or manager needs to see first
+  thing in a shift without running a search.</li>
+<li><strong>Explain:</strong> A dashboard is built from the same search/aggregation building blocks covered in
+  Sections 2 and 4 — it's just those searches saved, scheduled to refresh, and arranged visually
+  instead of run ad hoc.</li>
+</ul>
+<h3 id="scheduled-searchalert-vs-real-time-alerting">Scheduled search/alert vs. real-time alerting<a class="headerlink" href="#scheduled-searchalert-vs-real-time-alerting" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> A scheduled search (also called a scheduled alert) runs a saved search on a fixed
+  interval (e.g. every 5 minutes) and checks the results against a condition. Real-time alerting
+  evaluates incoming events continuously as they arrive, without waiting for the next scheduled run.</li>
+<li><strong>Use case:</strong> Scheduled searches are cheaper on SIEM resources and fine for most detections;
+  real-time alerting trades more compute/licensing cost for lower detection latency, worth it for the
+  handful of detections where minutes of delay genuinely matters (e.g. active data exfiltration).</li>
+<li><strong>Explain:</strong> Most environments run almost everything as scheduled searches on a 5-15 minute
+  interval and reserve real-time alerting for a short list of the highest-severity detections.</li>
+</ul>
+<h3 id="alert-fatigue-operational-reality">Alert fatigue (operational reality)<a class="headerlink" href="#alert-fatigue-operational-reality" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does (concept):</strong> Alert fatigue is what happens when a SIEM generates more alerts than
+  analysts can meaningfully review, so real alerts get lost in a flood of noise, or analysts start
+  reflexively dismissing alerts without properly investigating them.</li>
+<li><strong>Use case:</strong> This is a real, common operational problem, not a hypothetical one — a brute-force
+  detection with too low a threshold (see the tuning note in Section 3), or a rule enabled without
+  reviewing its expected false-positive rate, can single-handedly bury a SOC in noise.</li>
+<li><strong>Explain:</strong> Tuning a detection — adjusting thresholds, adding exclusions for known-good behavior,
+  grouping related alerts together — is not optional polish; it's the difference between a detection
+  that gets investigated and one that gets permanently muted out of frustration. Every detection
+  shown in this page (the brute-force example especially) needs this kind of tuning against your own
+  environment's baseline before it goes live.</li>
+</ul>
+<hr />
+<h2 id="9-freeopen-source-options-for-a-home-lab">9. Free/open-source options for a home lab<a class="headerlink" href="#9-freeopen-source-options-for-a-home-lab" title="Permanent link">&para;</a></h2>
+<h3 id="wazuh">Wazuh<a class="headerlink" href="#wazuh" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> An open-source SIEM/XDR platform built on top of the Elastic Stack, with its own
+  free, lightweight host agent for collecting logs and telemetry from Windows, Linux, and macOS
+  endpoints.</li>
+<li><strong>Use case:</strong> A realistic way to practice everything in this page — ingesting logs, writing
+  detection rules, building dashboards — in a home lab, without an enterprise Splunk license. Deploy
+  the Wazuh manager on one VM, install its agent on a couple of test Windows/Linux VMs, and you have a
+  working small-scale SIEM to generate the kinds of events this page's queries search for.</li>
+<li><strong>Explain:</strong> This is a pointer, not an install guide — Wazuh's own documentation covers manager and
+  agent setup in detail; the relevant point here is that it exists, is free, and is Elastic-based, so
+  the KQL/Kibana concepts in Section 4 carry over directly.</li>
+</ul>
+<h3 id="security-onion">Security Onion<a class="headerlink" href="#security-onion" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> A free, open-source Linux distribution bundling network security monitoring
+  (Suricata/Zeek-style traffic inspection — see
+  <a href="../linux-blue-team/#13-intrusion-detection-basics">Linux Blue Team's intrusion detection section</a>)
+  together with log management, in one pre-integrated package.</li>
+<li><strong>Use case:</strong> An alternative home-lab option to Wazuh, leaning more toward network traffic analysis
+  alongside log collection rather than being purely a log/event SIEM — useful if you want to practice
+  correlating network-layer alerts with host-log detections (the kind of correlation described
+  conceptually in Section 7) in one environment.</li>
+<li><strong>Explain:</strong> Also a pointer rather than an install guide — the point to take away is that both
+  Wazuh and Security Onion exist specifically to let you practice this page's concepts hands-on
+  without enterprise tooling or licensing cost.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.instant", "navigation.indexes", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
