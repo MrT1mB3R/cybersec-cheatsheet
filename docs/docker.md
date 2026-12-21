@@ -31,14 +31,20 @@ Commands below assume Docker Desktop or Docker Engine is already installed.
 
 ### `docker version`
 - **What it does:** Shows the installed client and server (daemon) versions.
-- **Example:** `docker version`
+- **Example:**
+  ```bash
+  docker version
+  ```
 - **Explain:** Confirms the Docker daemon is actually running and reachable, not just that the CLI
   is installed.
 
 ### `docker info`
 - **What it does:** Shows daemon-level details: number of containers/images, storage driver,
   resource limits.
-- **Example:** `docker info`
+- **Example:**
+  ```bash
+  docker info
+  ```
 - **Explain:** Useful for a quick sanity check before starting a lab session, especially on a
   resource-constrained laptop.
 
@@ -49,20 +55,29 @@ Commands below assume Docker Desktop or Docker Engine is already installed.
 ### `docker run` (detached, interactive, ports, volumes)
 - **What it does:** Creates and starts a container from an image.
 - **Use case:** Launching a tool or a vulnerable app for a lab session.
-- **Example:** `docker run -d -it -p 8080:80 -v $(pwd)/data:/data --name labapp nginx`
+- **Example:**
+  ```bash
+  docker run -d -it -p 8080:80 -v $(pwd)/data:/data --name labapp nginx
+  ```
 - **Explain:** `-d` runs detached (background). `-it` allocates an interactive TTY (for a shell).
   `-p 8080:80` maps host port 8080 to container port 80. `-v $(pwd)/data:/data` mounts a host
   folder into the container. `--name` gives it a friendly name instead of a random one.
 
 ### `docker ps`
 - **What it does:** Lists running containers.
-- **Example:** `docker ps -a`
+- **Example:**
+  ```bash
+  docker ps -a
+  ```
 - **Explain:** `-a` includes stopped containers too, useful for finding a container you forgot to
   clean up.
 
 ### `docker stop` / `docker rm`
 - **What it does:** Stops a running container, or removes a stopped one.
-- **Example:** `docker stop labapp && docker rm labapp`
+- **Example:**
+  ```bash
+  docker stop labapp && docker rm labapp
+  ```
 - **Explain:** A container isn't fully gone until `rm`'d — `stop` just halts its process.
 
 ---
@@ -71,7 +86,11 @@ Commands below assume Docker Desktop or Docker Engine is already installed.
 
 ### `docker pull` / `docker images`
 - **What it does:** Downloads an image from a registry, or lists images already on disk.
-- **Example:** `docker pull bkimminich/juice-shop` then `docker images`
+- **Example:**
+  ```bash
+  docker pull bkimminich/juice-shop
+  docker images
+  ```
 - **Explain:** Pulling in advance avoids delays during a timed lab exercise or CTF.
 
 ### `docker build` — a minimal Dockerfile
@@ -91,7 +110,10 @@ Commands below assume Docker Desktop or Docker Engine is already installed.
 
 ### `docker rmi`
 - **What it does:** Removes an image from local disk.
-- **Example:** `docker rmi mini-kali`
+- **Example:**
+  ```bash
+  docker rmi mini-kali
+  ```
 - **Explain:** Fails if a container still references the image — remove the container first.
 
 ---
@@ -102,7 +124,10 @@ Commands below assume Docker Desktop or Docker Engine is already installed.
 - **What it does:** Runs OWASP Juice Shop, a deliberately vulnerable web app, in one command.
 - **Use case:** Practicing web app testing techniques (XSS, IDOR, SQLi) without installing anything
   on the host.
-- **Example:** `docker run -d -p 3000:3000 bkimminich/juice-shop`
+- **Example:**
+  ```bash
+  docker run -d -p 3000:3000 bkimminich/juice-shop
+  ```
 - **Explain:** Browse to `http://localhost:3000` once it's running. Tear it down and re-run for a
   clean state between attempts.
 
@@ -110,7 +135,10 @@ Commands below assume Docker Desktop or Docker Engine is already installed.
 - **What it does:** Runs a scanning tool from a container instead of installing it locally.
 - **Use case:** Quick, disposable tooling for a one-off engagement without polluting the host with
   dependencies.
-- **Example:** `docker run --rm instrumentisto/nmap -sV 10.0.0.0/24`
+- **Example:**
+  ```bash
+  docker run --rm instrumentisto/nmap -sV 10.0.0.0/24
+  ```
 - **Explain:** `--rm` automatically deletes the container once it exits, since you only need the
   output. This pattern is convenient for engagements where you want the tool available instantly
   and gone afterward.
@@ -122,8 +150,11 @@ Commands below assume Docker Desktop or Docker Engine is already installed.
 ### `docker network ls` / `create` / `inspect`
 - **What it does:** Lists, creates, and inspects Docker networks.
 - **Use case:** Isolating a lab's attacker/victim containers from the host's real LAN.
-- **Example:** `docker network create --driver bridge lab-net` then
-  `docker run -d --network lab-net --name victim bkimminich/juice-shop`
+- **Example:**
+  ```bash
+  docker network create --driver bridge lab-net
+  docker run -d --network lab-net --name victim bkimminich/juice-shop
+  ```
 - **Explain:** `docker network inspect lab-net` shows which containers are attached and their IPs.
 
 ### Bridge vs host vs none drivers
@@ -131,7 +162,10 @@ Commands below assume Docker Desktop or Docker Engine is already installed.
   via NAT; `host` shares the host's network stack directly; `none` disables networking entirely.
 - **Use case:** For containers running untrusted or exploit code, `none` or a dedicated isolated
   `bridge` network keeps traffic from reaching the host's real network.
-- **Example:** `docker run --network none --rm suspicious-tool`
+- **Example:**
+  ```bash
+  docker run --network none --rm suspicious-tool
+  ```
 - **Explain:** Avoid `--network host` for anything untrusted — it removes Docker's network
   isolation entirely, putting the container directly on the host's interfaces.
 
@@ -167,7 +201,11 @@ Commands below assume Docker Desktop or Docker Engine is already installed.
 
 ### `docker compose up` / `down`
 - **What it does:** Starts (or stops and removes) every service defined in the compose file.
-- **Example:** `docker compose up -d` and `docker compose down`
+- **Example:**
+  ```bash
+  docker compose up -d
+  docker compose down
+  ```
 - **Explain:** `-d` runs detached, matching `docker run -d`. `down` also removes the networks
   Compose created, leaving a clean slate for the next session.
 
@@ -216,13 +254,19 @@ Commands below assume Docker Desktop or Docker Engine is already installed.
 ### `docker system prune`
 - **What it does:** Removes stopped containers, unused networks, dangling images, and build cache.
 - **Use case:** Reclaiming disk space after a lab session or CTF.
-- **Example:** `docker system prune -a`
+- **Example:**
+  ```bash
+  docker system prune -a
+  ```
 - **Explain:** `-a` also removes unused images, not just dangling ones — use without `-a` first if
   unsure what you'll need again.
 
 ### `docker volume prune`
 - **What it does:** Removes volumes not currently used by any container.
-- **Example:** `docker volume prune`
+- **Example:**
+  ```bash
+  docker volume prune
+  ```
 - **Explain:** Run this after `docker system prune` if a lab database or app stored data in a named
   volume you no longer need.
 

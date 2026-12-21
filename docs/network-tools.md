@@ -13,30 +13,45 @@ blue team uses them to see what is talking to what.
 ### `ip a` (Linux) / `ipconfig /all` (Windows)
 - **What it does:** Shows your IP address, subnet, MAC address, and DNS servers.
 - **Use case:** First thing on any box - "Where am I on the network?"
-- **Example:** `ip a`
+- **Example:**
+  ```bash
+  ip a
+  ```
 - **Explain:** `ip a` = "ip address show". Look for `inet 10.0.0.5/24` - your IP and subnet.
 
 ### `ifconfig` (Linux/macOS, legacy)
 - **What it does:** Older equivalent of `ip a` - still present on many systems and in older write-ups.
 - **Use case:** Fallback when `ip` is not installed (minimal containers, old BSD-derived systems).
-- **Example:** `ifconfig -a`
+- **Example:**
+  ```bash
+  ifconfig -a
+  ```
 - **Explain:** `-a` shows all interfaces, including ones that are down.
 
 ### `ip route` (Linux) / `route print` (Windows)
 - **What it does:** Shows the routing table - where traffic goes (default gateway).
 - **Use case:** Find pivot routes (red team) or verify routing after an incident (blue team).
-- **Example:** `ip route`
+- **Example:**
+  ```bash
+  ip route
+  ```
 - **Explain:** A `default via 10.0.0.1` line means traffic to unknown networks goes to 10.0.0.1.
 
 ### `hostname` (both)
 - **What it does:** Prints the machine name.
-- **Example:** `hostname`
+- **Example:**
+  ```bash
+  hostname
+  ```
 - **Explain:** Hostnames often reveal purpose (`sql-prod-02`, `dc01`).
 
 ### `Get-NetIPConfiguration` (Windows PowerShell)
 - **What it does:** PowerShell-native equivalent of `ipconfig /all`, returned as objects instead of text.
 - **Use case:** Scripting a network inventory across many Windows hosts.
-- **Example:** `Get-NetIPConfiguration | Format-List`
+- **Example:**
+  ```bash
+  Get-NetIPConfiguration | Format-List
+  ```
 - **Explain:** Returns interface, IPv4/IPv6 address, and DNS server as PowerShell objects you can filter with
   `Where-Object` or export with `Export-Csv`.
 
@@ -47,25 +62,37 @@ blue team uses them to see what is talking to what.
 ### `ss -tulpn` (Linux)
 - **What it does:** Lists listening TCP/UDP sockets and the process that owns each one.
 - **Use case:** Blue team: "What is listening on this server that should not be?"
-- **Example:** `sudo ss -tulpn`
+- **Example:**
+  ```bash
+  sudo ss -tulpn
+  ```
 - **Explain:** `-t` TCP, `-u` UDP, `-l` listening only, `-p` show process, `-n` numeric (no name lookup).
 
 ### `netstat -ano` (Windows)
 - **What it does:** Lists TCP/UDP connections and listeners with the owning Process ID (PID).
 - **Use case:** Find which process owns a suspicious port.
-- **Example:** `netstat -ano | findstr LISTENING`
+- **Example:**
+  ```bash
+  netstat -ano | findstr LISTENING
+  ```
 - **Explain:** `-a` all, `-n` numeric, `-o` show PID. Then look up the PID with `tasklist /fi "PID eq 1234"`.
 
 ### `Get-NetTCPConnection` (Windows PowerShell)
 - **What it does:** Object-based equivalent of `netstat`, easy to filter and pipe to `Get-Process`.
 - **Use case:** Quickly tie a port back to a process name without manually cross-referencing a PID.
-- **Example:** `Get-NetTCPConnection -State Listen | Select-Object LocalAddress,LocalPort,OwningProcess`
+- **Example:**
+  ```bash
+  Get-NetTCPConnection -State Listen | Select-Object LocalAddress,LocalPort,OwningProcess
+  ```
 - **Explain:** `-State Listen` filters to listening sockets only; pipe `OwningProcess` into
   `Get-Process -Id` to resolve the process name.
 
 ### `lsof -i -P -n` (Linux)
 - **What it does:** Lists open network connections per process.
-- **Example:** `sudo lsof -i -P -n | grep ESTABLISHED`
+- **Example:**
+  ```bash
+  sudo lsof -i -P -n | grep ESTABLISHED
+  ```
 - **Explain:** `-P` numeric ports, `-n` numeric IPs. Shows active connections.
 
 ---
@@ -75,13 +102,19 @@ blue team uses them to see what is talking to what.
 ### `arp -a` (both)
 - **What it does:** Shows the ARP cache - IP-to-MAC mappings for devices recently seen on the LAN.
 - **Use case:** Find other live hosts on the local network; spot ARP spoofing (one MAC claiming many IPs).
-- **Example:** `arp -a`
+- **Example:**
+  ```bash
+  arp -a
+  ```
 - **Explain:** Two different IPs with the *same* MAC address is a red flag for ARP spoofing.
 
 ### `arping` (Linux, and Windows via third-party build)
 - **What it does:** Sends ARP request packets to a specific IP on the local subnet, like `ping` but at Layer 2.
 - **Use case:** Check if a host is alive on the LAN even when ICMP is firewalled, since ARP usually is not.
-- **Example:** `sudo arping -c 4 10.0.0.15`
+- **Example:**
+  ```bash
+  sudo arping -c 4 10.0.0.15
+  ```
 - **Explain:** `-c 4` sends 4 requests. A reply proves the host is up and gives its MAC address, independent
   of any IP-layer firewall rule.
 
@@ -89,12 +122,18 @@ blue team uses them to see what is talking to what.
 - **What it does:** Passively listens for, or actively sends, ARP traffic to build a list of live hosts
   and their vendor (from the MAC's OUI) on the local subnet.
 - **Use case:** Fast way to inventory an unfamiliar LAN before running a full port scan.
-- **Example:** `sudo netdiscover -i eth0 -r 10.0.0.0/24`
+- **Example:**
+  ```bash
+  sudo netdiscover -i eth0 -r 10.0.0.0/24
+  ```
 - **Explain:** `-i` interface, `-r` range to actively probe. Without `-r` it just listens passively, which is
   quieter but slower to populate.
 
 ### Clearing a stale ARP entry (Windows)
-- **Example:** `arp -d *`
+- **Example:**
+  ```bash
+  arp -d *
+  ```
 - **Explain:** `-d *` deletes all cached ARP entries, forcing fresh resolution. Useful after a suspected
   spoofing incident or when a host's MAC address legitimately changed (e.g. new NIC).
 
@@ -105,8 +144,14 @@ blue team uses them to see what is talking to what.
 ### `traceroute` (Linux/macOS) / `tracert` (Windows)
 - **What it does:** Shows every router hop between you and a destination, with round-trip time per hop.
 - **Use case:** Diagnose where traffic is being dropped or slowed; map network topology during recon.
-- **Example (Linux):** `traceroute -n 8.8.8.8`
-- **Example (Windows):** `tracert -d 8.8.8.8`
+- **Example (Linux):**
+  ```bash
+  traceroute -n 8.8.8.8
+  ```
+- **Example (Windows):**
+  ```bash
+  tracert -d 8.8.8.8
+  ```
 - **Explain:** `-n` / `-d` skip reverse DNS lookups (faster, less noisy). Both work by sending packets with
   increasing TTL and reading the "TTL exceeded" replies from each hop - but Linux `traceroute` defaults to
   UDP probes while Windows `tracert` defaults to ICMP, so results can differ when a firewall treats the two
@@ -116,14 +161,20 @@ blue team uses them to see what is talking to what.
 - **What it does:** Combines `tracert` and `ping` - traces the path, then sends repeated pings to every
   hop to compute per-hop packet loss.
 - **Use case:** Identify exactly which hop is dropping packets, not just that the path is slow.
-- **Example:** `pathping -n 8.8.8.8`
+- **Example:**
+  ```bash
+  pathping -n 8.8.8.8
+  ```
 - **Explain:** `-n` skips DNS resolution. Takes longer than `tracert` because it samples every hop over time,
   but the loss-percentage column pinpoints the flaky link.
 
 ### `mtr` (Linux, "My Traceroute")
 - **What it does:** A live, continuously-updating combination of `traceroute` and `ping` in one screen.
 - **Use case:** Watch a path in real time while troubleshooting intermittent connectivity.
-- **Example:** `mtr -n 8.8.8.8`
+- **Example:**
+  ```bash
+  mtr -n 8.8.8.8
+  ```
 - **Explain:** `-n` numeric output. Press `q` to quit; use `mtr -rn -c 100 8.8.8.8` for a one-shot report
   (`-r` report mode, `-c 100` send 100 packets) suitable for pasting into a ticket.
 
@@ -148,26 +199,38 @@ scan usually mixes a scan type, a timing template, and optional scripts.
 ### `nmap -sn` - host discovery (ping sweep)
 - **What it does:** Finds which hosts are alive without scanning ports.
 - **Use case:** First step on a new subnet.
-- **Example:** `nmap -sn 10.0.0.0/24`
+- **Example:**
+  ```bash
+  nmap -sn 10.0.0.0/24
+  ```
 - **Explain:** `-sn` = no port scan. `/24` = 256 addresses.
 
 ### `nmap -sS -p-` - full TCP port scan (SYN scan)
 - **What it does:** Checks all 65,535 TCP ports using half-open SYN packets. Needs root/admin.
 - **Use case:** Find services on an in-scope host that are on unusual ports.
-- **Example:** `sudo nmap -sS -p- --min-rate 5000 10.0.0.15`
+- **Example:**
+  ```bash
+  sudo nmap -sS -p- --min-rate 5000 10.0.0.15
+  ```
 - **Explain:** `-p-` all ports, `--min-rate` sends faster (noisier; check scope rules).
 
 ### `nmap -sT` - TCP connect scan (no root needed)
 - **What it does:** Completes a full TCP three-way handshake per port instead of a half-open SYN.
 - **Use case:** Scanning from a host/account without raw-socket privileges (no root, no admin).
-- **Example:** `nmap -sT -p 1-1000 10.0.0.15`
+- **Example:**
+  ```bash
+  nmap -sT -p 1-1000 10.0.0.15
+  ```
 - **Explain:** Slower and more visible in logs than `-sS` because every connection fully completes
   and is more likely to be recorded by the target application, not just the firewall.
 
 ### `nmap -sU` - UDP port scan
 - **What it does:** Scans UDP ports (DNS, SNMP, DHCP, NTP and similar services live here).
 - **Use case:** Many real services (DNS 53, SNMP 161) are UDP-only and are invisible to a TCP-only scan.
-- **Example:** `sudo nmap -sU --top-ports 50 10.0.0.15`
+- **Example:**
+  ```bash
+  sudo nmap -sU --top-ports 50 10.0.0.15
+  ```
 - **Explain:** `--top-ports 50` limits to the 50 most common UDP ports because a full `-sU -p-` scan is
   extremely slow - UDP has no handshake, so nmap must wait for a timeout or ICMP "port unreachable" to
   conclude a port is closed.
@@ -175,7 +238,10 @@ scan usually mixes a scan type, a timing template, and optional scripts.
 ### `nmap -sV -sC -O` - version, scripts, OS
 - **What it does:** Detects service versions, runs default safe scripts, guesses the OS.
 - **Use case:** Turn open ports into a list of software to research (CVE lookup).
-- **Example:** `sudo nmap -sV -sC -O -oN scan.txt 10.0.0.15`
+- **Example:**
+  ```bash
+  sudo nmap -sV -sC -O -oN scan.txt 10.0.0.15
+  ```
 - **Explain:** `-sV` versions, `-sC` default scripts, `-O` OS detection, `-oN` save output to scan.txt.
 
 ### Timing templates (`-T0` to `-T5`)
@@ -189,7 +255,10 @@ scan usually mixes a scan type, a timing template, and optional scripts.
 | `-T4` Aggressive | Fast, assumes a reliable fast network | Typical for lab/CTF or internal pentests |
 | `-T5` Insane | Fastest, sacrifices accuracy | Time-boxed scans where some misses are acceptable |
 
-- **Example:** `nmap -sS -T4 -p- 10.0.0.15`
+- **Example:**
+  ```bash
+  nmap -sS -T4 -p- 10.0.0.15
+  ```
 - **Explain:** Higher `-T` values send probes faster and wait less for responses, which is faster but more
   likely to trigger IDS/IPS alerts and to miss slow-to-respond hosts.
 
@@ -197,17 +266,26 @@ scan usually mixes a scan type, a timing template, and optional scripts.
 - **What it does:** Runs Nmap Scripting Engine (NSE) Lua scripts for extra detection, from banner grabs to
   vulnerability checks.
 - **Use case:** Extend a scan beyond open/closed port state into "is this specific thing misconfigured?"
-- **Example:** `nmap -sV --script=default,safe -p 80,443 10.0.0.15`
+- **Example:**
+  ```bash
+  nmap -sV --script=default,safe -p 80,443 10.0.0.15
+  ```
 - **Explain:** `--script=default` runs the scripts tagged `default` (balanced, low risk) with `-sC`
   equivalent behavior; `safe` restricts to scripts that shouldn't crash or disrupt the target.
 
 ### `nmap --script vuln` - vulnerability scripts (LAB or authorized only)
 - **What it does:** Runs NSE scripts that check for known vulnerabilities.
-- **Example:** `nmap --script vuln -p 445 10.0.0.15`
+- **Example:**
+  ```bash
+  nmap --script vuln -p 445 10.0.0.15
+  ```
 - **Explain:** Some vuln scripts send test payloads. Confirm scope first; avoid on production.
 
 ### `nmap -oA` - save output in all formats
-- **Example:** `nmap -sV -oA lab-scan 10.0.0.15`
+- **Example:**
+  ```bash
+  nmap -sV -oA lab-scan 10.0.0.15
+  ```
 - **Explain:** Creates `lab-scan.nmap`, `lab-scan.gnmap`, and `lab-scan.xml` for reports and tools.
 
 ### Common real-world scan recipes
@@ -231,7 +309,10 @@ scan usually mixes a scan type, a timing template, and optional scripts.
 - **Use case:** Preferred over Nmap when the target range is very large (a `/8`, a whole ASN, or
   "every host on this /16") and you just need "what's listening on port 443 anywhere here" before doing
   detailed Nmap scans on the hits.
-- **Example:** `sudo masscan -p443 10.0.0.0/16 --rate 10000 -oL masscan-results.txt`
+- **Example:**
+  ```bash
+  sudo masscan -p443 10.0.0.0/16 --rate 10000 -oL masscan-results.txt
+  ```
 - **Explain:** `-p443` the port to scan, `--rate 10000` packets per second (tune down on networks that
   can't absorb a flood), `-oL` list output format. Follow up with `nmap -sV` on just the hosts that
   responded to get service detail, since masscan itself does minimal service fingerprinting.
@@ -252,24 +333,39 @@ Nmap) or PowerShell `Test-NetConnection`.
 - **Explain:** `-z` scan without sending data, `-v` verbose. Windows prints `TcpTestSucceeded : True`.
 
 ### Scan a range of ports with nc
-- **Example:** `nc -zv 10.0.0.15 20-25`
+- **Example:**
+  ```bash
+  nc -zv 10.0.0.15 20-25
+  ```
 - **Use case:** A lightweight alternative to Nmap when only `nc` is available on the box you're on.
 - **Explain:** `-z` + a port range checks each port in turn; much slower than Nmap on large ranges but
   needs no extra tooling.
 
 ### Listen on a port (LAB ONLY for shells)
-- **Example:** `nc -lvnp 4444`
+- **Example:**
+  ```bash
+  nc -lvnp 4444
+  ```
 - **Explain:** `-l` listen, `-v` verbose, `-n` no DNS, `-p 4444` port. Used in lab exercises to receive a
   connection. Unexpected listeners on production systems are a classic detection trigger.
 
 ### Banner grab (see what a service says)
-- **Example:** `nc -nv 10.0.0.15 22`
+- **Example:**
+  ```bash
+  nc -nv 10.0.0.15 22
+  ```
 - **Explain:** Connects to port 22 and prints the SSH banner, e.g. `SSH-2.0-OpenSSH_8.9p1`, which shows
   the software version.
 
 ### Simple chat / listener mode
-- **Example (listener):** `nc -lvnp 5555`
-- **Example (connect to it):** `nc 10.0.0.15 5555`
+- **Example (listener):**
+  ```bash
+  nc -lvnp 5555
+  ```
+- **Example (connect to it):**
+  ```bash
+  nc 10.0.0.15 5555
+  ```
 - **Explain:** Whatever is typed on one end appears on the other - a minimal two-way text channel, handy
   for confirming a path is usable before relying on it for anything more complex.
 
@@ -283,7 +379,10 @@ Nmap) or PowerShell `Test-NetConnection`.
 ### `ncat` extras over classic `nc` (cross-platform, ships with Nmap)
 - **What it does:** A modern `nc` replacement with built-in SSL/TLS, proxy support, and better Windows
   compatibility.
-- **Example:** `ncat --ssl -lvp 4444`
+- **Example:**
+  ```bash
+  ncat --ssl -lvp 4444
+  ```
 - **Explain:** `--ssl` wraps the listener in TLS, useful in a lab when you specifically want to practice
   decrypting or analyzing encrypted traffic.
 
@@ -296,11 +395,17 @@ Nmap) or PowerShell `Test-NetConnection`.
   SSL) - think of it as netcat's much more flexible sibling.
 - **Use case:** Port redirection/pivoting (e.g. forward a port from a jump host into an internal segment),
   or quickly standing up a TLS-wrapped listener for testing.
-- **Example (simple TCP relay/port forward):** `socat TCP-LISTEN:8080,fork TCP:10.0.0.15:80`
+- **Example (simple TCP relay/port forward):**
+  ```bash
+  socat TCP-LISTEN:8080,fork TCP:10.0.0.15:80
+  ```
 - **Explain:** `TCP-LISTEN:8080,fork` listens on local port 8080 and spawns a new process per connection
   (`fork`); `TCP:10.0.0.15:80` is where each connection gets relayed to. Net effect: anything hitting this
   host on 8080 transparently reaches 10.0.0.15:80.
-- **Example (simple listener, like nc):** `socat - TCP-LISTEN:4444`
+- **Example (simple listener, like nc):**
+  ```bash
+  socat - TCP-LISTEN:4444
+  ```
 - **Explain:** `-` means "connect this side to stdin/stdout", so typed input/output behaves like a basic
   netcat listener.
 
@@ -311,7 +416,10 @@ Nmap) or PowerShell `Test-NetConnection`.
 ### `tcpdump` basics (Linux)
 - **What it does:** Captures network packets from the command line.
 - **Use case:** Blue team: confirm whether a host is contacting a suspicious IP.
-- **Example:** `sudo tcpdump -i eth0 -nn host 203.0.113.50 -w capture.pcap`
+- **Example:**
+  ```bash
+  sudo tcpdump -i eth0 -nn host 203.0.113.50 -w capture.pcap
+  ```
 - **Explain:** `-i eth0` interface, `-nn` no name or port lookups, `host` filter, `-w` write to a file for Wireshark.
 
 ### Capture filter building blocks
@@ -325,28 +433,43 @@ Nmap) or PowerShell `Test-NetConnection`.
 | `port 443` | Traffic on that port, either direction |
 | `tcp` / `udp` / `icmp` | Traffic of that protocol only |
 
-- **Example (combine with `and`/`or`):** `sudo tcpdump -i eth0 -nn '(host 10.0.0.15 and port 443) or icmp'`
+- **Example (combine with `and`/`or`):**
+  ```bash
+  sudo tcpdump -i eth0 -nn '(host 10.0.0.15 and port 443) or icmp'
+  ```
 - **Explain:** Parentheses and boolean operators let you narrow a busy interface down to exactly the
   conversation you care about.
 
 ### Capture only SYN packets (new connection attempts)
-- **Example:** `sudo tcpdump -i eth0 -nn 'tcp[tcpflags] & (tcp-syn) != 0 and tcp[tcpflags] & (tcp-ack) = 0'`
+- **Example:**
+  ```bash
+  sudo tcpdump -i eth0 -nn 'tcp[tcpflags] & (tcp-syn) != 0 and tcp[tcpflags] & (tcp-ack) = 0'
+  ```
 - **Use case:** See every *new* outbound/inbound connection attempt without the noise of established
   traffic - useful for spotting a host quietly beaconing out or scanning in.
 - **Explain:** This checks the raw TCP flags byte for the SYN bit set and the ACK bit clear, which is
   true only on the first packet of a handshake.
 
 ### `tcpdump` - only DNS queries
-- **Example:** `sudo tcpdump -i any -nn port 53`
+- **Example:**
+  ```bash
+  sudo tcpdump -i any -nn port 53
+  ```
 - **Explain:** Shows every DNS lookup. Useful for spotting DNS tunnelling or beaconing to odd domains.
 
 ### Capture to a file for later analysis in Wireshark
-- **Example:** `sudo tcpdump -i eth0 -nn -s 0 -w incident.pcap`
+- **Example:**
+  ```bash
+  sudo tcpdump -i eth0 -nn -s 0 -w incident.pcap
+  ```
 - **Explain:** `-s 0` captures the full packet (no snaplen truncation) so nothing is lost when you later
   open `incident.pcap` in Wireshark for deeper inspection.
 
 ### Reading a pcap file back on the command line
-- **Example:** `tcpdump -nn -r incident.pcap port 53`
+- **Example:**
+  ```bash
+  tcpdump -nn -r incident.pcap port 53
+  ```
 - **Explain:** `-r` reads from a file instead of a live interface; filters still apply, so you can slice
   a large capture down without opening a GUI.
 
@@ -355,17 +478,26 @@ Nmap) or PowerShell `Test-NetConnection`.
 ## 10. Wireshark and tshark
 
 ### `tshark` (Wireshark CLI, both platforms)
-- **Example:** `tshark -r capture.pcap -Y "http.request" -T fields -e ip.src -e http.host -e http.request.uri`
+- **Example:**
+  ```bash
+  tshark -r capture.pcap -Y "http.request" -T fields -e ip.src -e http.host -e http.request.uri
+  ```
 - **Explain:** `-r` read a capture, `-Y` display filter, `-T fields -e` print selected fields. Gives
   a quick list of web requests.
 
 ### `tshark` live capture equivalent of a tcpdump filter
-- **Example:** `tshark -i eth0 -f "port 53"`
+- **Example:**
+  ```bash
+  tshark -i eth0 -f "port 53"
+  ```
 - **Explain:** `-f` takes a **capture filter** (BPF syntax, same language as tcpdump) and applies it while
   capturing live, which is different from `-Y`'s **display filter** syntax used on already-captured data.
 
 ### Exporting objects from a capture (e.g. files transferred over HTTP)
-- **Example:** `tshark -r capture.pcap --export-objects http,./extracted-http-files`
+- **Example:**
+  ```bash
+  tshark -r capture.pcap --export-objects http,./extracted-http-files
+  ```
 - **Explain:** Pulls any file Wireshark can reconstruct from HTTP traffic (images, downloads) out of the
   pcap into a folder - the same feature as Wireshark's GUI menu **File > Export Objects > HTTP**.
 
@@ -388,42 +520,68 @@ Nmap) or PowerShell `Test-NetConnection`.
 ## 11. DNS tools deep dive
 
 ### `dig` (Linux, also available for Windows/macOS)
-- **Example (basic A record):** `dig +short A example.com`
-- **Example (specific record types):** `dig MX example.com`, `dig TXT example.com`, `dig NS example.com`,
-  `dig ANY example.com`
+- **Example (basic A record):**
+  ```bash
+  dig +short A example.com
+  ```
+- **Example (specific record types):**
+  ```bash
+  dig MX example.com
+  dig TXT example.com
+  dig NS example.com
+  dig ANY example.com
+  ```
 - **Explain:** `+short` prints only the answer. `MX` = mail servers, `TXT` = free-text records (often SPF/
   DKIM/verification strings), `NS` = authoritative name servers, `ANY` asks for every record type the
   server will return (many resolvers now restrict `ANY` due to abuse in DNS amplification attacks).
 
 ### `dig -x` - reverse lookup (IP to hostname)
-- **Example:** `dig -x 8.8.8.8`
+- **Example:**
+  ```bash
+  dig -x 8.8.8.8
+  ```
 - **Explain:** `-x` builds the special `in-addr.arpa` query for you automatically instead of you having to
   reverse the IP octets yourself.
 
 ### `dig @resolver` - query a specific DNS server
-- **Example:** `dig @1.1.1.1 example.com`
+- **Example:**
+  ```bash
+  dig @1.1.1.1 example.com
+  ```
 - **Explain:** `@1.1.1.1` sends the query directly to that resolver instead of your system's configured
   one - useful to compare answers (e.g. check if a domain is using split-horizon/internal DNS) or to query
   a target's own authoritative server directly.
 
 ### `dig AXFR` - zone transfer check
-- **Example:** `dig AXFR @ns1.example.com example.com`
+- **Example:**
+  ```bash
+  dig AXFR @ns1.example.com example.com
+  ```
 - **Explain:** `AXFR` asks for a full **zone transfer** - every record the server holds for that zone in
   one response. This should only succeed for the zone's own secondary name servers. A zone transfer that
   succeeds for an outside, unauthenticated client is a misconfiguration and a real finding: it hands an
   attacker a complete map of internal hostnames (and sometimes IPs) in one query.
 
 ### `nslookup` (Windows and Linux)
-- **Example:** `nslookup -type=MX example.com`
+- **Example:**
+  ```bash
+  nslookup -type=MX example.com
+  ```
 - **Explain:** Asks DNS for mail servers (MX). Other types: `A` (IPv4), `TXT`, `NS`, `SOA`.
 
 ### `host` (Linux, simple one-liner alternative to dig)
-- **Example:** `host -t TXT example.com`
+- **Example:**
+  ```bash
+  host -t TXT example.com
+  ```
 - **Explain:** `-t TXT` record type. `host` output is terser than `dig`'s, good for quick scripting where
   you just need the answer, not the full query/response detail.
 
 ### Windows: find domain controllers via SRV records
-- **Example:** `nslookup -type=SRV _ldap._tcp.dc._msdcs.corp.local`
+- **Example:**
+  ```bash
+  nslookup -type=SRV _ldap._tcp.dc._msdcs.corp.local
+  ```
 - **Explain:** Lists domain controllers in the `corp.local` domain. Useful for red team AD recon (authorized).
 
 ---
@@ -431,48 +589,75 @@ Nmap) or PowerShell `Test-NetConnection`.
 ## 12. Web and TLS tools
 
 ### `curl -I` - check HTTP headers
-- **Example:** `curl -I https://example.com`
+- **Example:**
+  ```bash
+  curl -I https://example.com
+  ```
 - **Explain:** `-I` fetch headers only. Look for missing `Strict-Transport-Security`,
   `Content-Security-Policy`, or a `Server:` banner that reveals versions.
 
 ### `curl -v` - see the full handshake
-- **Example:** `curl -v https://10.0.0.15:8443/`
+- **Example:**
+  ```bash
+  curl -v https://10.0.0.15:8443/
+  ```
 - **Explain:** Shows TLS version, certificate, and redirects.
 
 ### `curl -L` - follow redirects
-- **Example:** `curl -L -I https://example.com`
+- **Example:**
+  ```bash
+  curl -L -I https://example.com
+  ```
 - **Explain:** `-L` follows `3xx` redirects instead of just showing the redirect response, so you see
   headers from the final destination too. Combine with `-I` to see each hop's status by adding `-v`.
 
 ### `curl -X POST -d` - send a POST request with data
-- **Example:** `curl -X POST -d 'username=test&password=test' https://10.0.0.15/login`
+- **Example:**
+  ```bash
+  curl -X POST -d 'username=test&password=test' https://10.0.0.15/login
+  ```
 - **Explain:** `-X POST` sets the HTTP method, `-d` sends form-encoded data in the body. Use
   `-H "Content-Type: application/json" -d '{"user":"test"}'` for a JSON API instead.
 
 ### `curl -u` - HTTP Basic authentication
-- **Example:** `curl -u admin:password https://10.0.0.15/admin`
+- **Example:**
+  ```bash
+  curl -u admin:password https://10.0.0.15/admin
+  ```
 - **Explain:** `-u user:pass` sends the `Authorization: Basic ...` header automatically (base64-encoded,
   not encrypted - only safe over HTTPS).
 
 ### `curl -k` - ignore TLS certificate errors (lab/testing only)
-- **Example:** `curl -k https://10.0.0.15/`
+- **Example:**
+  ```bash
+  curl -k https://10.0.0.15/
+  ```
 - **Explain:** `-k` skips certificate validation, so it works against self-signed lab certs. Never use
   `-k` against a production system you are trying to validate the certificate *of* - that defeats the
   point of the check.
 
 ### `curl -w` - measure request timing
-- **Example:** `curl -o /dev/null -s -w 'DNS: %{time_namelookup}s Connect: %{time_connect}s TLS: %{time_appconnect}s Total: %{time_total}s\n' https://example.com`
+- **Example:**
+  ```bash
+  curl -o /dev/null -s -w 'DNS: %{time_namelookup}s Connect: %{time_connect}s TLS: %{time_appconnect}s Total: %{time_total}s\n' https://example.com
+  ```
 - **Explain:** `-w` prints custom output using these timing variables after the request; `-o /dev/null -s`
   discards the body and silences the progress meter so only the timing line shows. Useful for spotting a
   slow TLS handshake vs. a slow server response during availability testing.
 
 ### `openssl s_client` - inspect a TLS certificate
-- **Example:** `openssl s_client -connect example.com:443 -servername example.com < /dev/null | openssl x509 -noout -dates -subject -issuer`
+- **Example:**
+  ```bash
+  openssl s_client -connect example.com:443 -servername example.com < /dev/null | openssl x509 -noout -dates -subject -issuer
+  ```
 - **Explain:** Shows the certificate's dates, subject, and issuer. Expired or self-signed certs are findings.
   (On Windows PowerShell, check the certificate in the browser or use `Invoke-WebRequest`.)
 
 ### Check which TLS versions/ciphers a server accepts
-- **Example:** `nmap --script ssl-enum-ciphers -p 443 example.com`
+- **Example:**
+  ```bash
+  nmap --script ssl-enum-ciphers -p 443 example.com
+  ```
 - **Explain:** Lists protocols and ciphers. Flag TLS 1.0, TLS 1.1, and weak ciphers (e.g. RC4, export
   ciphers, anything without forward secrecy).
 
@@ -482,7 +667,10 @@ Nmap) or PowerShell `Test-NetConnection`.
   certificate chain issues, and HSTS/HPKP header checks, all in one report.
 - **Use case:** Reach for it when a finding needs to cite specifics ("supports TLS 1.0 and the CBC ciphers
   vulnerable to BEAST") rather than a quick yes/no.
-- **Example:** `./testssl.sh https://example.com`
+- **Example:**
+  ```bash
+  ./testssl.sh https://example.com
+  ```
 - **Explain:** Produces a long, color-coded report; `--json` or `--html` output is easier to attach to a
   report than terminal text.
 
@@ -546,9 +734,18 @@ These are GUI tools, not single commands, so this is a conceptual pointer rather
 - **Use case:** The first, simplest check for "is this host reachable, and how healthy is the path?" -
   also used during an engagement to confirm a target/segment stays available (availability testing) while
   other tests run.
-- **Example (Linux, continuous):** `ping 10.0.0.15`
-- **Example (Windows, fixed count):** `ping -n 10 10.0.0.15`
-- **Example (Linux, fixed count):** `ping -c 10 10.0.0.15`
+- **Example (Linux, continuous):**
+  ```bash
+  ping 10.0.0.15
+  ```
+- **Example (Windows, fixed count):**
+  ```bash
+  ping -n 10 10.0.0.15
+  ```
+- **Example (Linux, fixed count):**
+  ```bash
+  ping -c 10 10.0.0.15
+  ```
 - **Example (custom packet size):** `ping -s 1472 10.0.0.15` (Linux) / `ping -l 1472 10.0.0.15` (Windows)
 - **Explain:** Linux `ping` runs until stopped (Ctrl+C) by default; Windows defaults to 4 packets and stops.
   `-c`/`-n` set a fixed packet count. `-s`/`-l` set the payload size, useful for testing MTU/fragmentation
@@ -559,8 +756,14 @@ These are GUI tools, not single commands, so this is a conceptual pointer rather
   `ping` which only measures latency and loss.
 - **Use case:** During an engagement or troubleshooting session, confirm whether a slow application is
   due to the network itself (limited bandwidth) or something else (application, disk, CPU).
-- **Example (server side):** `iperf3 -s`
-- **Example (client side):** `iperf3 -c 10.0.0.15 -t 10`
+- **Example (server side):**
+  ```bash
+  iperf3 -s
+  ```
+- **Example (client side):**
+  ```bash
+  iperf3 -c 10.0.0.15 -t 10
+  ```
 - **Explain:** `-s` runs as a listening server; `-c` connects to it as a client, `-t 10` runs the test for
   10 seconds. Requires `iperf3` running on *both* ends (it is a dedicated test tool, not something you
   point at an arbitrary target), so it's typically used lab-side or with cooperation from the system owner.
@@ -601,7 +804,10 @@ network access, since it puts you on the internal segment without exposing it to
   server address, port, protocol, and certificates/keys needed to authenticate.
 - **Use case:** The most common way engagements and CTF platforms (HTB, THM, custom ranges) distribute
   lab access - download one file, run one command, and you're routed onto the internal test network.
-- **Example:** `sudo openvpn --config lab-access.ovpn`
+- **Example:**
+  ```bash
+  sudo openvpn --config lab-access.ovpn
+  ```
 - **Explain:** `--config` points at the profile. Leave the terminal running in the foreground (or use
   `--daemon` to background it); a new `tun0` interface appears with an internal IP once the handshake
   completes - verify with `ip a` (section 1).
@@ -611,7 +817,10 @@ network access, since it puts you on the internal segment without exposing it to
   the tunnel and routing, and the kernel module (or a small userspace daemon) handles the rest.
 - **Use case:** Increasingly common for engagement VPN access because setup is faster and the config is
   easy to audit by eye; also widely used for home-lab and site-to-site links.
-- **Example:** `sudo wg-quick up wg0`
+- **Example:**
+  ```bash
+  sudo wg-quick up wg0
+  ```
 - **Explain:** `wg-quick` reads `/etc/wireguard/wg0.conf` and brings the tunnel interface up in one step
   (equivalent teardown: `wg-quick down wg0`). Check tunnel status/handshake time with `sudo wg show`.
 
@@ -657,7 +866,10 @@ Section 5 already covers scan types, timing, and running NSE script categories (
 - **What it does:** As in section 5, this skips port scanning entirely and only asks "is this host up?"
 - **Use case:** The fastest possible first pass on a large, unfamiliar range before committing time to a
   full port scan on every live host.
-- **Example:** `nmap -sn 10.0.0.0/24 -oG - | grep Up`
+- **Example:**
+  ```bash
+  nmap -sn 10.0.0.0/24 -oG - | grep Up
+  ```
 - **Explain:** Combine with `-oG -` (grepable output to stdout) and `grep Up` to get a bare list of live
   IPs with no extra noise - handy for piping straight into another tool.
 
@@ -669,8 +881,14 @@ Section 5 already covers scan types, timing, and running NSE script categories (
 | `http-title` | Grabs the `<title>` of a web page on every HTTP(S) port found - fast way to triage many hosts |
 | `ssl-cert` | Pulls the TLS certificate's subject, issuer, and validity dates without a separate `openssl` call |
 
-- **Example:** `nmap -p 445 --script smb-enum-shares -T4 10.0.0.0/24`
-- **Example:** `nmap -p 80,443 --script http-title,ssl-cert 10.0.0.0/24`
+- **Example:**
+  ```bash
+  nmap -p 445 --script smb-enum-shares -T4 10.0.0.0/24
+  ```
+- **Example:**
+  ```bash
+  nmap -p 80,443 --script http-title,ssl-cert 10.0.0.0/24
+  ```
 - **Explain:** Running `http-title` and `ssl-cert` together across a subnet quickly produces a readable
   inventory ("which hosts run what, with which cert") without opening a browser on each one.
 
@@ -695,10 +913,16 @@ Section 5 already covers scan types, timing, and running NSE script categories (
   a SYN-flood protection rule actually triggers, or that a specific crafted packet is dropped as expected.
   Never point this at a system you don't own or aren't explicitly authorized to load-test; the examples
   below assume a lab target under your control.
-- **Example (single crafted SYN packet to a port):** `hping3 -S -p 80 -c 1 10.0.0.15`
+- **Example (single crafted SYN packet to a port):**
+  ```bash
+  hping3 -S -p 80 -c 1 10.0.0.15
+  ```
 - **Explain:** `-S` sets the SYN flag, `-p 80` targets port 80, `-c 1` sends exactly one packet - useful
   for watching a single crafted probe appear in `tcpdump` or an IDS alert log.
-- **Example (SYN flood TEST against your own lab host/firewall):** `sudo hping3 -S -p 80 --flood --rand-source 10.0.0.15`
+- **Example (SYN flood TEST against your own lab host/firewall):**
+  ```bash
+  sudo hping3 -S -p 80 --flood --rand-source 10.0.0.15
+  ```
 - **Explain:** `--flood` sends as fast as possible (no reply waiting), `--rand-source` spoofs a random
   source IP per packet. This is explicitly a **test of your own firewall/IDS rate-limiting response in a
   lab** - it is the same primitive technique used in real SYN-flood DoS attacks, so run it only against
@@ -719,7 +943,10 @@ one interesting response stands out from thousands of uniform ones.
   each line of a wordlist.
 - **Use case:** Discover hidden directories/files on a web app, filtering out the noise of a custom 404
   page that returns HTTP 200.
-- **Example:** `ffuf -w /usr/share/wordlists/dirb/common.txt -u https://10.0.0.15/FUZZ -fc 404`
+- **Example:**
+  ```bash
+  ffuf -w /usr/share/wordlists/dirb/common.txt -u https://10.0.0.15/FUZZ -fc 404
+  ```
 - **Explain:** `-w` wordlist, `-u` target URL with `FUZZ` marking the substitution point, `-fc 404` filters
   out (hides) responses with status code 404 so only real hits are shown.
 
@@ -727,7 +954,10 @@ one interesting response stands out from thousands of uniform ones.
 - **What it does:** Same engine, pointed at a query parameter's name or value instead of a path.
 - **Use case:** Find hidden/undocumented GET parameters a backend quietly honors (debug flags, admin
   toggles, IDOR-prone IDs) that aren't visible anywhere in the app's normal UI.
-- **Example:** `ffuf -w /usr/share/wordlists/seclists/Discovery/Web-Content/burp-parameter-names.txt -u 'https://10.0.0.15/profile?FUZZ=1' -fs 4120`
+- **Example:**
+  ```bash
+  ffuf -w /usr/share/wordlists/seclists/Discovery/Web-Content/burp-parameter-names.txt -u 'https://10.0.0.15/profile?FUZZ=1' -fs 4120
+  ```
 - **Explain:** `-fs 4120` filters out responses of exactly 4120 bytes (the app's normal/baseline response
   size), so only requests that change the page in some way are left - a parameter that the app actually
   reads usually changes the output size even slightly.
@@ -735,7 +965,10 @@ one interesting response stands out from thousands of uniform ones.
 ### `wfuzz` (mention)
 - **What it does:** An older, Python-based fuzzer with the same core idea as `ffuf` (a `FUZZ` placeholder
   plus filtering), somewhat slower but still common in older write-ups and some CTF solutions.
-- **Example:** `wfuzz -w common.txt --hc 404 https://10.0.0.15/FUZZ`
+- **Example:**
+  ```bash
+  wfuzz -w common.txt --hc 404 https://10.0.0.15/FUZZ
+  ```
 - **Explain:** `--hc 404` ("hide code") is `wfuzz`'s equivalent of `ffuf`'s `-fc` - most practitioners now
   default to `ffuf` for speed, but `wfuzz`'s syntax is worth recognizing when you see it in someone else's
   notes.
@@ -753,14 +986,23 @@ expiry check.
   Subject Alternative Names, public key, extensions) in human-readable form.
 - **Use case:** You already have a cert file (exported from a browser, pulled by `openssl s_client`, or
   found on disk) and need to see every field, not just the summary `-subject -issuer -dates` give.
-- **Example:** `openssl x509 -in cert.pem -noout -text`
+- **Example:**
+  ```bash
+  openssl x509 -in cert.pem -noout -text
+  ```
 - **Explain:** `-in cert.pem` the certificate file, `-noout` suppresses printing the raw base64 block,
   `-text` prints the decoded fields. Look under `X509v3 Subject Alternative Name` for every hostname the
   cert actually covers - a mismatch between the SAN list and the hostname in use is a common finding.
 
 ### Checking certificate expiry from the command line
-- **Example (from a file):** `openssl x509 -in cert.pem -noout -enddate`
-- **Example (directly from a live server, no file needed):** `echo | openssl s_client -connect example.com:443 -servername example.com 2>/dev/null | openssl x509 -noout -enddate`
+- **Example (from a file):**
+  ```bash
+  openssl x509 -in cert.pem -noout -enddate
+  ```
+- **Example (directly from a live server, no file needed):**
+  ```bash
+  echo | openssl s_client -connect example.com:443 -servername example.com 2>/dev/null | openssl x509 -noout -enddate
+  ```
 - **Explain:** `-enddate` prints only the `notAfter` field (e.g. `notAfter=Mar 1 12:00:00 2027 GMT`). The
   live-server version pipes `s_client`'s output straight into `x509`, so you never have to manually save
   the certificate to disk just to check when it expires.

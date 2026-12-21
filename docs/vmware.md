@@ -37,20 +37,29 @@ Tools used below: **VMware Workstation Pro/Player** (GUI + `vmrun` CLI), **VMwar
 - **What it does:** Walks through creating a VM: guest OS type, disk size, memory, and network
   type.
 - **Use case:** The normal way to build a new attacker or victim VM interactively.
-- **Example:** `File > New Virtual Machine > Typical > point to an ISO > set disk to 60GB > Finish`
+- **Example:**
+  ```bash
+  File > New Virtual Machine > Typical > point to an ISO > set disk to 60GB > Finish
+  ```
 - **Explain:** Pick **Host-only** or a **Custom** network at creation time, not Bridged, if this VM
   will ever touch untrusted or malicious code.
 
 ### `vmrun start` / `vmrun stop`
 - **What it does:** Starts or stops a VM from the command line, without opening the GUI.
 - **Use case:** Scripting a lab reset: stop every VM, revert snapshots, start them again in order.
-- **Example:** `vmrun -T ws start "C:\VMs\Kali\Kali.vmx" nogui`
+- **Example:**
+  ```bash
+  vmrun -T ws start "C:\VMs\Kali\Kali.vmx" nogui
+  ```
 - **Explain:** `-T ws` targets Workstation. `nogui` starts the VM headless. `stop` takes the same
   `.vmx` path plus `hard` or `soft` for the shutdown method.
 
 ### `vmrun list`
 - **What it does:** Lists all currently running VMs.
-- **Example:** `vmrun list`
+- **Example:**
+  ```bash
+  vmrun list
+  ```
 - **Explain:** Useful in a script to confirm a VM actually started before running the next step.
 
 ---
@@ -68,7 +77,10 @@ Tools used below: **VMware Workstation Pro/Player** (GUI + `vmrun` CLI), **VMwar
 ### `vmware-vdiskmanager` — resizing a disk
 - **What it does:** Grows (or shrinks/defragments) a virtual disk from the command line.
 - **Use case:** A vulnerable VM download is too small for the tools you want to install.
-- **Example:** `vmware-vdiskmanager -x 80GB "C:\VMs\Victim\Victim.vmdk"`
+- **Example:**
+  ```bash
+  vmware-vdiskmanager -x 80GB "C:\VMs\Victim\Victim.vmdk"
+  ```
 - **Explain:** `-x 80GB` sets the new maximum size. The guest OS still needs to extend its
   partition/filesystem afterward (e.g. `diskpart` on Windows, `growpart` on Linux) — this only
   resizes the virtual container.
@@ -115,8 +127,11 @@ Tools used below: **VMware Workstation Pro/Player** (GUI + `vmrun` CLI), **VMwar
 
 ### `vmrun snapshot` / `vmrun revertToSnapshot`
 - **What it does:** Same snapshot operations, scriptable from the command line.
-- **Example:** `vmrun -T ws snapshot "C:\VMs\Victim\Victim.vmx" "clean-install"` and
-  `vmrun -T ws revertToSnapshot "C:\VMs\Victim\Victim.vmx" "clean-install"`
+- **Example:**
+  ```bash
+  vmrun -T ws snapshot "C:\VMs\Victim\Victim.vmx" "clean-install"
+  vmrun -T ws revertToSnapshot "C:\VMs\Victim\Victim.vmx" "clean-install"
+  ```
 - **Explain:** The quoted string is the snapshot name you chose. Scripting this lets a lab reset
   itself between CTF attempts or automated test runs.
 
@@ -149,14 +164,21 @@ Tools used below: **VMware Workstation Pro/Player** (GUI + `vmrun` CLI), **VMwar
 ### `esxcli` basics
 - **What it does:** A command-line tool for managing an ESXi host directly (networking, storage,
   VM lifecycle) over SSH or the local shell.
-- **Example:** `esxcli network vswitch standard list` and `esxcli vm process list`
+- **Example:**
+  ```bash
+  esxcli network vswitch standard list
+  esxcli vm process list
+  ```
 - **Explain:** `vswitch standard list` shows virtual switches on the host; `vm process list` shows
   running VMs with their World ID, useful for scripted management.
 
 ### Creating a VM via the ESXi web client
 - **What it does:** The web UI's "Create/Register VM" wizard builds a new VM on the host.
 - **Use case:** The normal, GUI-driven way to stand up a lab VM on ESXi.
-- **Example:** `vSphere Web Client > Virtual Machines > Create/Register VM > New VM > select datastore and ISO`
+- **Example:**
+  ```bash
+  vSphere Web Client > Virtual Machines > Create/Register VM > New VM > select datastore and ISO
+  ```
 - **Explain:** Since ESXi is managed entirely through its web UI (or vCenter), most day-to-day VM
   creation here is conceptual/GUI-driven rather than scripted, unlike `vmrun` on Workstation.
 
@@ -179,7 +201,10 @@ Tools used below: **VMware Workstation Pro/Player** (GUI + `vmrun` CLI), **VMwar
   vulnerable VMs (VulnHub, some CTF images) ship in.
 - **Use case:** Deploying a downloaded vulnerable VM into Workstation or ESXi without manually
   recreating its configuration.
-- **Example:** `ovftool "Metasploitable2.ova" "C:\VMs\Metasploitable2\Metasploitable2.vmx"`
+- **Example:**
+  ```bash
+  ovftool "Metasploitable2.ova" "C:\VMs\Metasploitable2\Metasploitable2.vmx"
+  ```
 - **Explain:** The first argument is the source `.ova`/`.ovf`, the second is the destination —
   a local `.vmx` path for Workstation, or a `vi://user:pass@esxi-host` URI to deploy straight to
   ESXi.
@@ -194,8 +219,10 @@ Tools used below: **VMware Workstation Pro/Player** (GUI + `vmrun` CLI), **VMwar
 - **Use case:** Running a second layer of virtualization inside a lab VM, useful for practicing
   vSphere administration or running Kali with its own VMs without consuming separate host
   resources.
-- **Example:** Power off the VM, edit its `.vmx` file, and add or change the line:
-  `vhv.enable = "TRUE"`
+- **Example:** Power off the VM, edit its `.vmx` file, and add or change this line:
+  ```text
+  vhv.enable = "TRUE"
+  ```
 - **Explain:** The VM's own CPU must also expose virtualization extensions to its guest, which this
   setting enables; the physical host CPU still needs VT-x/AMD-V support regardless.
 

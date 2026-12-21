@@ -16,25 +16,37 @@ understanding before you rely on it.
 - **What it does:** Installs WSL2 and a default Linux distribution on Windows.
 - **Use case:** Pentesters use WSL2 to run Linux tools (common in security tooling) directly on a
   Windows host, without the overhead of a full VM.
-- **Example:** `wsl --install`
+- **Example:**
+  ```bash
+  wsl --install
+  ```
 - **Explain:** WSL2 runs a real Linux kernel in a lightweight VM under the hood, but integrates
   tightly with Windows (shared filesystem access, `wsl.exe` launching Linux binaries inline).
 
 ### `wsl --list --verbose`
 - **What it does:** Lists installed distributions, their state, and WSL version (1 or 2).
-- **Example:** `wsl --list --verbose`
+- **Example:**
+  ```bash
+  wsl --list --verbose
+  ```
 - **Explain:** `VERSION` column matters — WSL1 and WSL2 have different kernel and networking
   behavior; most tooling expects WSL2.
 
 ### `wsl --set-version`
 - **What it does:** Converts a distribution between WSL1 and WSL2.
-- **Example:** `wsl --set-version Ubuntu 2`
+- **Example:**
+  ```bash
+  wsl --set-version Ubuntu 2
+  ```
 - **Explain:** WSL2 is generally preferred for security tooling due to full Linux kernel
   compatibility (raw sockets, more `nmap`/`tcpdump` features work correctly).
 
 ### Installing Kali via WSL
 - **What it does:** Installs Kali Linux as a WSL distribution.
-- **Example:** `wsl --install -d kali-linux`
+- **Example:**
+  ```bash
+  wsl --install -d kali-linux
+  ```
 - **Explain:** Gives you most Kali tools without a dedicated VM, convenient for quick lookups or
   lightweight engagements from a Windows laptop.
 
@@ -56,20 +68,29 @@ understanding before you rely on it.
 
 ### Checking KVM support
 - **What it does:** Confirms the host CPU and kernel support hardware-accelerated virtualization.
-- **Example:** `kvm-ok` (on Debian/Ubuntu with `cpu-checker` installed) or
-  `egrep -c '(vmx|svm)' /proc/cpuinfo`
+- **Example:**
+  ```bash
+  kvm-ok                            # Debian/Ubuntu, needs the cpu-checker package
+  egrep -c '(vmx|svm)' /proc/cpuinfo   # works everywhere; >0 means supported
+  ```
 - **Explain:** `vmx` is Intel VT-x, `svm` is AMD-V. A result of `0` means no hardware virtualization
   support (or it's disabled in BIOS/UEFI) — QEMU will fall back to slow software emulation.
 
 ### `qemu-img create`
 - **What it does:** Creates a virtual disk image for a QEMU VM.
-- **Example:** `qemu-img create -f qcow2 victim.qcow2 40G`
+- **Example:**
+  ```bash
+  qemu-img create -f qcow2 victim.qcow2 40G
+  ```
 - **Explain:** `-f qcow2` is QEMU's native copy-on-write format (supports snapshots and thin
   provisioning). `40G` is the virtual disk's maximum size.
 
 ### `qemu-system-x86_64` — basic launch
 - **What it does:** Boots a VM directly from the command line.
-- **Example:** `qemu-system-x86_64 -enable-kvm -m 4096 -cdrom kali.iso -hda victim.qcow2 -boot d`
+- **Example:**
+  ```bash
+  qemu-system-x86_64 -enable-kvm -m 4096 -cdrom kali.iso -hda victim.qcow2 -boot d
+  ```
 - **Explain:** `-enable-kvm` uses hardware acceleration. `-m 4096` sets 4GB RAM. `-cdrom` attaches
   an install ISO. `-hda` attaches the disk created above. `-boot d` boots from the CD-ROM first
   for installation.
@@ -108,7 +129,10 @@ understanding before you rely on it.
 ### Creating a VM via the web UI
 - **What it does:** The Proxmox web UI's "Create VM" wizard builds a new KVM-backed VM.
 - **Use case:** The standard, GUI-driven way to add a new lab VM.
-- **Example:** `Datacenter > node > Create VM > set OS/ISO, disk, CPU, memory > Finish`
+- **Example:**
+  ```bash
+  Datacenter > node > Create VM > set OS/ISO, disk, CPU, memory > Finish
+  ```
 - **Explain:** Like ESXi, most VM creation here is GUI-driven; CLI tools are used more for
   day-to-day lifecycle management than initial creation.
 

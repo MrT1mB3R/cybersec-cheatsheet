@@ -22,7 +22,10 @@ or credentials tied to their org are already circulating.
   domain by querying a wide range of public sources in one pass.
 - **Use case:** First step of recon on a new engagement - quickly answer "what subdomains exist, and
   who works there?" without touching the target directly.
-- **Example:** `theHarvester -d target.com -b all`
+- **Example:**
+  ```bash
+  theHarvester -d target.com -b all
+  ```
 - **Explain:** `-d target.com` is the target domain. `-b` selects the data source(s) to query - `all`
   queries every supported source in one run. Common individual sources: `google` and `bing` (search
   engine scraping for mentions and indexed subdomains), `crtsh` (certificate transparency logs, see
@@ -47,19 +50,28 @@ or credentials tied to their org are already circulating.
 
 ### `shodan init`
 - **What it does:** Configures the Shodan CLI with your API key.
-- **Example:** `shodan init YOUR_API_KEY`
+- **Example:**
+  ```bash
+  shodan init YOUR_API_KEY
+  ```
 - **Explain:** Run once; the key is stored locally and used by every subsequent `shodan` command.
 
 ### `shodan search`
 - **What it does:** Runs a search query against Shodan's indexed host database from the command line.
-- **Example:** `shodan search "apache" country:US`
+- **Example:**
+  ```bash
+  shodan search "apache" country:US
+  ```
 - **Explain:** Free-text terms match banners/metadata; `country:US` is a search filter. Other common
   filters: `org:"Target Org"`, `port:3389`, `net:10.0.0.0/24` (if you have an ASN or netblock),
   `hostname:target.com`.
 
 ### `shodan host <ip>`
 - **What it does:** Shows everything Shodan has indexed for one specific IP.
-- **Example:** `shodan host 203.0.113.50`
+- **Example:**
+  ```bash
+  shodan host 203.0.113.50
+  ```
 - **Explain:** Returns every open port Shodan has seen on that host, each port's banner/service, and
   when it was last scanned - useful for a quick "what is this thing running" check on a single IP
   found from another source.
@@ -74,7 +86,10 @@ or credentials tied to their org are already circulating.
 - **Use case:** Reveal subdomains you did not know existed, because any certificate ever issued for
   `*.target.com` or a specific subdomain shows up in the log, even for subdomains that are no longer
   in DNS or were only ever used briefly (a staging environment, a forgotten dev box).
-- **Example:** `https://crt.sh/?q=%25.target.com`
+- **Example:**
+  ```bash
+  https://crt.sh/?q=%25.target.com
+  ```
 - **Explain:** `%25` is the URL-encoded `%` wildcard, so the query matches any certificate issued for
   any subdomain of `target.com`. Cross-reference the resulting hostname list against
   `docs/network-tools.md` section 11 (DNS tools) - run `dig +short A` against each discovered name to
@@ -93,7 +108,9 @@ or credentials tied to their org are already circulating.
   it yourself.
 - **Example (website):** search a SHA256 hash, URL, or domain directly at `virustotal.com`.
 - **Example (API):**
-  `curl -s --request GET --url 'https://www.virustotal.com/api/v3/domains/target.com' --header 'x-apikey: YOUR_API_KEY'`
+  ```bash
+  curl -s --request GET --url 'https://www.virustotal.com/api/v3/domains/target.com' --header 'x-apikey: YOUR_API_KEY'
+  ```
 - **Explain:** The **passive DNS** tab shows every IP a domain has historically resolved to, and the
   **relations** tab shows other domains/IPs/files connected to the one you're looking up - this is how
   a single known-bad IP or domain gets pivoted into a much larger picture of an attacker's
@@ -114,7 +131,9 @@ or credentials tied to their org are already circulating.
   appears in a new breach.
 - **Example (website):** check a single email at `haveibeenpwned.com`.
 - **Example (API):**
-  `curl -s --header "hibp-api-key: YOUR_API_KEY" --header "user-agent: recon-tool" 'https://haveibeenpwned.com/api/v3/breachedaccount/user@target.com'`
+  ```bash
+  curl -s --header "hibp-api-key: YOUR_API_KEY" --header "user-agent: recon-tool" 'https://haveibeenpwned.com/api/v3/breachedaccount/user@target.com'
+  ```
 - **Explain:** The website is fine for a one-off personal check. The API (requires a paid key as of
   HIBP's current model) is what you use to check many addresses programmatically during an engagement.
   Domain-wide search requires proving ownership of the domain, so you cannot bulk-check someone else's

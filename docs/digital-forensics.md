@@ -52,14 +52,20 @@ memory captures, filesystem artifacts, and timelines - and how to write up what 
 - **Use case:** This hash becomes your evidence's fingerprint for the rest of the
   investigation - every later copy, or the original itself before analysis, gets re-hashed
   and compared against this first value.
-- **Example:** `sha256sum evidence.img > evidence.img.sha256`
+- **Example:**
+  ```bash
+  sha256sum evidence.img > evidence.img.sha256
+  ```
 - **Explain:** Run this the moment acquisition finishes, before the image is copied anywhere
   else or opened by any tool. This is the same `sha256sum` used for general integrity
   checking in [Linux Blue Team - Section 7](linux-blue-team.md), applied here specifically
   to forensic evidence rather than system files.
 
 ### Hash immediately after acquisition (Windows)
-- **Example:** `Get-FileHash -Algorithm SHA256 evidence.img | Tee-Object -FilePath evidence.img.sha256.txt`
+- **Example:**
+  ```bash
+  Get-FileHash -Algorithm SHA256 evidence.img | Tee-Object -FilePath evidence.img.sha256.txt
+  ```
 - **Explain:** `Get-FileHash` is PowerShell's native hashing cmdlet; `Tee-Object` both prints
   the result and saves it to a file in one step, so you have a record without a second
   command.
@@ -70,7 +76,10 @@ memory captures, filesystem artifacts, and timelines - and how to write up what 
 - **Use case:** Confirms the copy you are about to analyze is bit-for-bit identical to what
   was acquired - whether it sat on a shelf for a week or was copied across three machines to
   reach your analysis workstation.
-- **Example:** `sha256sum -c evidence.img.sha256`
+- **Example:**
+  ```bash
+  sha256sum -c evidence.img.sha256
+  ```
 - **Explain:** `-c` reads the saved hash file and reports whether the current file matches.
   A mismatch here means the evidence was altered or corrupted somewhere in transit - **stop
   and investigate the discrepancy before proceeding with analysis**; do not continue working
@@ -87,7 +96,10 @@ memory captures, filesystem artifacts, and timelines - and how to write up what 
 - **Use case:** The fundamental disk acquisition step - everything in [Section 6](#6-diskfilesystem-analysis-basics)
   depends on having an image like this to work from, rather than analyzing a live, changing
   disk.
-- **Example:** `sudo dd if=/dev/sdX of=evidence.img bs=4M status=progress`
+- **Example:**
+  ```bash
+  sudo dd if=/dev/sdX of=evidence.img bs=4M status=progress
+  ```
 - **Explain:** `if=/dev/sdX` the source device (identify it with `lsblk` first - imaging the
   wrong device destroys nothing on the source but wastes time and disk space on the wrong
   target); `of=evidence.img` the output file; `bs=4M` reads in 4MB blocks for reasonable
@@ -100,7 +112,10 @@ memory captures, filesystem artifacts, and timelines - and how to write up what 
 - **Use case:** Preferred over plain `dd` when it's available, because it produces the
   integrity hash from [Section 2](#2-hashing-evidence-for-integrity) as part of the same
   acquisition step, rather than as a separate command run afterward.
-- **Example:** `sudo dcfldd if=/dev/sdX of=evidence.img bs=4M hash=sha256 hashlog=evidence.sha256.log`
+- **Example:**
+  ```bash
+  sudo dcfldd if=/dev/sdX of=evidence.img bs=4M hash=sha256 hashlog=evidence.sha256.log
+  ```
 - **Explain:** `hash=sha256` computes the hash while copying; `hashlog=` writes it to a file.
   This produces the chain-of-custody hash and the image in one pass, so there's no gap where
   an unhashed image exists.
@@ -140,7 +155,10 @@ memory captures, filesystem artifacts, and timelines - and how to write up what 
   read memory that user-mode tools can't access directly.
 - **Use case:** The standard free option when DumpIt isn't available or you need a
   scriptable/command-line capture rather than DumpIt's one-click interface.
-- **Example:** `winpmem.exe memory.aff4`
+- **Example:**
+  ```bash
+  winpmem.exe memory.aff4
+  ```
 - **Explain:** Run from an elevated command prompt; the output defaults to the AFF4 forensic
   container format, which bundles the raw memory image with metadata. Copy the result
   straight to external storage - writing it to the same disk you're investigating can
@@ -179,21 +197,30 @@ memory captures, filesystem artifacts, and timelines - and how to write up what 
   decide which processes deserve a closer look (unexpected names, odd parent/child
   relationships, processes with no matching entry in the live triage data you captured
   earlier).
-- **Example:** `vol -f memory.img windows.pslist`
+- **Example:**
+  ```bash
+  vol -f memory.img windows.pslist
+  ```
 - **Explain:** `-f memory.img` points Volatility at the acquired image; `windows.pslist`
   walks the kernel's doubly-linked list of `EPROCESS` structures - the same data structure
   Windows itself uses, so this is a direct read of what the OS believed was running, not a
   guess.
 
 ### Network connections from memory
-- **Example:** `vol -f memory.img windows.netscan`
+- **Example:**
+  ```bash
+  vol -f memory.img windows.netscan
+  ```
 - **Explain:** `netscan` finds network connection structures in memory even after the
   connection has closed, which a live `netstat`/`ss` snapshot can't do - useful for spotting
   a short-lived command-and-control connection that's long gone by the time you're analyzing
   the image.
 
 ### Process command lines
-- **Example:** `vol -f memory.img windows.cmdline`
+- **Example:**
+  ```bash
+  vol -f memory.img windows.cmdline
+  ```
 - **Explain:** Recovers the full command line each process was launched with - the same
   value Event ID 4688 captures live (see
   [Windows Blue Team - Section 1](windows-blue-team.md)), but reconstructed after the fact
@@ -222,7 +249,10 @@ memory captures, filesystem artifacts, and timelines - and how to write up what 
 - **Use case:** The safest way to casually look through a filesystem's structure before
   reaching for more specialized tools - but only ever mount a **copy** of the evidence, and
   always with the read-only flag.
-- **Example:** `sudo mount -o ro,loop image.img /mnt`
+- **Example:**
+  ```bash
+  sudo mount -o ro,loop image.img /mnt
+  ```
 - **Explain:** `ro` forces read-only (never omit this on evidence); `loop` lets a regular
   file be mounted as if it were a block device. Unmount with `sudo umount /mnt` when done.
 
@@ -233,7 +263,10 @@ memory captures, filesystem artifacts, and timelines - and how to write up what 
 - **Use case:** Preferred over mounting when you want to see deleted files, or when you don't
   want to mount the image at all (mounting, even read-only, touches some filesystem metadata
   like access times on certain filesystems/configurations).
-- **Example:** `fls -r -m / evidence.img > bodyfile.txt`
+- **Example:**
+  ```bash
+  fls -r -m / evidence.img > bodyfile.txt
+  ```
 - **Explain:** `-r` recurses into subdirectories; `-m /` outputs in "bodyfile" format
   (prefixed with the mount point `/`) - the exact input format
   [log2timeline/plaso](#7-timeline-analysis) expects, which is why this command and the
@@ -245,7 +278,10 @@ memory captures, filesystem artifacts, and timelines - and how to write up what 
   is gone but whose inode and data blocks haven't been overwritten yet.
 - **Use case:** Recovering a specific deleted file once `fls` has shown you its inode number
   in the listing.
-- **Example:** `icat evidence.img 12345 > recovered_file.bin`
+- **Example:**
+  ```bash
+  icat evidence.img 12345 > recovered_file.bin
+  ```
 - **Explain:** `12345` is the inode number from the `fls` output. The recovered file may be
   partial or corrupted if some of its data blocks have already been reused by the
   filesystem - this is expected, and the file should still be hashed and documented like any
@@ -289,7 +325,11 @@ memory captures, filesystem artifacts, and timelines - and how to write up what 
 - **Use case:** The standard tool for building a super-timeline without manually
   writing parsers for each artifact type; its output feeds into `psort.py` to filter, sort,
   and export the final timeline (e.g. to CSV) for review.
-- **Example:** `log2timeline.py timeline.plaso evidence.img` then `psort.py -o l2tcsv -w timeline.csv timeline.plaso`
+- **Example:**
+  ```bash
+  log2timeline.py timeline.plaso evidence.img
+  psort.py -o l2tcsv -w timeline.csv timeline.plaso
+  ```
 - **Explain:** The first command scans the image and writes every parsed event into a
   `.plaso` storage file (this step can take a long time on a large image); the second
   (`psort.py`) reads that storage file and exports it to a human-reviewable CSV, sorted
@@ -301,7 +341,10 @@ memory captures, filesystem artifacts, and timelines - and how to write up what 
 - **Use case:** When a full plaso run is overkill - for example, you already have a rough
   idea of when the incident started (from a log entry or alert time) and just want a quick
   list of what changed on disk since then.
-- **Example:** `touch -t 202612200900 /tmp/reference && sudo find / -newer /tmp/reference -type f 2>/dev/null`
+- **Example:**
+  ```bash
+  touch -t 202612200900 /tmp/reference && sudo find / -newer /tmp/reference -type f 2>/dev/null
+  ```
 - **Explain:** `touch -t` creates a reference file stamped with the time you care about
   (here, 2026-12-20 09:00); `find -newer` then lists every file modified after that
   reference's timestamp. Fast and dependency-free, but far less complete than a proper
@@ -375,7 +418,10 @@ memory captures, filesystem artifacts, and timelines - and how to write up what 
 - **Use case:** The standard way to pull Run keys, Shimcache, recently-used file lists, USB
   device history, and dozens of other artifacts out of `SYSTEM`/`SOFTWARE`/`NTUSER.DAT`
   hives extracted from an image, without hand-parsing registry binary structures.
-- **Example:** `rip.pl -r SYSTEM -p shimcache`
+- **Example:**
+  ```bash
+  rip.pl -r SYSTEM -p shimcache
+  ```
 - **Explain:** `-r` points at the extracted hive file; `-p` selects which plugin (artifact
   type) to extract. Run multiple plugins against the same hive to pull different artifact
   categories from one file.
@@ -408,7 +454,10 @@ memory captures, filesystem artifacts, and timelines - and how to write up what 
   a reboot is recoverable at all - critical to check early, since it changes whether
   `journalctl` history survives the containment/reboot decision discussed in the blue-team
   incident-response sections.
-- **Example:** `journalctl --list-boots`
+- **Example:**
+  ```bash
+  journalctl --list-boots
+  ```
 - **Explain:** Lists every boot session the journal has records for, each with its boot ID
   and the time range covered. If only the current boot appears, the journal is likely
   volatile-only (or was only recently made persistent); multiple prior boots listed confirms
@@ -422,7 +471,10 @@ memory captures, filesystem artifacts, and timelines - and how to write up what 
   wrong): a process deletes its own log or payload file to hide it, while continuing to
   write to or read from the now-unlinked file - the data is still fully recoverable while
   that process stays running.
-- **Example:** `sudo lsof +L1`
+- **Example:**
+  ```bash
+  sudo lsof +L1
+  ```
 - **Explain:** `+L1` lists open files with a link count of 1 or less that have been
   unlinked (deleted) while still held open - exactly the "deleted but still open" case. This
   overlaps with the odd-process-location check in
@@ -433,7 +485,10 @@ memory captures, filesystem artifacts, and timelines - and how to write up what 
 - **What it does:** Once `lsof +L1` identifies the PID and file descriptor number holding a
   deleted file open, the live data can be copied straight out of `/proc` before the process
   exits (which releases the data for real).
-- **Example:** `sudo cp /proc/1234/fd/7 recovered_log.txt`
+- **Example:**
+  ```bash
+  sudo cp /proc/1234/fd/7 recovered_log.txt
+  ```
 - **Explain:** `1234` is the PID from the `lsof` output, `7` is the file descriptor number
   shown in the same output. Copy it off immediately - if that process exits or closes the
   descriptor, the data is gone for good, since nothing else was holding it.

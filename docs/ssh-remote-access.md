@@ -19,19 +19,29 @@ Shells used below: **bash** (Linux side) and **PowerShell** (`powershell.exe`, W
 - **What it does:** Installs the OpenSSH server package on Debian/Ubuntu-based distributions.
 - **Use case:** First step to make a fresh Linux lab VM reachable over SSH instead of only through
   the hypervisor's console window.
-- **Example:** `sudo apt update && sudo apt install -y openssh-server`
+- **Example:**
+  ```bash
+  sudo apt update && sudo apt install -y openssh-server
+  ```
 - **Explain:** `apt update` refreshes the package index first. `-y` auto-confirms the install so it
   can run unattended in a script.
 
 ### `dnf install openssh-server`
 - **What it does:** Installs the OpenSSH server package on RHEL/Fedora/CentOS-based distributions.
-- **Example:** `sudo dnf install -y openssh-server`
+- **Example:**
+  ```bash
+  sudo dnf install -y openssh-server
+  ```
 - **Explain:** `dnf` is the modern package manager on RHEL-family distros (replacing `yum`); the
   package name is the same as on Debian-based systems.
 
 ### `systemctl enable --now ssh` / `sshd`
 - **What it does:** Enables the SSH service to start on boot and starts it immediately.
-- **Example:** `sudo systemctl enable --now ssh` (Debian/Ubuntu; the service is named `ssh`) or
+- **Example:**
+  ```bash
+  sudo systemctl enable --now ssh
+  ssh
+  ```
   `sudo systemctl enable --now sshd` (RHEL/Fedora; named `sshd`)
 - **Explain:** `--now` combines "enable at boot" and "start right now" into one command. Service
   naming differs by distro family - check with `systemctl status ssh` or `systemctl status sshd`
@@ -41,7 +51,10 @@ Shells used below: **bash** (Linux side) and **PowerShell** (`powershell.exe`, W
 - **What it does:** Confirms the SSH daemon is actually listening on its port.
 - **Use case:** The quick sanity check after installing/enabling the service, before trying to
   connect from another machine.
-- **Example:** `ss -tulpn | grep :22`
+- **Example:**
+  ```bash
+  ss -tulpn | grep :22
+  ```
 - **Explain:** `-t` TCP, `-u` UDP, `-l` listening sockets only, `-p` show the owning process, `-n`
   show numeric ports instead of names. A line showing `sshd` bound to `0.0.0.0:22` (or `:::22`)
   confirms it's listening on all interfaces.
@@ -54,27 +67,39 @@ Shells used below: **bash** (Linux side) and **PowerShell** (`powershell.exe`, W
 - **What it does:** Installs the optional Windows OpenSSH Server feature.
 - **Use case:** Making a Windows lab VM reachable over SSH, which is often more convenient than
   RDP for quick command-line work or scripted access.
-- **Example:** `Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0`
+- **Example:**
+  ```bash
+  Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+  ```
 - **Explain:** `-Online` targets the running OS. The odd-looking `~~~~0.0.1.0` suffix is how
   Windows names optional-feature capability packages - list the exact current name first with
   `Get-WindowsCapability -Online | Where-Object Name -like 'OpenSSH*'` if this fails.
 
 ### `Start-Service sshd`
 - **What it does:** Starts the SSH daemon service.
-- **Example:** `Start-Service sshd`
+- **Example:**
+  ```bash
+  Start-Service sshd
+  ```
 - **Explain:** Run this once installation finishes. Pair with `Get-Service sshd` to confirm the
   `Status` shows `Running`.
 
 ### `Set-Service -Name sshd -StartupType Automatic`
 - **What it does:** Configures the SSH service to start automatically on every boot.
-- **Example:** `Set-Service -Name sshd -StartupType Automatic`
+- **Example:**
+  ```bash
+  Set-Service -Name sshd -StartupType Automatic
+  ```
 - **Explain:** Without this, `sshd` stays `Manual` start type and won't be listening after the VM
   reboots - a common "it worked yesterday" troubleshooting trap.
 
 ### Checking the firewall rule
 - **What it does:** Confirms the inbound firewall rule the OpenSSH feature creates is present and
   enabled.
-- **Example:** `Get-NetFirewallRule -Name *ssh* | Select-Object Name, DisplayName, Enabled, Direction`
+- **Example:**
+  ```bash
+  Get-NetFirewallRule -Name *ssh* | Select-Object Name, DisplayName, Enabled, Direction
+  ```
 - **Explain:** Installing the OpenSSH Server capability normally creates and enables a rule named
   `OpenSSH-Server-In-TCP` automatically. If it's missing or `Enabled: False`, connections will time
   out even though the service itself is running.
@@ -86,7 +111,10 @@ Shells used below: **bash** (Linux side) and **PowerShell** (`powershell.exe`, W
 ### `ssh-keygen` - choosing a key type
 - **What it does:** Generates a new public/private key pair for authentication.
 - **Use case:** Setting up key-based login so you stop typing passwords into every lab VM.
-- **Example:** `ssh-keygen -t ed25519 -C "kali-lab-key"`
+- **Example:**
+  ```bash
+  ssh-keygen -t ed25519 -C "kali-lab-key"
+  ```
 - **Explain:** `-t ed25519` picks the modern Ed25519 algorithm - shorter keys, faster, and
   considered at least as secure as RSA at a fraction of the key size. Use `-t rsa -b 4096` instead
   only when a target system is old enough to lack Ed25519 support. `-C` sets a comment (shown when
@@ -95,7 +123,11 @@ Shells used below: **bash** (Linux side) and **PowerShell** (`powershell.exe`, W
 ### Where keys live and their permissions
 - **What it does:** By default, keys are written to `~/.ssh/id_ed25519` (private) and
   `~/.ssh/id_ed25519.pub` (public).
-- **Example:** `chmod 600 ~/.ssh/id_ed25519` and `chmod 644 ~/.ssh/id_ed25519.pub`
+- **Example:**
+  ```bash
+  chmod 600 ~/.ssh/id_ed25519
+  chmod 644 ~/.ssh/id_ed25519.pub
+  ```
 - **Explain:** OpenSSH refuses to use a private key with permissions looser than `600` (owner
   read/write only) and will error out with "UNPROTECTED PRIVATE KEY FILE" instead of silently
   failing. The public key's permissions don't matter for security but `644` is conventional.
@@ -114,7 +146,11 @@ Shells used below: **bash** (Linux side) and **PowerShell** (`powershell.exe`, W
 - **What it does:** `ssh-agent` holds decrypted private keys in memory for the life of a session;
   `ssh-add` loads a key into it.
 - **Use case:** Avoids re-typing a key's passphrase on every single connection.
-- **Example:** `eval "$(ssh-agent -s)"` then `ssh-add ~/.ssh/id_ed25519`
+- **Example:**
+  ```bash
+  eval "$(ssh-agent -s)"
+  ssh-add ~/.ssh/id_ed25519
+  ```
 - **Explain:** `eval "$(ssh-agent -s)"` starts the agent and exports the environment variables
   (`SSH_AUTH_SOCK`, `SSH_AGENT_PID`) your shell needs to talk to it. `ssh-add -l` lists currently
   loaded keys.
@@ -127,7 +163,10 @@ Shells used below: **bash** (Linux side) and **PowerShell** (`powershell.exe`, W
 - **What it does:** Appends your public key to a remote user's `~/.ssh/authorized_keys` file over
   an existing password-based SSH connection.
 - **Use case:** The fastest way to switch a Linux lab VM from password login to key-based login.
-- **Example:** `ssh-copy-id user@192.168.56.10`
+- **Example:**
+  ```bash
+  ssh-copy-id user@192.168.56.10
+  ```
 - **Explain:** It prompts once for the account's current password, then handles creating `~/.ssh`
   with correct permissions and appending the key - that's the whole point of the tool versus doing
   it by hand.
@@ -135,7 +174,10 @@ Shells used below: **bash** (Linux side) and **PowerShell** (`powershell.exe`, W
 ### The manual equivalent
 - **What it does:** Achieves the same result without `ssh-copy-id`, useful when it isn't installed
   or the target is Windows (which has no `ssh-copy-id` by default).
-- **Example:** `cat ~/.ssh/id_ed25519.pub | ssh user@192.168.56.10 "mkdir -p ~/.ssh && chmod 700 ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"`
+- **Example:**
+  ```bash
+  cat ~/.ssh/id_ed25519.pub | ssh user@192.168.56.10 "mkdir -p ~/.ssh && chmod 700 ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
+  ```
 - **Explain:** Pipes your public key over an existing SSH session and appends it server-side.
   `mkdir -p ~/.ssh` creates the directory if it doesn't exist yet; the `chmod` calls set the
   permissions OpenSSH requires (`700` on the directory, `600` on the file) or it will ignore the
@@ -145,7 +187,10 @@ Shells used below: **bash** (Linux side) and **PowerShell** (`powershell.exe`, W
 - **What it does:** On Windows OpenSSH Server, a non-administrator user's key goes in
   `C:\Users\<user>\.ssh\authorized_keys`; an administrator's key goes in the special, shared
   `C:\ProgramData\ssh\administrators_authorized_keys` file instead.
-- **Example:** `type $env:USERPROFILE\.ssh\id_ed25519.pub >> C:\ProgramData\ssh\administrators_authorized_keys`
+- **Example:**
+  ```bash
+  type $env:USERPROFILE\.ssh\id_ed25519.pub >> C:\ProgramData\ssh\administrators_authorized_keys
+  ```
   (run elevated, on the Windows target itself or via an existing session)
 - **Explain:** Windows OpenSSH Server treats admin accounts specially for security reasons - it
   will not honor a per-user `authorized_keys` file for an account in the Administrators group.
@@ -173,8 +218,11 @@ Shells used below: **bash** (Linux side) and **PowerShell** (`powershell.exe`, W
 - **Use case:** When a lab VM is intentionally left on NAT for simplicity and you've set up a
   forwarding rule rather than switching it to Host-only - see the networking modes section of
   [virtualbox.md](virtualbox.md).
-- **Example:** `VBoxManage modifyvm "Victim-Win10" --natpf1 "ssh,tcp,127.0.0.1,2222,,22"` then
-  `ssh -p 2222 user@127.0.0.1`
+- **Example:**
+  ```bash
+  VBoxManage modifyvm "Victim-Win10" --natpf1 "ssh,tcp,127.0.0.1,2222,,22"
+  ssh -p 2222 user@127.0.0.1
+  ```
 - **Explain:** The forwarding rule maps host port `2222` to guest port `22`. `-p 2222` tells the
   SSH client to use that port instead of the default `22` when connecting to `127.0.0.1` (the
   host, which VirtualBox transparently forwards from).
@@ -262,7 +310,10 @@ Shells used below: **bash** (Linux side) and **PowerShell** (`powershell.exe`, W
   changed.
 - **Use case:** The more robust choice for repeated transfers of large directories - resumable,
   and far faster than `scp` on a second run against mostly-unchanged data.
-- **Example:** `rsync -avz -e ssh ./loot/ user@victim-ubuntu:/tmp/loot/`
+- **Example:**
+  ```bash
+  rsync -avz -e ssh ./loot/ user@victim-ubuntu:/tmp/loot/
+  ```
 - **Explain:** `-a` archive mode (preserves permissions, timestamps, symlinks). `-v` verbose. `-z`
   compresses data in transit. `-e ssh` tells `rsync` to tunnel over SSH rather than its own
   unencrypted daemon protocol - almost always what you want.
@@ -277,7 +328,10 @@ Shells used below: **bash** (Linux side) and **PowerShell** (`powershell.exe`, W
 - **Use case:** Reaching an internal service that's only visible from the remote host - for
   example, a database or admin panel on a victim's internal network that isn't directly routable
   from your attack box.
-- **Example:** `ssh -L 8080:10.10.10.5:3306 user@pivot-host`
+- **Example:**
+  ```bash
+  ssh -L 8080:10.10.10.5:3306 user@pivot-host
+  ```
 - **Explain:** Connections to `localhost:8080` on your machine get forwarded, through the SSH
   connection to `pivot-host`, out to `10.10.10.5:3306` as seen *from that pivot host* - not from
   you. The target never sees your real IP, only the pivot's.
@@ -288,7 +342,10 @@ Shells used below: **bash** (Linux side) and **PowerShell** (`powershell.exe`, W
 - **Use case:** Giving a remote host access to a listener running on your attack machine, such as
   exposing a local web server or callback listener to a host that can't otherwise reach you
   directly.
-- **Example:** `ssh -R 9001:127.0.0.1:9001 user@pivot-host`
+- **Example:**
+  ```bash
+  ssh -R 9001:127.0.0.1:9001 user@pivot-host
+  ```
 - **Explain:** Connections made to `pivot-host:9001` get forwarded back through the tunnel to
   `127.0.0.1:9001` on your own machine. Requires `GatewayPorts` considerations server-side if you
   need the forwarded port reachable from other hosts, not just from the pivot host itself.
@@ -312,7 +369,10 @@ Shells used below: **bash** (Linux side) and **PowerShell** (`powershell.exe`, W
 - **Use case:** Multi-hop access where you can only reach a target through a bastion/jump host -
   common in both legitimate bastion-host network designs and in a pentest where a pivot host is
   the only path to a deeper network segment.
-- **Example:** `ssh -J user@bastion-host user@10.10.10.5`
+- **Example:**
+  ```bash
+  ssh -J user@bastion-host user@10.10.10.5
+  ```
 - **Explain:** This connects to `bastion-host` first, then tunnels a second SSH connection through
   it to `10.10.10.5` - equivalent to, but far cleaner than, manually running `-L` to forward a port
   and then SSHing into `localhost` on that port. Chain multiple jumps with commas:
@@ -393,7 +453,10 @@ Shells used below: **bash** (Linux side) and **PowerShell** (`powershell.exe`, W
   detail.
 - **Use case:** First step for almost any connection failure - the verbose log usually states
   exactly where the handshake stopped.
-- **Example:** `ssh -vvv user@victim-ubuntu`
+- **Example:**
+  ```bash
+  ssh -vvv user@victim-ubuntu
+  ```
 - **Explain:** `-v` gives basic phase information; stacking it to `-vvv` adds full detail on key
   offers, algorithm negotiation, and authentication attempts - look near the end of the output for
   the actual failure reason.

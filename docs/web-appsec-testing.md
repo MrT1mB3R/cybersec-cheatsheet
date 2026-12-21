@@ -106,7 +106,10 @@ out of the box, where Burp's free tier leans more toward manual testing.
   data/crash a fragile app" caution as SQLMap.
 - **Example (GUI quick-start):** Launch ZAP, choose **Automated Scan**, enter the target URL, and click
   **Attack** - ZAP opens its own proxied browser, spiders the site, then runs the active scan.
-- **Example (CLI baseline scan):** `docker run -t ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t https://10.0.0.15`
+- **Example (CLI baseline scan):**
+  ```bash
+  docker run -t ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t https://10.0.0.15
+  ```
 - **Explain:** `-t` sets the target URL. `zap-baseline.py` runs the passive-only baseline scan described
   above and exits with a status code reflecting how many warnings/failures it found - convenient for
   scripting and CI/CD.
@@ -144,7 +147,10 @@ almost anywhere else on this page.
   every database the backend account can see.
 - **Use case:** The standard first SQLMap run once manual testing suggests a parameter is injectable -
   confirms the finding and shows how much the injected account can reach.
-- **Example:** `sqlmap -u "https://10.0.0.15/product.php?id=1" --dbs`
+- **Example:**
+  ```bash
+  sqlmap -u "https://10.0.0.15/product.php?id=1" --dbs
+  ```
 - **Explain:** `-u` the target URL with the parameter to test already in it (`id=1` is the baseline
   value). `--dbs` lists database names once injection is confirmed, which is usually SQLMap's first
   real output beyond "this parameter is injectable."
@@ -153,7 +159,10 @@ almost anywhere else on this page.
 - **What it does:** Answers every SQLMap prompt with its default suggestion instead of pausing to ask.
 - **Use case:** Letting SQLMap run unattended (e.g. inside a longer automated test or when you've already
   reviewed its defaults and trust them for this target) instead of babysitting a dozen yes/no prompts.
-- **Example:** `sqlmap -u "https://10.0.0.15/product.php?id=1" --batch --dbs`
+- **Example:**
+  ```bash
+  sqlmap -u "https://10.0.0.15/product.php?id=1" --batch --dbs
+  ```
 - **Explain:** Without `--batch`, SQLMap stops to ask things like "do you want to test other injection
   techniques too?" - useful the first time against a target, but repetitive on follow-up runs where the
   defaults are already known to be fine.
@@ -164,7 +173,10 @@ almost anywhere else on this page.
 - **Use case:** A request with many parameters where only one is suspected (from manual testing) to be
   injectable - narrows SQLMap's work and avoids noisy, slow testing of parameters that were never the
   concern.
-- **Example:** `sqlmap -u "https://10.0.0.15/search.php?id=1&category=books" -p id --batch --dbs`
+- **Example:**
+  ```bash
+  sqlmap -u "https://10.0.0.15/search.php?id=1&category=books" -p id --batch --dbs
+  ```
 - **Explain:** `-p id` restricts testing to the `id` parameter only; `category` is left untouched even
   though it's present in the same URL.
 
@@ -179,7 +191,10 @@ almost anywhere else on this page.
   level 1); only raise `--risk` deliberately, and only against a target you're confident can tolerate more
   aggressive payloads, since a higher risk setting is explicitly trading "more findings" for "more chance
   of an unintended side effect on the target."
-- **Example (cautious default, explicit):** `sqlmap -u "https://10.0.0.15/product.php?id=1" --risk=1 --level=1 --batch`
+- **Example (cautious default, explicit):**
+  ```bash
+  sqlmap -u "https://10.0.0.15/product.php?id=1" --risk=1 --level=1 --batch
+  ```
 - **Explain:** Defaulting to low risk/level on a live application isn't just caution for its own sake -
   it directly reduces the odds of the tool itself causing a data-integrity issue or an outage during
   testing, which is exactly the scenario the safety note above the whole page is warning about.
@@ -224,7 +239,10 @@ neutralizing it, letting that input run as script in another user's browser.
   for signs the payload executed - across many parameters and pages far faster than testing by hand.
 - **Use case:** Reach for one once manual spot-checks suggest the app is generally weak on output
   encoding, to sweep the rest of the application for the same class of issue.
-- **Example:** `dalfox url https://10.0.0.15/search?q=test`
+- **Example:**
+  ```bash
+  dalfox url https://10.0.0.15/search?q=test
+  ```
 - **Explain:** `dalfox` fuzzes the `q` parameter with its built-in payload set and reports which ones
   appear to have triggered. As with any automated scanner, treat hits as leads to manually confirm (with
   the simple `alert()`-style payload above), not as a final report-ready finding on their own.
@@ -242,7 +260,10 @@ rather than only through the rendered UI, often surfaces issues the frontend's o
 - **Use case:** Confirming what an endpoint actually accepts and returns, independent of whatever the
   official frontend happens to send - frontend validation is not server-side validation, and an API often
   accepts more (or less) than the UI ever exercises.
-- **Example:** `curl -s -H "Authorization: Bearer <token>" -H "Content-Type: application/json" https://10.0.0.15/api/v1/users/42`
+- **Example:**
+  ```bash
+  curl -s -H "Authorization: Bearer <token>" -H "Content-Type: application/json" https://10.0.0.15/api/v1/users/42
+  ```
 - **Explain:** `-H "Authorization: Bearer <token>"` sends a captured auth token the way the real app
   would (grab one from Burp's Proxy history or the browser's dev tools network tab). Swapping headers,
   the HTTP method (`-X PUT`/`-X DELETE`), or the body on the same endpoint is exactly the kind of quick
@@ -257,8 +278,11 @@ rather than only through the rendered UI, often surfaces issues the frontend's o
   by its own account's ID, confirm it returns the expected data, then request the same endpoint with a
   *different* ID (a user's own next-door ID, a sequential integer, another account's known ID) using the
   same session/token, and see whether another user's data comes back.
-- **Example:** `curl -s -H "Authorization: Bearer <your-token>" https://10.0.0.15/api/v1/invoices/1001` then
-  `curl -s -H "Authorization: Bearer <your-token>" https://10.0.0.15/api/v1/invoices/1002`
+- **Example:**
+  ```bash
+  curl -s -H "Authorization: Bearer <your-token>" https://10.0.0.15/api/v1/invoices/1001
+  curl -s -H "Authorization: Bearer <your-token>" https://10.0.0.15/api/v1/invoices/1002
+  ```
 - **Explain:** If `1002` belongs to a different account and still returns full invoice data using *your*
   token, the endpoint is checking "is this a valid request" but not "is this requester authorized to see
   *this specific* record" - a textbook Insecure Direct Object Reference (IDOR).
@@ -275,7 +299,11 @@ rather than only through the rendered UI, often surfaces issues the frontend's o
 - **Example (concept):** Paste a captured JWT into [jwt.io](https://jwt.io) to see its header/payload/
   signature broken out visually (note: avoid pasting a *live* production token into a third-party site;
   decode locally instead when that matters).
-- **Example (decode locally):** `echo -n '<base64-header>' | base64 -d` and `echo -n '<base64-payload>' | base64 -d`
+- **Example (decode locally):**
+  ```bash
+  echo -n '<base64-header>' | base64 -d
+  echo -n '<base64-payload>' | base64 -d
+  ```
 - **Explain:** A JWT is three base64url-encoded segments joined by dots: `header.payload.signature`. Take
   the first (`header`) or second (`payload`) segment, pad it if needed, and pipe it through `base64 -d`
   to get the raw JSON - no key, decryption, or special tool required, which is exactly the point this
@@ -332,7 +360,10 @@ class - and one of the easiest to check for mechanically.
   patterns matching API keys, tokens, private keys, and other credential formats.
 - **Use case:** A fast first check against any repository in scope - internal source, a client's
   open-sourced project, or your own codebase before a public release.
-- **Example:** `gitleaks detect --source . -v`
+- **Example:**
+  ```bash
+  gitleaks detect --source . -v
+  ```
 - **Explain:** `detect` runs the scan, `--source .` points it at the current directory's git repo, `-v`
   prints each match verbosely instead of only a summary count.
 
@@ -342,7 +373,10 @@ class - and one of the easiest to check for mechanically.
   key is still active, not just that it matches a pattern.
 - **Use case:** A good second opinion alongside gitleaks, especially when "is this still a live
   credential" matters for prioritizing which finding to report first.
-- **Example:** `trufflehog filesystem .`
+- **Example:**
+  ```bash
+  trufflehog filesystem .
+  ```
 - **Explain:** `filesystem` mode scans a local path (`.` = current directory) rather than reaching out to
   a remote repository URL; trufflehog also supports scanning git history directly with `trufflehog git
   file://.`, and remote sources like `trufflehog github --repo=<url>`.
@@ -375,7 +409,10 @@ here. One high-value addition worth calling out on its own:
   credentials, API keys, or full source that was never meant to be web-accessible, and they're easy to
   miss with a content-only wordlist since the *filename* that matters is a known-good page with an
   unexpected extension tacked on (e.g. `config.php.bak` sitting next to the real `config.php`).
-- **Example:** `ffuf -w /usr/share/wordlists/dirb/common.txt -u https://10.0.0.15/FUZZ -e .bak,.old,.env -fc 404`
+- **Example:**
+  ```bash
+  ffuf -w /usr/share/wordlists/dirb/common.txt -u https://10.0.0.15/FUZZ -e .bak,.old,.env -fc 404
+  ```
 - **Explain:** `-e .bak,.old,.env` appends each extension to every wordlist entry in turn (the same role
   `-e` plays for `dirsearch` in `linux-red-team.md` section 6). Always also try the `.git/config` path
   directly (`curl -s https://10.0.0.15/.git/config`) - an exposed `.git` directory on a live site is one

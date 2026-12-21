@@ -29,7 +29,10 @@ and `kismet` installed. Most of this assumes a Linux attack host (Kali or simila
 ### Checking your adapter with `iw list`
 - **What it does:** Queries the kernel's `nl80211` wireless subsystem for every mode and feature the adapter's driver reports supporting.
 - **Use case:** Confirms monitor mode is listed under "Supported interface modes" before you waste time trying to enable it on hardware that can't do it.
-- **Example:** `iw list | grep -A 10 "Supported interface modes"`
+- **Example:**
+  ```bash
+  iw list | grep -A 10 "Supported interface modes"
+  ```
 - **Explain:** `-A 10` prints the 10 lines after the match, which is enough to see the full mode list (`managed`, `monitor`, `AP`, etc). No `monitor` entry means stop here — that adapter cannot do this.
 
 ### Commonly recommended chipsets (generic, lab use)
@@ -45,17 +48,27 @@ and `kismet` installed. Most of this assumes a Linux attack host (Kali or simila
 ### Killing interfering processes
 - **What it does:** `airmon-ng check kill` stops processes (typically `NetworkManager`, `wpa_supplicant`) that can interfere with monitor mode by resetting the interface back to managed mode mid-capture.
 - **Use case:** Run this before every capture session — a half-killed capture caused by NetworkManager silently reclaiming the interface is one of the most common beginner frustrations with this workflow.
-- **Example:** `sudo airmon-ng check kill`
+- **Example:**
+  ```bash
+  sudo airmon-ng check kill
+  ```
 - **Explain:** This disables normal Wi-Fi connectivity on the host for the duration of the test (you'll lose any existing Wi-Fi internet connection on that adapter) — expected and reversible with a reboot or by restarting `NetworkManager` afterward.
 
 ### Enabling monitor mode
-- **Example:** `sudo airmon-ng start wlan0`
+- **Example:**
+  ```bash
+  sudo airmon-ng start wlan0
+  ```
 - **Explain:** Creates a new monitor-mode interface, typically named `wlan0mon` (older driver/airmon-ng versions may instead rename `wlan0` in place). The exact name is printed in the command's output — use that name in every later step.
 
 ### Confirming the interface is in monitor mode
 - **What it does:** Checks the operating mode the kernel currently has set for the interface.
 - **Use case:** A quick sanity check before moving on — if this still reports `Mode:Managed`, the earlier steps didn't take and nothing downstream will work.
-- **Example:** `iwconfig wlan0mon` or `iw dev`
+- **Example:**
+  ```bash
+  iwconfig wlan0mon
+  iw dev
+  ```
 - **Explain:** `iwconfig` prints `Mode:Monitor` on success. `iw dev` (newer, `iwconfig`-independent) lists all wireless interfaces along with their current type; look for `type monitor` under the interface you created.
 
 ---
@@ -63,7 +76,10 @@ and `kismet` installed. Most of this assumes a Linux attack host (Kali or simila
 ## 3. Discovering nearby networks
 
 ### Scanning with `airodump-ng`
-- **Example:** `sudo airodump-ng wlan0mon`
+- **Example:**
+  ```bash
+  sudo airodump-ng wlan0mon
+  ```
 - **Explain:** Puts the adapter in a channel-hopping scan and lists every access point and client it hears, refreshing continuously until you press `Ctrl+C`.
 
 ### Reading the output columns
@@ -79,7 +95,10 @@ and `kismet` installed. Most of this assumes a Linux attack host (Kali or simila
 ### Identifying your own test AP before doing anything else
 - **What it does:** Matches the `BSSID` column against the MAC address printed on your own test router's label or admin page.
 - **Use case:** This is the mandatory checkpoint before any attack command in this document. A busy apartment building or office can show dozens of APs with similar or identical ESSIDs (`NETGEAR`, `TP-Link_XXXX`) — ESSID alone is not enough to confirm you have the right, authorized target.
-- **Example:** `sudo airodump-ng --bssid AA:BB:CC:DD:EE:FF wlan0mon`
+- **Example:**
+  ```bash
+  sudo airodump-ng --bssid AA:BB:CC:DD:EE:FF wlan0mon
+  ```
 - **Explain:** `--bssid` filters the scan to show only the one network you specify, confirming you can see it and what channel it's currently on before you move to targeted capture.
 
 ---
@@ -91,11 +110,17 @@ and `kismet` installed. Most of this assumes a Linux attack host (Kali or simila
 > immediately disruptive to whoever is using that network.
 
 ### Targeted capture with `airodump-ng`
-- **Example:** `sudo airodump-ng --bssid AA:BB:CC:DD:EE:FF -c 6 -w handshake wlan0mon`
+- **Example:**
+  ```bash
+  sudo airodump-ng --bssid AA:BB:CC:DD:EE:FF -c 6 -w handshake wlan0mon
+  ```
 - **Explain:** `--bssid` locks the capture to your target AP, `-c 6` locks it to that AP's channel (no channel-hopping, so you don't miss frames), and `-w handshake` writes the capture to files prefixed `handshake` (e.g. `handshake-01.cap`) in the current directory.
 
 ### Forcing a reconnect with `aireplay-ng --deauth`
-- **Example:** `sudo aireplay-ng --deauth 10 -a AA:BB:CC:DD:EE:FF -c 11:22:33:44:55:66 wlan0mon`
+- **Example:**
+  ```bash
+  sudo aireplay-ng --deauth 10 -a AA:BB:CC:DD:EE:FF -c 11:22:33:44:55:66 wlan0mon
+  ```
 - **Explain:** `--deauth 10` sends 10 deauthentication frames. `-a` is the target AP's BSSID. `-c` is the target client's MAC (omit `-c` to deauth all clients on that AP, which is noisier and affects every connected device — prefer targeting your own single lab client). The client, following normal Wi-Fi behavior, automatically reconnects and re-performs the WPA 4-way handshake, which the `airodump-ng` capture running in section 4's first step records.
 
 ### What a successful capture looks like
@@ -114,13 +139,19 @@ and `kismet` installed. Most of this assumes a Linux attack host (Kali or simila
 > fundamentals) this section builds on.
 
 ### Cracking with `aircrack-ng` and a wordlist
-- **Example:** `aircrack-ng -w /usr/share/wordlists/rockyou.txt -b AA:BB:CC:DD:EE:FF handshake-01.cap`
+- **Example:**
+  ```bash
+  aircrack-ng -w /usr/share/wordlists/rockyou.txt -b AA:BB:CC:DD:EE:FF handshake-01.cap
+  ```
 - **Explain:** `-w` points to a wordlist, `-b` filters to the specific BSSID inside the capture file (a `.cap` may contain data for multiple networks). Each candidate password is hashed and checked against the captured handshake until one matches or the wordlist is exhausted.
 
 ### Faster cracking with hashcat (GPU-accelerated)
 - **What it does:** `hashcat` mode `22000` is the modern, unified WPA/WPA2 mode that converts a `.cap`/`.pcapng` capture directly and cracks it using GPU compute, which is dramatically faster than `aircrack-ng`'s CPU-only approach for large wordlists.
 - **Use case:** The practical choice once you have more than a small wordlist to try, or want to add rule-based mutations (`-r`) on top of a base wordlist.
-- **Example:** `hashcat -m 22000 -a 0 handshake.hc22000 /usr/share/wordlists/rockyou.txt`
+- **Example:**
+  ```bash
+  hashcat -m 22000 -a 0 handshake.hc22000 /usr/share/wordlists/rockyou.txt
+  ```
 - **Explain:** `-m 22000` selects the WPA-PBKDF2-PMKID+EAPOL mode. `-a 0` is straight wordlist-attack mode. The capture needs converting first with `hcxpcapngtool -o handshake.hc22000 handshake-01.cap` (from the `hcxtools` package) before this command will accept it.
 
 ### Why this only works on weak passwords
@@ -134,7 +165,10 @@ and `kismet` installed. Most of this assumes a Linux attack host (Kali or simila
 ### What WPS PIN brute-forcing is
 - **What it does:** Wi-Fi Protected Setup (WPS) offers an 8-digit PIN as an alternative to typing the full WPA2 passphrase. Tools like **reaver** and **bully** exploit the fact that the PIN is effectively validated in two independently-checkable halves, cutting the real search space from 10^8 down to roughly 11,000 combinations.
 - **Use case:** Conceptually important for understanding why WPS is considered a legacy weakness — it can let an attacker recover the actual WPA2 passphrase without ever cracking it, purely through the flawed PIN exchange.
-- **Example (generic invocation structure only):** `reaver -i wlan0mon -b AA:BB:CC:DD:EE:FF -vv`
+- **Example (generic invocation structure only):**
+  ```bash
+  reaver -i wlan0mon -b AA:BB:CC:DD:EE:FF -vv
+  ```
 - **Explain:** `-i` names the monitor-mode interface, `-b` the target BSSID, `-vv` verbose output. This is shown for conceptual structure, not as a walkthrough — a real run against your own test AP can take hours and is highly dependent on the AP's lockout behavior described below.
 
 ### Why most modern routers have lockout protection
@@ -161,7 +195,10 @@ and `kismet` installed. Most of this assumes a Linux attack host (Kali or simila
 ### Passive monitoring with Kismet
 - **What it does:** `kismet` is a passive wireless network detector and IDS — it listens on one or more monitor-mode interfaces and logs every AP and client it observes, without transmitting anything itself.
 - **Use case:** Running Kismet continuously on a dedicated sensor is the standard way to detect **rogue APs** (an unexpected BSSID broadcasting your corporate SSID), **unexpected SSIDs** appearing in an environment that shouldn't have new Wi-Fi networks, and **deauth floods** (Kismet has built-in alerts for abnormal deauth frame rates, which is exactly the attack pattern described in section 4).
-- **Example:** `sudo kismet -c wlan0mon`
+- **Example:**
+  ```bash
+  sudo kismet -c wlan0mon
+  ```
 - **Explain:** `-c` specifies the capture source interface. Kismet's web UI (default `http://localhost:2501`) then shows live detected devices and any alerts it has triggered.
 
 ### What to look for in router/AP logs

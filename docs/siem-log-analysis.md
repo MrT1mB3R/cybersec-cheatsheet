@@ -37,7 +37,10 @@ That "something" is a SIEM (Security Information and Event Management system).
 - **What it does:** Filters events down to a specific index, sourcetype, and field value.
 - **Use case:** The starting point of almost every Splunk search — narrow to the data source you
   care about before doing anything else.
-- **Example:** `index=main sourcetype=windows EventCode=4625`
+- **Example:**
+  ```bash
+  index=main sourcetype=windows EventCode=4625
+  ```
 - **Explain:** `index=main` searches the `main` index (Splunk's data is partitioned into indexes,
   often by log source or retention policy). `sourcetype=windows` narrows to events tagged as Windows
   logs. `EventCode=4625` matches the failed-logon event ID from
@@ -47,7 +50,10 @@ That "something" is a SIEM (Security Information and Event Management system).
 ### Piping into `stats`
 - **What it does:** Aggregates matched events into summary statistics.
 - **Use case:** Turning thousands of raw event lines into a short, readable count.
-- **Example:** `index=main sourcetype=windows EventCode=4625 | stats count by src_ip`
+- **Example:**
+  ```bash
+  index=main sourcetype=windows EventCode=4625 | stats count by src_ip
+  ```
 - **Explain:** `|` pipes the search results into the next command, the same way a Unix pipe chains
   commands. `stats count by src_ip` counts how many matching events came from each source IP,
   producing one row per IP with its count.
@@ -57,7 +63,10 @@ That "something" is a SIEM (Security Information and Event Management system).
   results.
 - **Use case:** Cleaning up a stats result into a presentable list, e.g. for a report or a
   dashboard panel.
-- **Example:** `index=main sourcetype=windows EventCode=4625 | stats count by src_ip | table src_ip count | sort -count | head 10`
+- **Example:**
+  ```bash
+  index=main sourcetype=windows EventCode=4625 | stats count by src_ip | table src_ip count | sort -count | head 10
+  ```
 - **Explain:** `table src_ip count` keeps only those two columns in that order. `sort -count` sorts
   descending by count (the `-` means descending; omit it for ascending). `head 10` keeps the top 10
   rows — together this is the realistic "top 10 source IPs for failed logons" query.
@@ -72,7 +81,10 @@ That "something" is a SIEM (Security Information and Event Management system).
 - **Use case:** A single failed logon is normal — someone fat-fingered a password. Ten or more failed
   logons for the same account from the same source in a short window is a brute-force attempt, not a
   typo.
-- **Example:** `index=windows EventCode=4625 | stats count by user, src_ip | where count > 10`
+- **Example:**
+  ```bash
+  index=windows EventCode=4625 | stats count by user, src_ip | where count > 10
+  ```
 - **Explain, piece by piece:**
   - `index=windows EventCode=4625` — pull failed-logon events, same as Section 2.
   - `stats count by user, src_ip` — group events by the *combination* of user and source IP (not
@@ -99,7 +111,10 @@ That "something" is a SIEM (Security Information and Event Management system).
 
 ### Kibana Query Language (KQL)
 - **What it does:** Kibana's default, simpler query syntax for filtering documents by field value.
-- **Example:** `event.code: 4625 and user.name: "admin"`
+- **Example:**
+  ```bash
+  event.code: 4625 and user.name: "admin"
+  ```
 - **Explain:** `field: value` matches a field to a value; `and`/`or`/`not` combine conditions.
   `event.code` and `user.name` follow the Elastic Common Schema (ECS) — the normalized field naming
   Elastic uses so a Windows event and a Linux auth event can share the same field names.
@@ -109,7 +124,10 @@ That "something" is a SIEM (Security Information and Event Management system).
 - **Use case:** Still available as a toggle in Kibana's search bar, and still commonly seen in older
   dashboards, saved searches, and tutorials — worth recognizing even if you default to KQL for new
   work.
-- **Example:** `event.code:4625 AND user.name:"admin"`
+- **Example:**
+  ```bash
+  event.code:4625 AND user.name:"admin"
+  ```
 - **Explain:** Nearly identical to KQL for simple cases (note the capitalized `AND`), but Lucene
   syntax supports things like field-level boosting and fuzzy matching (`~`) that KQL does not, while
   KQL is generally easier to read and is what Elastic recommends for new searches.
@@ -132,7 +150,10 @@ That "something" is a SIEM (Security Information and Event Management system).
 ### The same brute-force logic in KQL
 - **What it does:** Filters to failed-logon events as a starting point for the same detection logic
   built in Splunk above.
-- **Example:** `event.code: 4625`
+- **Example:**
+  ```bash
+  event.code: 4625
+  ```
 - **Explain:** This alone is just a filter, not a detection — Elastic detections generally aren't
   built as a single ad hoc query the way SPL's `| stats ... | where` pipeline is. Instead, you'd point
   a **detection rule** (see below) at this same filter and configure its own threshold and time

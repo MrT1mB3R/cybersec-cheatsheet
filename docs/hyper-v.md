@@ -19,20 +19,29 @@ Interface used below: **PowerShell** (`powershell.exe`, run as Administrator). H
 - **What it does:** Turns on the Hyper-V Windows feature and its management tools.
 - **Use case:** First step before any VM work; requires a reboot and CPU virtualization support
   (Intel VT-x/AMD-V) enabled in firmware.
-- **Example:** `Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V -All`
+- **Example:**
+  ```powershell
+  Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V -All
+  ```
 - **Explain:** `-Online` applies to the running OS (not an offline image). `-All` includes sub-features
   like the management tools and PowerShell module.
 
 ### `DISM` equivalent
 - **What it does:** Same result via the Deployment Image Servicing and Management tool.
-- **Example:** `DISM /Online /Enable-Feature /All /FeatureName:Microsoft-Hyper-V`
+- **Example:**
+  ```powershell
+  DISM /Online /Enable-Feature /All /FeatureName:Microsoft-Hyper-V
+  ```
 - **Explain:** Useful in environments or scripts where DISM is preferred over the PowerShell cmdlet.
   GUI path: *Control Panel > Programs > Turn Windows features on or off > Hyper-V*.
 
 ### `systeminfo` (Hyper-V Requirements check)
 - **What it does:** Reports whether the host's CPU and firmware support the features Hyper-V needs.
 - **Use case:** Run before enabling the feature to confirm the host is capable.
-- **Example:** `systeminfo | findstr /C:"Hyper-V Requirements" /C:"VM Monitor" /C:"Virtualization Enabled"`
+- **Example:**
+  ```powershell
+  systeminfo | findstr /C:"Hyper-V Requirements" /C:"VM Monitor" /C:"Virtualization Enabled"
+  ```
 - **Explain:** All four requirement lines must read "Yes". If virtualization is disabled, it must be
   turned on in BIOS/UEFI first.
 
@@ -44,7 +53,10 @@ Interface used below: **PowerShell** (`powershell.exe`, run as Administrator). H
 - **What it does:** Creates a new virtual machine definition.
 - **Use case:** Standing up an attacker box (e.g. Kali) or a victim box (e.g. a vulnerable Windows/Linux
   image) in a lab.
-- **Example:** `New-VM -Name "Victim-Win10" -MemoryStartupBytes 4GB -Generation 2 -Path "D:\Labs\VMs"`
+- **Example:**
+  ```powershell
+  New-VM -Name "Victim-Win10" -MemoryStartupBytes 4GB -Generation 2 -Path "D:\Labs\VMs"
+  ```
 - **Explain:** `-Name` is the VM's display name. `-MemoryStartupBytes` sets initial RAM.
   `-Generation 2` uses UEFI and Secure Boot (modern OSes, needed for most current ISOs); `-Generation 1`
   uses legacy BIOS (needed for older OSes or boot media that doesn't support UEFI). `-Path` is where VM
@@ -57,20 +69,29 @@ Interface used below: **PowerShell** (`powershell.exe`, run as Administrator). H
 ### `New-VHD`
 - **What it does:** Creates a new virtual hard disk file.
 - **Use case:** Provisioning storage for a VM before attaching it.
-- **Example:** `New-VHD -Path "D:\Labs\VMs\Victim-Win10.vhdx" -SizeBytes 60GB -Dynamic`
+- **Example:**
+  ```powershell
+  New-VHD -Path "D:\Labs\VMs\Victim-Win10.vhdx" -SizeBytes 60GB -Dynamic
+  ```
 - **Explain:** `-Dynamic` grows the file on demand (saves disk space, slightly slower) versus `-Fixed`
   which pre-allocates the full size (faster I/O, predictable for performance testing). Drop `-Dynamic`
   and add `-Fixed` for the latter.
 
 ### `Add-VMHardDiskDrive`
 - **What it does:** Attaches an existing VHD/VHDX to a VM.
-- **Example:** `Add-VMHardDiskDrive -VMName "Victim-Win10" -Path "D:\Labs\VMs\Victim-Win10.vhdx"`
+- **Example:**
+  ```powershell
+  Add-VMHardDiskDrive -VMName "Victim-Win10" -Path "D:\Labs\VMs\Victim-Win10.vhdx"
+  ```
 - **Explain:** Must be run after both the VM and the disk exist. GUI: VM Settings > SCSI Controller
   > Add Hard Drive.
 
 ### `Set-VMDvdDrive` (mounting an ISO)
 - **What it does:** Mounts an installer ISO to the VM's virtual DVD drive.
-- **Example:** `Set-VMDvdDrive -VMName "Victim-Win10" -Path "D:\ISOs\Win10_22H2.iso"`
+- **Example:**
+  ```powershell
+  Set-VMDvdDrive -VMName "Victim-Win10" -Path "D:\ISOs\Win10_22H2.iso"
+  ```
 - **Explain:** Lets the VM boot the installer on first start. Unmount later by running the same cmdlet
   with `-Path $null`.
 
@@ -81,7 +102,10 @@ Interface used below: **PowerShell** (`powershell.exe`, run as Administrator). H
 ### `New-VMSwitch`
 - **What it does:** Creates a virtual switch that VMs connect to for networking.
 - **Use case:** Choosing the right switch type is the single most important decision for lab safety.
-- **Example:** `New-VMSwitch -Name "Lab-Internal" -SwitchType Internal`
+- **Example:**
+  ```powershell
+  New-VMSwitch -Name "Lab-Internal" -SwitchType Internal
+  ```
 - **Explain:** Three switch types:
   - **External** — bridges to a real physical NIC; VMs get real network/internet access. Never use
     this for attacker/victim pairs.
@@ -92,12 +116,18 @@ Interface used below: **PowerShell** (`powershell.exe`, run as Administrator). H
 
 ### `Get-VMSwitch`
 - **What it does:** Lists existing virtual switches and their types.
-- **Example:** `Get-VMSwitch | Select Name, SwitchType`
+- **Example:**
+  ```powershell
+  Get-VMSwitch | Select Name, SwitchType
+  ```
 - **Explain:** Confirm a switch is the type you expect before connecting a sensitive VM to it.
 
 ### `Connect-VMNetworkAdapter`
 - **What it does:** Connects a VM's network adapter to a specific switch.
-- **Example:** `Connect-VMNetworkAdapter -VMName "Victim-Win10" -SwitchName "Lab-Internal"`
+- **Example:**
+  ```powershell
+  Connect-VMNetworkAdapter -VMName "Victim-Win10" -SwitchName "Lab-Internal"
+  ```
 - **Explain:** Run this for both the attacker and victim VM, pointing at the same Internal/Private
   switch, so they can reach each other but not the outside world.
 
@@ -107,18 +137,28 @@ Interface used below: **PowerShell** (`powershell.exe`, run as Administrator). H
 
 ### `Start-VM` / `Stop-VM`
 - **What it does:** Powers a VM on or off.
-- **Example:** `Start-VM -Name "Victim-Win10"` and `Stop-VM -Name "Victim-Win10" -Force`
+- **Example:**
+  ```powershell
+  Start-VM -Name "Victim-Win10"
+  Stop-VM -Name "Victim-Win10" -Force
+  ```
 - **Explain:** `-Force` on `Stop-VM` performs a hard power-off (like pulling the plug) instead of a
   graceful OS shutdown; useful when a malware sample has wedged the guest.
 
 ### `Save-VM`
 - **What it does:** Suspends a running VM to disk (like hibernation), preserving exact memory state.
-- **Example:** `Save-VM -Name "Victim-Win10"`
+- **Example:**
+  ```powershell
+  Save-VM -Name "Victim-Win10"
+  ```
 - **Explain:** Faster to resume than a full boot; handy for quickly pausing a lab session.
 
 ### `Get-VM`
 - **What it does:** Lists VMs and their current state.
-- **Example:** `Get-VM | Select Name, State, CPUUsage, MemoryAssigned`
+- **Example:**
+  ```powershell
+  Get-VM | Select Name, State, CPUUsage, MemoryAssigned
+  ```
 - **Explain:** Quick dashboard of what's running before starting more VMs or tearing down a lab.
 
 ---
@@ -129,18 +169,27 @@ Interface used below: **PowerShell** (`powershell.exe`, run as Administrator). H
 - **What it does:** Captures a point-in-time snapshot of a VM's disk and memory state.
 - **Use case:** Take a checkpoint of a clean victim VM *before* detonating malware or running an
   exploit, so the VM can be instantly reverted afterward instead of rebuilt from scratch.
-- **Example:** `Checkpoint-VM -Name "Victim-Win10" -SnapshotName "Clean-Baseline"`
+- **Example:**
+  ```powershell
+  Checkpoint-VM -Name "Victim-Win10" -SnapshotName "Clean-Baseline"
+  ```
 - **Explain:** Checkpoints are the safety net of malware analysis labs — assume the guest is burned
   after any detonation and always revert rather than trusting it to be "clean" again.
 
 ### `Get-VMSnapshot`
 - **What it does:** Lists checkpoints for a VM.
-- **Example:** `Get-VMSnapshot -VMName "Victim-Win10"`
+- **Example:**
+  ```powershell
+  Get-VMSnapshot -VMName "Victim-Win10"
+  ```
 - **Explain:** Confirm `Clean-Baseline` exists and note its creation time before relying on it.
 
 ### `Restore-VMSnapshot`
 - **What it does:** Reverts a VM to a previous checkpoint.
-- **Example:** `Restore-VMSnapshot -VMName "Victim-Win10" -Name "Clean-Baseline" -Confirm:$false`
+- **Example:**
+  ```powershell
+  Restore-VMSnapshot -VMName "Victim-Win10" -Name "Clean-Baseline" -Confirm:$false
+  ```
 - **Explain:** `-Confirm:$false` skips the interactive prompt for use in scripts. The VM's disk and
   memory roll back exactly to that point, discarding anything the malware did.
 
@@ -172,7 +221,10 @@ Interface used below: **PowerShell** (`powershell.exe`, run as Administrator). H
   itself run a hypervisor.
 - **Use case:** Running Kali's own VirtualBox/VMware instance, or a second Hyper-V, inside a Hyper-V VM
   — useful for nested lab topologies or testing hypervisor-aware malware.
-- **Example:** `Set-VMProcessor -VMName "Attacker-Kali" -ExposeVirtualizationExtensions $true`
+- **Example:**
+  ```powershell
+  Set-VMProcessor -VMName "Attacker-Kali" -ExposeVirtualizationExtensions $true
+  ```
 - **Explain:** The VM must be stopped before changing this setting. Without it, a hypervisor installed
   inside the guest will fail to start any VMs of its own.
 
@@ -184,13 +236,19 @@ Interface used below: **PowerShell** (`powershell.exe`, run as Administrator). H
 - **What it does:** Packages a VM's configuration and disks into a portable export folder.
 - **Use case:** Sharing a prebuilt lab configuration with a teammate, or snapshotting a known-good
   build before making risky changes.
-- **Example:** `Export-VM -Name "Victim-Win10" -Path "D:\Labs\Exports"`
+- **Example:**
+  ```powershell
+  Export-VM -Name "Victim-Win10" -Path "D:\Labs\Exports"
+  ```
 - **Explain:** Creates a self-contained folder under the target path containing everything needed to
   recreate the VM elsewhere.
 
 ### `Import-VM`
 - **What it does:** Recreates a VM from a previously exported folder.
-- **Example:** `Import-VM -Path "D:\Labs\Exports\Victim-Win10\Virtual Machines\<GUID>.vmcx" -Copy -GenerateNewId`
+- **Example:**
+  ```powershell
+  Import-VM -Path "D:\Labs\Exports\Victim-Win10\Virtual Machines\<GUID>.vmcx" -Copy -GenerateNewId
+  ```
 - **Explain:** `-Copy` duplicates the files instead of referencing the originals in place.
   `-GenerateNewId` assigns a fresh VM ID, which avoids conflicts when importing the same export twice
   (e.g. to run two disposable copies in parallel).
@@ -223,14 +281,20 @@ Interface used below: **PowerShell** (`powershell.exe`, run as Administrator). H
 ### `Set-VMMemory` (dynamic memory)
 - **What it does:** Configures how much RAM a VM can use, optionally allowing it to grow/shrink based
   on demand.
-- **Example:** `Set-VMMemory -VMName "Victim-Win10" -DynamicMemoryEnabled $true -MinimumBytes 1GB -StartupBytes 2GB -MaximumBytes 4GB`
+- **Example:**
+  ```powershell
+  Set-VMMemory -VMName "Victim-Win10" -DynamicMemoryEnabled $true -MinimumBytes 1GB -StartupBytes 2GB -MaximumBytes 4GB
+  ```
 - **Explain:** Dynamic memory lets several lab VMs share a host's RAM efficiently; `-MaximumBytes` caps
   how much any single VM can consume, which protects the host from a runaway process inside a
   compromised guest.
 
 ### `Set-VMProcessor -Count`
 - **What it does:** Sets the number of virtual CPUs assigned to a VM.
-- **Example:** `Set-VMProcessor -VMName "Victim-Win10" -Count 2`
+- **Example:**
+  ```powershell
+  Set-VMProcessor -VMName "Victim-Win10" -Count 2
+  ```
 - **Explain:** More vCPUs speed up the guest but take cores away from the host and other VMs. Keep
   this modest on a laptop-class home lab host running several VMs at once.
 
@@ -240,7 +304,14 @@ Interface used below: **PowerShell** (`powershell.exe`, run as Administrator). H
 
 ### Finding the VM's IP and connecting
 - **What it does:** Gets the guest's IP on an Internal/Private switch, then connects to it directly.
-- **Example:** Inside the guest: `ip a` (Linux) or `ipconfig` (Windows), then from the host:
-  `ssh user@<ip>`
+- **Example:**
+  ```bash
+  # Inside the guest:
+  ip a          # Linux
+  ipconfig      # Windows
+
+  # From the host:
+  ssh user@<ip>
+  ```
 - **Explain:** See [ssh-remote-access.md](ssh-remote-access.md) for installing/enabling an SSH
   server on the guest and the full set of connection, key, and hardening details.
