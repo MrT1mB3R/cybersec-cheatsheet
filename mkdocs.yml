@@ -28,10 +28,18 @@ theme:
 nav:
   - Home: index.md
   - Network Tools: network-tools.md
-  - Windows Red Team: windows-red-team.md
-  - Windows Blue Team: windows-blue-team.md
-  - Linux Red Team: linux-red-team.md
-  - Linux Blue Team: linux-blue-team.md
+  - Windows:
+      - Red Team: windows-red-team.md
+      - Blue Team: windows-blue-team.md
+  - Linux:
+      - Red Team: linux-red-team.md
+      - Blue Team: linux-blue-team.md
+  - Virtualization & Labs:
+      - Hyper-V: hyper-v.md
+      - VirtualBox: virtualbox.md
+      - VMware: vmware.md
+      - Docker: docker.md
+      - WSL2 / QEMU-KVM / Proxmox: other-virtualization.md
 
 markdown_extensions:
   - admonition

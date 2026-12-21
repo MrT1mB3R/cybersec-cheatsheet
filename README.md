@@ -49,6 +49,10 @@ Also:
 | **Hash** | A fingerprint of a file or password. Same file = same hash. Used to verify files and spot known-bad files. |
 | **CVE** | A public ID for a known vulnerability, for example CVE-2021-44228 (Log4Shell). |
 | **Privilege escalation** | Going from a normal user to admin/root. |
+| **Hypervisor** | Software that creates and runs virtual machines (Hyper-V, VirtualBox, VMware, KVM). |
+| **Host-only / Internal network** | A virtual network that cannot reach the real LAN or internet - how you safely isolate a lab. |
+| **Snapshot / checkpoint** | A saved VM state you can instantly revert to - essential before testing malware or exploits. |
+| **Container** | A lightweight, OS-level isolated environment (Docker) - faster than a VM but shares the host kernel, so it's weaker isolation. |
 
 ---
 
@@ -56,11 +60,16 @@ Also:
 
 | File | What is inside |
 |------|----------------|
-| [docs/network-tools.md](docs/network-tools.md) | Cross-platform networking: nmap, netcat, tcpdump, tshark, curl, DNS, TLS checks |
-| [docs/windows-red-team.md](docs/windows-red-team.md) | Windows enumeration, AD recon, privilege checks, lateral movement (authorized use) |
-| [docs/windows-blue-team.md](docs/windows-blue-team.md) | Windows event logs, persistence hunting, network triage, hardening checks |
-| [docs/linux-red-team.md](docs/linux-red-team.md) | Linux enumeration, SUID/sudo checks, web recon, file transfer, shells |
-| [docs/linux-blue-team.md](docs/linux-blue-team.md) | Linux logs, auth failures, persistence hunting, integrity checks, firewall |
+| [network-tools.md](docs/network-tools.md) | Cross-platform networking: nmap, masscan, netcat, socat, tcpdump, tshark, DNS, curl/TLS, Responder concept, bandwidth testing |
+| [windows-red-team.md](docs/windows-red-team.md) | Windows enumeration, AD recon, credential hygiene checks, PowerShell offense, LOLBins, WMI (authorized use) |
+| [windows-blue-team.md](docs/windows-blue-team.md) | Windows event logs, Sysmon, PowerShell logging, persistence hunting, BitLocker, audit policy, patch compliance |
+| [linux-red-team.md](docs/linux-red-team.md) | Linux enumeration, SUID/SGID/capabilities, sudo -l, web recon, file transfer, shells, password cracking |
+| [linux-blue-team.md](docs/linux-blue-team.md) | Linux logs, auditd, SELinux/AppArmor, fail2ban, persistence hunting, integrity checks, incident first response |
+| [hyper-v.md](docs/hyper-v.md) | Microsoft Hyper-V: VM creation, virtual switches, checkpoints, nested virtualization, lab isolation |
+| [virtualbox.md](docs/virtualbox.md) | Oracle VirtualBox: VBoxManage CLI, networking modes, snapshots, cloning, OVA import/export |
+| [vmware.md](docs/vmware.md) | VMware Workstation/Player and ESXi basics: vmrun, networking modes, snapshots, nested virtualization |
+| [docker.md](docs/docker.md) | Docker for security labs: running tool/vulnerable-app containers, networking, Compose, container isolation caveats |
+| [other-virtualization.md](docs/other-virtualization.md) | WSL2, QEMU/KVM, and Proxmox VE basics for a home lab |
 
 ---
 
@@ -86,11 +95,29 @@ Also:
 
 ---
 
+## Build a lab before you touch anything else
+
+Every command on this site is meant to be practiced in a lab you control, not on a system you
+don't own. Pick a hypervisor and build an isolated attacker/victim pair:
+
+| Platform | Guide | Best for |
+|----------|-------|----------|
+| Hyper-V | [hyper-v.md](docs/hyper-v.md) | Already built into Windows 10/11 Pro - no extra install |
+| VirtualBox | [virtualbox.md](docs/virtualbox.md) | Free, cross-platform, easiest networking-mode story |
+| VMware | [vmware.md](docs/vmware.md) | Workstation/Player for desktop labs, ESXi for a small server-style lab |
+| Docker | [docker.md](docs/docker.md) | Fast, disposable tool/vulnerable-app containers (weaker isolation than a VM) |
+| WSL2 / QEMU-KVM / Proxmox | [other-virtualization.md](docs/other-virtualization.md) | Linux-host hypervisors and a centralized multi-VM lab server |
+
+The one setting that matters most across all of them: put your attacker and victim VMs on a
+**Host-only / Internal / Private** virtual network, never Bridged, so nothing can reach your real
+LAN or the internet by accident. Take a **snapshot** before you run anything offensive so you can
+always roll back.
+
 ## Tips for learning safely
 
-- Practice in your own lab: VirtualBox or VMware with a Kali (attacker) VM, a Windows VM, and an
-  Ubuntu VM. Microsoft offers free Windows evaluation VMs.
+- Practice in your own lab: VirtualBox, VMware, or Hyper-V with a Kali (attacker) VM, a Windows
+  VM, and an Ubuntu VM. Microsoft offers free Windows evaluation VMs.
 - Legal practice targets: TryHackMe, Hack The Box, PortSwigger Web Security Academy, OverTheWire
-  (Bandit), and DVWA (run locally).
+  (Bandit), and DVWA (run locally, ideally in a container - see [docker.md](docs/docker.md)).
 - Keep a notes entry for every lab: the command, the output, and what you learned.
 - Read the output. A tool only gives you data; the skill is in interpreting it.
