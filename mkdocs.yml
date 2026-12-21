@@ -1,0 +1,43 @@
+site_name: Cybersecurity Command Notes
+site_description: Beginner-friendly Windows & Linux red team / blue team command reference
+docs_dir: docs
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: deep purple
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: deep purple
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.top
+    - navigation.instant
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+nav:
+  - Home: index.md
+  - Network Tools: network-tools.md
+  - Windows Red Team: windows-red-team.md
+  - Windows Blue Team: windows-blue-team.md
+  - Linux Red Team: linux-red-team.md
+  - Linux Blue Team: linux-blue-team.md
+
+markdown_extensions:
+  - admonition
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.inlinehilite
+  - tables
+  - toc:
+      permalink: true
