@@ -1,0 +1,2188 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Beginner-friendly Windows & Linux red team / blue team command reference">
+      
+      
+      
+      
+        <link rel="prev" href="../exploitation-frameworks/">
+      
+      
+        <link rel="next" href="../hyper-v/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>MITRE ATT&CK Mapping - Cybersecurity Command Notes</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#mitre-attck-mapping" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Cybersecurity Command Notes" class="md-header__button md-logo" aria-label="Cybersecurity Command Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Cybersecurity Command Notes
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              MITRE ATT&CK Mapping
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../network-tools/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Network Tools
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../ssh-remote-access/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  SSH Remote Access
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../windows-red-team/" class="md-tabs__link">
+          
+  
+  
+  Windows
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../linux-red-team/" class="md-tabs__link">
+          
+  
+  
+  Linux
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../exploitation-frameworks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Exploitation Frameworks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  MITRE ATT&CK Mapping
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../hyper-v/" class="md-tabs__link">
+          
+  
+  
+  Virtualization & Labs
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Cybersecurity Command Notes" class="md-nav__button md-logo" aria-label="Cybersecurity Command Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Cybersecurity Command Notes
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ssh-remote-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSH Remote Access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Windows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../windows-red-team/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Red Team
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../windows-blue-team/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blue Team
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Linux
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../linux-red-team/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Red Team
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../linux-blue-team/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blue Team
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exploitation-frameworks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exploitation Frameworks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MITRE ATT&CK Mapping
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MITRE ATT&CK Mapping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-15-enterprise-tactics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The 15 Enterprise tactics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-reconnaissance-ta0043" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Reconnaissance (TA0043)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-resource-development-ta0042" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Resource Development (TA0042)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-initial-access-ta0001" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Initial Access (TA0001)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-execution-ta0002" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Execution (TA0002)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-persistence-ta0003" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Persistence (TA0003)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-privilege-escalation-ta0004" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Privilege Escalation (TA0004)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-stealth-ta0005" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Stealth (TA0005)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-defense-impairment-ta0112" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Defense Impairment (TA0112)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-credential-access-ta0006" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Credential Access (TA0006)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-discovery-ta0007" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Discovery (TA0007)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-lateral-movement-ta0008" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Lateral Movement (TA0008)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-collection-ta0009" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Collection (TA0009)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-command-and-control-ta0011" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Command and Control (TA0011)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-exfiltration-ta0010" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Exfiltration (TA0010)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-impact-ta0040" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Impact (TA0040)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#about-this-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        About this mapping
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Virtualization & Labs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Virtualization & Labs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hyper-v/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hyper-V
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../virtualbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VirtualBox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vmware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VMware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../other-virtualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WSL2 / QEMU-KVM / Proxmox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-15-enterprise-tactics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The 15 Enterprise tactics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-reconnaissance-ta0043" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Reconnaissance (TA0043)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-resource-development-ta0042" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Resource Development (TA0042)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-initial-access-ta0001" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Initial Access (TA0001)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-execution-ta0002" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Execution (TA0002)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-persistence-ta0003" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Persistence (TA0003)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-privilege-escalation-ta0004" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Privilege Escalation (TA0004)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-stealth-ta0005" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Stealth (TA0005)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-defense-impairment-ta0112" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Defense Impairment (TA0112)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-credential-access-ta0006" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Credential Access (TA0006)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-discovery-ta0007" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Discovery (TA0007)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-lateral-movement-ta0008" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Lateral Movement (TA0008)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-collection-ta0009" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Collection (TA0009)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-command-and-control-ta0011" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Command and Control (TA0011)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-exfiltration-ta0010" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Exfiltration (TA0010)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-impact-ta0040" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Impact (TA0040)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#about-this-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        About this mapping
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="mitre-attck-mapping">MITRE ATT&amp;CK Mapping<a class="headerlink" href="#mitre-attck-mapping" title="Permanent link">&para;</a></h1>
+<p><a href="https://attack.mitre.org/">MITRE ATT&amp;CK</a> is a free, public knowledge base of <strong>real-world adversary
+tactics and techniques</strong>, built from actual intrusions and maintained by MITRE. A <em>tactic</em> is the
+adversary's goal at a given stage (e.g. "gain persistence"); a <em>technique</em> (and its <em>sub-techniques</em>,
+IDs like <code>T1059.001</code>) is a specific way to achieve it (e.g. "abuse PowerShell").</p>
+<p>ATT&amp;CK matters because it gives red teams, blue teams, and reports a <strong>common language</strong>. Instead of
+"the attacker ran a weird PowerShell command," you write "<code>T1059.001</code> - Command and Scripting
+Interpreter: PowerShell," which every other practitioner, detection engineer, and purple-team
+exercise can immediately cross-reference.</p>
+<blockquote>
+<p><strong>This page is a cross-reference, not a reproduction.</strong> The official Enterprise matrix has 15
+tactics (as of ATT&amp;CK content v20.1 - MITRE split the former "Defense Evasion" tactic into
+"Stealth" and a new "Defense Impairment" tactic), roughly 200+ techniques, and 600+ sub-techniques.
+This page only lists the ones that
+genuinely map to commands and concepts already documented elsewhere on this site, with a link to
+the exact section. For the complete, authoritative, constantly-updated framework, always go to
+<strong><a href="https://attack.mitre.org/">attack.mitre.org</a></strong>.</p>
+</blockquote>
+<p>Every technique ID below was checked directly against its current page on attack.mitre.org. A
+tactic with few or no rows (for example Impact) means this site simply doesn't cover that ground,
+not that the tactic is unimportant.</p>
+<hr />
+<h2 id="the-15-enterprise-tactics">The 15 Enterprise tactics<a class="headerlink" href="#the-15-enterprise-tactics" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Tactic</th>
+<th>ID</th>
+<th>What the adversary is trying to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Reconnaissance</td>
+<td>TA0043</td>
+<td>Gather information to plan future operations</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Resource Development</td>
+<td>TA0042</td>
+<td>Establish resources (infrastructure, accounts, tools) to support operations</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Initial Access</td>
+<td>TA0001</td>
+<td>Get into your network</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Execution</td>
+<td>TA0002</td>
+<td>Run malicious code</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Persistence</td>
+<td>TA0003</td>
+<td>Maintain their foothold across reboots/credential changes</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Privilege Escalation</td>
+<td>TA0004</td>
+<td>Gain higher-level permissions</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Stealth</td>
+<td>TA0005</td>
+<td>Hide and conceal their actions, appearing as normal behavior (renamed from "Defense Evasion")</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Defense Impairment</td>
+<td>TA0112</td>
+<td>Break security mechanisms, pipelines, and tooling so defenders can't see or trust what's happening (split out of the old "Defense Evasion")</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Credential Access</td>
+<td>TA0006</td>
+<td>Steal account names and passwords</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Discovery</td>
+<td>TA0007</td>
+<td>Figure out your environment</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Lateral Movement</td>
+<td>TA0008</td>
+<td>Move through your environment to other systems</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Collection</td>
+<td>TA0009</td>
+<td>Gather data of interest to their goal</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Command and Control</td>
+<td>TA0011</td>
+<td>Communicate with compromised systems to control them</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Exfiltration</td>
+<td>TA0010</td>
+<td>Steal data</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Impact</td>
+<td>TA0040</td>
+<td>Manipulate, interrupt, or destroy systems and data</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-reconnaissance-ta0043">1. Reconnaissance (TA0043)<a class="headerlink" href="#1-reconnaissance-ta0043" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Technique ID</th>
+<th>Technique name</th>
+<th>How it shows up on this site</th>
+<th>Red/Blue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1595</td>
+<td>Active Scanning</td>
+<td><code>nmap</code>/<code>masscan</code> host and port scanning (<a href="../network-tools/#5-nmap-deep-dive">network-tools.md §5</a>, <a href="../network-tools/#6-masscan-internet-scale-port-scanning">§6</a>)</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>T1590</td>
+<td>Gather Victim Network Information</td>
+<td>DNS recon and zone-transfer checks with <code>dig</code>/<code>nslookup</code> (<a href="../network-tools/#11-dns-tools-deep-dive">network-tools.md §11</a>)</td>
+<td>Red</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-resource-development-ta0042">2. Resource Development (TA0042)<a class="headerlink" href="#2-resource-development-ta0042" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Technique ID</th>
+<th>Technique name</th>
+<th>How it shows up on this site</th>
+<th>Red/Blue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1588</td>
+<td>Obtain Capabilities</td>
+<td>Downloading linPEAS/LinEnum and searching Exploit-DB before use (<a href="../linux-red-team/#7-exploit-research">linux-red-team.md §7</a>)</td>
+<td>Red</td>
+</tr>
+</tbody>
+</table>
+<p>This site is almost entirely about using commands already on a box, not building attacker
+infrastructure - expect this tactic to stay thin.</p>
+<h2 id="3-initial-access-ta0001">3. Initial Access (TA0001)<a class="headerlink" href="#3-initial-access-ta0001" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Technique ID</th>
+<th>Technique name</th>
+<th>How it shows up on this site</th>
+<th>Red/Blue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1133</td>
+<td>External Remote Services</td>
+<td>RDP/WinRM exposure checks that confirm a remote-service foothold path (<a href="../windows-red-team/#7-remote-access-and-lateral-movement-lab-only-unless-authorized">windows-red-team.md §7</a>, <a href="../network-tools/#2-connections-and-listening-ports">network-tools.md §2</a>)</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>T1190</td>
+<td>Exploit Public-Facing Application</td>
+<td>Vulnerability/web scanning that surfaces exploitable public-facing weaknesses (<code>nmap --script vuln</code>, <code>nikto</code>) (<a href="../network-tools/#5-nmap-deep-dive">network-tools.md §5</a>, <a href="../linux-red-team/#6-web-application-recon-in-scope-only">linux-red-team.md §6</a>)</td>
+<td>Red</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-execution-ta0002">4. Execution (TA0002)<a class="headerlink" href="#4-execution-ta0002" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Technique ID</th>
+<th>Technique name</th>
+<th>How it shows up on this site</th>
+<th>Red/Blue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1059.001</td>
+<td>Command and Scripting Interpreter: PowerShell</td>
+<td>PowerShell cmdlets used throughout post-exploitation (<a href="../windows-red-team/#10-powershell-fundamentals-for-offense">windows-red-team.md §10</a>)</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>T1059.003</td>
+<td>Command and Scripting Interpreter: Windows Command Shell</td>
+<td><code>cmd.exe</code> commands throughout (<code>whoami</code>, <code>certutil</code>, <code>netstat</code>, ...) (<a href="../windows-red-team/#1-know-where-you-are-situational-awareness">windows-red-team.md §1</a>)</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>T1059.004</td>
+<td>Command and Scripting Interpreter: Unix Shell</td>
+<td>bash commands and the standard reverse-shell one-liner (<a href="../linux-red-team/#8-shells-file-transfer-and-pivoting-lab-only">linux-red-team.md §8</a>)</td>
+<td>Red</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-persistence-ta0003">5. Persistence (TA0003)<a class="headerlink" href="#5-persistence-ta0003" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Technique ID</th>
+<th>Technique name</th>
+<th>How it shows up on this site</th>
+<th>Red/Blue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1053.005</td>
+<td>Scheduled Task/Job: Scheduled Task</td>
+<td><code>schtasks</code>, <code>Get-ScheduledTask</code> (<a href="../windows-red-team/#5-scheduled-tasks-and-registry-checks-escalation">windows-red-team.md §5</a>); hunted via Event 4698 (<a href="../windows-blue-team/#1-event-logs-the-core-of-detection">windows-blue-team.md §1</a>/<a href="../windows-blue-team/#3-persistence-hunting-where-attackers-hide">§3</a>)</td>
+<td>Red &amp; Blue</td>
+</tr>
+<tr>
+<td>T1053.003</td>
+<td>Scheduled Task/Job: Cron</td>
+<td><code>crontab -l</code>, <code>/etc/cron.d</code> (<a href="../linux-red-team/#3-processes-services-and-cron">linux-red-team.md §3</a>); hunted in <a href="../linux-blue-team/#6-persistence-hunting">linux-blue-team.md §6</a></td>
+<td>Red &amp; Blue</td>
+</tr>
+<tr>
+<td>T1547.001</td>
+<td>Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder</td>
+<td><code>reg query ...\Run</code>/<code>RunOnce</code> (<a href="../windows-red-team/#5-scheduled-tasks-and-registry-checks-escalation">windows-red-team.md §5</a>); hunted in <a href="../windows-blue-team/#3-persistence-hunting-where-attackers-hide">windows-blue-team.md §3</a></td>
+<td>Red &amp; Blue</td>
+</tr>
+<tr>
+<td>T1543.003</td>
+<td>Create or Modify System Process: Windows Service</td>
+<td>Unquoted/writable service path checks (<a href="../windows-red-team/#4-processes-and-services">windows-red-team.md §4</a>); hunted in <a href="../windows-blue-team/#3-persistence-hunting-where-attackers-hide">windows-blue-team.md §3</a></td>
+<td>Red &amp; Blue</td>
+</tr>
+<tr>
+<td>T1543.002</td>
+<td>Create or Modify System Process: Systemd Service</td>
+<td><code>systemctl list-timers</code>/<code>list-units</code> (<a href="../linux-red-team/#3-processes-services-and-cron">linux-red-team.md §3</a>); hunted in <a href="../linux-blue-team/#6-persistence-hunting">linux-blue-team.md §6</a></td>
+<td>Red &amp; Blue</td>
+</tr>
+<tr>
+<td>T1546.003</td>
+<td>Event Triggered Execution: Windows Management Instrumentation Event Subscription</td>
+<td>WMI event subscription hunting (<a href="../windows-blue-team/#3-persistence-hunting-where-attackers-hide">windows-blue-team.md §3</a>)</td>
+<td>Blue</td>
+</tr>
+<tr>
+<td>T1574.006</td>
+<td>Hijack Execution Flow: Dynamic Linker Hijacking</td>
+<td><code>LD_PRELOAD</code>/<code>/etc/ld.so.preload</code> abuse detection (<a href="../linux-blue-team/#6-persistence-hunting">linux-blue-team.md §6</a>)</td>
+<td>Blue</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-privilege-escalation-ta0004">6. Privilege Escalation (TA0004)<a class="headerlink" href="#6-privilege-escalation-ta0004" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Technique ID</th>
+<th>Technique name</th>
+<th>How it shows up on this site</th>
+<th>Red/Blue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1574.009</td>
+<td>Hijack Execution Flow: Path Interception by Unquoted Path</td>
+<td>Unquoted service path check (<a href="../windows-red-team/#4-processes-and-services">windows-red-team.md §4</a>)</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>T1548.001</td>
+<td>Abuse Elevation Control Mechanism: Setuid and Setgid</td>
+<td>SUID/SGID binary discovery (<a href="../linux-red-team/#4-files-and-permissions-escalation-hunting">linux-red-team.md §4</a>)</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>T1548.003</td>
+<td>Abuse Elevation Control Mechanism: Sudo and Sudo Caching</td>
+<td><code>sudo -l</code> / GTFOBins check (<a href="../linux-red-team/#2-users-and-credentials">linux-red-team.md §2</a>)</td>
+<td>Red</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-stealth-ta0005">7. Stealth (TA0005)<a class="headerlink" href="#7-stealth-ta0005" title="Permanent link">&para;</a></h2>
+<p><em>Renamed from "Defense Evasion" in recent ATT&amp;CK Enterprise versions (v20.1). MITRE also split
+tooling/pipeline-impairment techniques out into the new "Defense Impairment" tactic below.</em></p>
+<table>
+<thead>
+<tr>
+<th>Technique ID</th>
+<th>Technique name</th>
+<th>How it shows up on this site</th>
+<th>Red/Blue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1070.001</td>
+<td>Indicator Removal: Clear Windows Event Logs</td>
+<td>Detecting a cleared Security log via Event 1102 (<a href="../windows-blue-team/#1-event-logs-the-core-of-detection">windows-blue-team.md §1</a>)</td>
+<td>Blue</td>
+</tr>
+<tr>
+<td>T1070.003</td>
+<td>Indicator Removal: Clear Command History / Shell History</td>
+<td>Shell history inspection, treating an unset/redirected <code>HISTFILE</code> as a finding rather than a dead end (<a href="../linux-red-team/#1-know-where-you-are">linux-red-team.md §1</a>)</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>T1036</td>
+<td>Masquerading</td>
+<td>Living-off-the-land binaries blending into normal admin activity (<a href="../windows-red-team/#8-file-transfer-and-living-off-the-land-binaries-lolbins">windows-red-team.md §8</a>)</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>T1218.005</td>
+<td>System Binary Proxy Execution: Mshta</td>
+<td><code>mshta.exe</code> LOLBin (<a href="../windows-red-team/#8-file-transfer-and-living-off-the-land-binaries-lolbins">windows-red-team.md §8</a>)</td>
+<td>Red (concept)</td>
+</tr>
+<tr>
+<td>T1218.010</td>
+<td>System Binary Proxy Execution: Regsvr32</td>
+<td><code>regsvr32.exe</code> LOLBin (same section)</td>
+<td>Red (concept)</td>
+</tr>
+<tr>
+<td>T1218.011</td>
+<td>System Binary Proxy Execution: Rundll32</td>
+<td><code>rundll32.exe</code> LOLBin (same section)</td>
+<td>Red (concept)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-defense-impairment-ta0112">8. Defense Impairment (TA0112)<a class="headerlink" href="#8-defense-impairment-ta0112" title="Permanent link">&para;</a></h2>
+<p><em>New in ATT&amp;CK v20.1, split out of the old "Defense Evasion" tactic - covers breaking or disabling
+security tooling itself, rather than just evading detection.</em></p>
+<table>
+<thead>
+<tr>
+<th>Technique ID</th>
+<th>Technique name</th>
+<th>How it shows up on this site</th>
+<th>Red/Blue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1562.001</td>
+<td>Impair Defenses: Disable or Modify Tools</td>
+<td>Microsoft Defender exclusion review (<a href="../windows-blue-team/#5-malware-and-threat-checks">windows-blue-team.md §5</a>)</td>
+<td>Blue</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-credential-access-ta0006">9. Credential Access (TA0006)<a class="headerlink" href="#9-credential-access-ta0006" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Technique ID</th>
+<th>Technique name</th>
+<th>How it shows up on this site</th>
+<th>Red/Blue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1003.001</td>
+<td>OS Credential Dumping: LSASS Memory</td>
+<td>Concept-only coverage; deliberately no runnable dumping command (<a href="../windows-red-team/#9-credential-and-secrets-hygiene-checks-read-only-recon">windows-red-team.md §9</a>)</td>
+<td>Red (concept)</td>
+</tr>
+<tr>
+<td>T1552.001</td>
+<td>Unsecured Credentials: Credentials In Files</td>
+<td><code>findstr /si password</code>, <code>grep -ri password</code> (<a href="../windows-red-team/#5-scheduled-tasks-and-registry-checks-escalation">windows-red-team.md §5</a>, <a href="../linux-red-team/#2-users-and-credentials">linux-red-team.md §2</a>)</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>T1552.002</td>
+<td>Unsecured Credentials: Credentials in Registry</td>
+<td>Autologon <code>DefaultPassword</code> registry check (<a href="../windows-red-team/#9-credential-and-secrets-hygiene-checks-read-only-recon">windows-red-team.md §9</a>)</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>T1552.003</td>
+<td>Unsecured Credentials: Shell History (formerly "Bash History")</td>
+<td><code>cat ~/.bash_history</code> (<a href="../linux-red-team/#2-users-and-credentials">linux-red-team.md §2</a>)</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>T1110.001 / T1110.003</td>
+<td>Brute Force: Password Guessing / Password Spraying</td>
+<td>Failed-logon detection (Event 4625), <code>lastb</code>, fail2ban status (<a href="../windows-blue-team/#1-event-logs-the-core-of-detection">windows-blue-team.md §1</a>, <a href="../linux-blue-team/#1-who-is-logged-in-right-now">linux-blue-team.md §1</a>/<a href="../linux-blue-team/#5-network-and-firewall">§5</a>)</td>
+<td>Blue</td>
+</tr>
+<tr>
+<td>T1110.002</td>
+<td>Brute Force: Password Cracking</td>
+<td><code>hashcat</code>/<code>john</code> against legitimately obtained hashes (<a href="../linux-red-team/#9-password-cracking-after-legitimately-obtained-hashes">linux-red-team.md §9</a>)</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>T1555.004</td>
+<td>Credentials from Password Stores: Windows Credential Manager</td>
+<td><code>cmdkey /list</code>, <code>vaultcmd</code> (<a href="../windows-red-team/#9-credential-and-secrets-hygiene-checks-read-only-recon">windows-red-team.md §9</a>)</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>T1558.003</td>
+<td>Steal or Forge Kerberos Tickets: Kerberoasting</td>
+<td>SPN account enumeration (concept; no ticket requesting/cracking) (<a href="../windows-red-team/#6-active-directory-recon-authorized-domain-environments">windows-red-team.md §6</a>)</td>
+<td>Red (concept)</td>
+</tr>
+<tr>
+<td>T1557.001</td>
+<td>Adversary-in-the-Middle: Name Resolution Poisoning and SMB Relay (formerly "LLMNR/NBT-NS Poisoning and SMB Relay")</td>
+<td>Responder/LLMNR-NBT-NS poisoning, covered conceptually only (<a href="../network-tools/#14-llmnrnbt-ns-poisoning-and-responder-concept-only">network-tools.md §14</a>)</td>
+<td>Red (concept)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="10-discovery-ta0007">10. Discovery (TA0007)<a class="headerlink" href="#10-discovery-ta0007" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Technique ID</th>
+<th>Technique name</th>
+<th>How it shows up on this site</th>
+<th>Red/Blue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1087.001</td>
+<td>Account Discovery: Local Account</td>
+<td><code>net user</code>, <code>Get-LocalUser</code> (<a href="../windows-red-team/#2-users-and-groups">windows-red-team.md §2</a>)</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>T1087.002</td>
+<td>Account Discovery: Domain Account</td>
+<td><code>net user /domain</code>, <code>Get-ADUser</code> (<a href="../windows-red-team/#2-users-and-groups">windows-red-team.md §2</a>, <a href="../windows-red-team/#6-active-directory-recon-authorized-domain-environments">§6</a>)</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>T1069.001</td>
+<td>Permission Groups Discovery: Local Groups</td>
+<td><code>net localgroup administrators</code> (<a href="../windows-red-team/#2-users-and-groups">windows-red-team.md §2</a>)</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>T1069.002</td>
+<td>Permission Groups Discovery: Domain Groups</td>
+<td><code>net group "Domain Admins" /domain</code>, <code>Get-ADGroupMember</code> (<a href="../windows-red-team/#6-active-directory-recon-authorized-domain-environments">windows-red-team.md §6</a>)</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>T1018</td>
+<td>Remote System Discovery</td>
+<td><code>nmap -sn</code>, <code>arp -a</code> (<a href="../network-tools/#5-nmap-deep-dive">network-tools.md §5</a>, <a href="../network-tools/#3-arp-and-local-network-discovery">§3</a>)</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>T1082</td>
+<td>System Information Discovery</td>
+<td><code>systeminfo</code>, <code>uname -a</code> (<a href="../windows-red-team/#1-know-where-you-are-situational-awareness">windows-red-team.md §1</a>, <a href="../linux-red-team/#1-know-where-you-are">linux-red-team.md §1</a>)</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>T1016</td>
+<td>System Network Configuration Discovery</td>
+<td><code>ipconfig /all</code>, <code>ip -br a</code> (<a href="../windows-red-team/#3-network-enumeration">windows-red-team.md §3</a>, <a href="../linux-red-team/#5-network-enumeration">linux-red-team.md §5</a>)</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>T1083</td>
+<td>File and Directory Discovery</td>
+<td><code>find / -writable</code>, SUID/SGID search (<a href="../linux-red-team/#4-files-and-permissions-escalation-hunting">linux-red-team.md §4</a>)</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>T1046</td>
+<td>Network Service Discovery</td>
+<td><code>nmap -sV</code> service/version detection (<a href="../network-tools/#5-nmap-deep-dive">network-tools.md §5</a>)</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>T1049</td>
+<td>System Network Connections Discovery</td>
+<td><code>netstat -ano</code>, <code>ss -tulpn</code> (<a href="../windows-red-team/#3-network-enumeration">windows-red-team.md §3</a>, <a href="../linux-red-team/#5-network-enumeration">linux-red-team.md §5</a>)</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>T1033</td>
+<td>System Owner/User Discovery</td>
+<td><code>whoami</code>, <code>id</code> (<a href="../windows-red-team/#1-know-where-you-are-situational-awareness">windows-red-team.md §1</a>, <a href="../linux-red-team/#1-know-where-you-are">linux-red-team.md §1</a>)</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>T1057</td>
+<td>Process Discovery</td>
+<td><code>tasklist /svc</code>, <code>ps auxf</code> (<a href="../windows-red-team/#4-processes-and-services">windows-red-team.md §4</a>, <a href="../linux-red-team/#3-processes-services-and-cron">linux-red-team.md §3</a>)</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>T1007</td>
+<td>System Service Discovery</td>
+<td><code>sc query</code>, <code>systemctl list-units</code> (<a href="../windows-red-team/#5-scheduled-tasks-and-registry-checks-escalation">windows-red-team.md §5</a>, <a href="../linux-red-team/#3-processes-services-and-cron">linux-red-team.md §3</a>)</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>T1012</td>
+<td>Query Registry</td>
+<td><code>reg query</code> against AlwaysInstallElevated/Run keys (<a href="../windows-red-team/#5-scheduled-tasks-and-registry-checks-escalation">windows-red-team.md §5</a>)</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>T1518.001</td>
+<td>Software Discovery: Security Software Discovery</td>
+<td>Defender status check, <code>Get-MpComputerStatus</code> (<a href="../windows-blue-team/#5-malware-and-threat-checks">windows-blue-team.md §5</a>)</td>
+<td>Blue</td>
+</tr>
+<tr>
+<td>T1482</td>
+<td>Domain Trust Discovery</td>
+<td><code>nltest /domain_trusts</code> (<a href="../windows-red-team/#6-active-directory-recon-authorized-domain-environments">windows-red-team.md §6</a>)</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>T1135</td>
+<td>Network Share Discovery</td>
+<td><code>net view</code>, <code>Get-SmbShare</code> (<a href="../windows-red-team/#3-network-enumeration">windows-red-team.md §3</a>)</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>T1613</td>
+<td>Container and Resource Discovery</td>
+<td>Docker socket check, <code>docker</code> group membership (<a href="../linux-red-team/#10-docker-and-container-escape-awareness-brief">linux-red-team.md §10</a>)</td>
+<td>Red</td>
+</tr>
+</tbody>
+</table>
+<h2 id="11-lateral-movement-ta0008">11. Lateral Movement (TA0008)<a class="headerlink" href="#11-lateral-movement-ta0008" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Technique ID</th>
+<th>Technique name</th>
+<th>How it shows up on this site</th>
+<th>Red/Blue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1021.001</td>
+<td>Remote Services: Remote Desktop Protocol</td>
+<td>RDP reachability check (<a href="../windows-red-team/#7-remote-access-and-lateral-movement-lab-only-unless-authorized">windows-red-team.md §7</a>)</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>T1021.002</td>
+<td>Remote Services: SMB/Windows Admin Shares</td>
+<td><code>PsExec64.exe</code> over SMB (<a href="../windows-red-team/#7-remote-access-and-lateral-movement-lab-only-unless-authorized">windows-red-team.md §7</a>)</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>T1021.004</td>
+<td>Remote Services: SSH</td>
+<td>SSH connections to lab/pivot hosts (<a href="../ssh-remote-access/#5-connecting-to-a-vm-by-platform">ssh-remote-access.md §5</a>)</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>T1021.006</td>
+<td>Remote Services: Windows Remote Management</td>
+<td><code>Enter-PSSession</code>, <code>Invoke-Command</code> over WinRM (<a href="../windows-red-team/#7-remote-access-and-lateral-movement-lab-only-unless-authorized">windows-red-team.md §7</a>)</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>T1570</td>
+<td>Lateral Tool Transfer</td>
+<td><code>scp</code>/<code>sftp</code>/<code>rsync</code> (<a href="../ssh-remote-access/#7-file-transfer-over-ssh">ssh-remote-access.md §7</a>), SMB copy (<a href="../windows-red-team/#3-network-enumeration">windows-red-team.md §3</a>)</td>
+<td>Red</td>
+</tr>
+</tbody>
+</table>
+<h2 id="12-collection-ta0009">12. Collection (TA0009)<a class="headerlink" href="#12-collection-ta0009" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Technique ID</th>
+<th>Technique name</th>
+<th>How it shows up on this site</th>
+<th>Red/Blue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1005</td>
+<td>Data from Local System</td>
+<td>Searching local files for credentials/secrets (<a href="../windows-red-team/#5-scheduled-tasks-and-registry-checks-escalation">windows-red-team.md §5</a>, <a href="../linux-red-team/#2-users-and-credentials">linux-red-team.md §2</a>)</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>T1557.001</td>
+<td>Adversary-in-the-Middle (also a Collection technique)</td>
+<td>Responder capturing in-transit authentication material, concept only (<a href="../network-tools/#14-llmnrnbt-ns-poisoning-and-responder-concept-only">network-tools.md §14</a>)</td>
+<td>Red (concept)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="13-command-and-control-ta0011">13. Command and Control (TA0011)<a class="headerlink" href="#13-command-and-control-ta0011" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Technique ID</th>
+<th>Technique name</th>
+<th>How it shows up on this site</th>
+<th>Red/Blue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1572</td>
+<td>Protocol Tunneling</td>
+<td>SSH local/remote/dynamic port forwarding, <code>ProxyJump</code> (<a href="../ssh-remote-access/#8-ssh-port-forwarding-and-tunneling-red-team-relevant">ssh-remote-access.md §8</a>)</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>T1090</td>
+<td>Proxy</td>
+<td>SSH <code>-D</code> SOCKS proxy, <code>socat</code> TCP relay (<a href="../ssh-remote-access/#8-ssh-port-forwarding-and-tunneling-red-team-relevant">ssh-remote-access.md §8</a>, <a href="../network-tools/#8-socket-relays-socat">network-tools.md §8</a>)</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>T1105</td>
+<td>Ingress Tool Transfer</td>
+<td><code>certutil</code>/BITS/<code>Invoke-WebRequest</code> downloads (<a href="../windows-red-team/#8-file-transfer-and-living-off-the-land-binaries-lolbins">windows-red-team.md §8</a>), <code>wget</code>/<code>curl</code>/Python HTTP server (<a href="../linux-red-team/#8-shells-file-transfer-and-pivoting-lab-only">linux-red-team.md §8</a>)</td>
+<td>Red</td>
+</tr>
+</tbody>
+</table>
+<h2 id="14-exfiltration-ta0010">14. Exfiltration (TA0010)<a class="headerlink" href="#14-exfiltration-ta0010" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Technique ID</th>
+<th>Technique name</th>
+<th>How it shows up on this site</th>
+<th>Red/Blue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1041</td>
+<td>Exfiltration Over C2 Channel</td>
+<td><code>nc</code> file transfer pulling data off a target over the same channel used for access (<a href="../linux-red-team/#8-shells-file-transfer-and-pivoting-lab-only">linux-red-team.md §8</a>)</td>
+<td>Red</td>
+</tr>
+</tbody>
+</table>
+<h2 id="15-impact-ta0040">15. Impact (TA0040)<a class="headerlink" href="#15-impact-ta0040" title="Permanent link">&para;</a></h2>
+<p>This site has <strong>no genuine coverage</strong> of the Impact tactic (data destruction, ransomware-style
+encryption, service/system shutdown as an attack goal) - and that's intentional. Impact techniques
+like T1485 (Data Destruction) and T1489 (Service Stop) are real, verified ATT&amp;CK entries, but nothing
+on this site demonstrates them; adding rows here just to fill the table would mean citing content
+that doesn't exist. If you need this tactic, go straight to
+<a href="https://attack.mitre.org/tactics/TA0040/">attack.mitre.org/tactics/TA0040</a>.</p>
+<hr />
+<h2 id="about-this-mapping">About this mapping<a class="headerlink" href="#about-this-mapping" title="Permanent link">&para;</a></h2>
+<p>This page is maintained alongside the rest of the site and reflects <strong>what's covered here</strong>, not
+the complete ATT&amp;CK framework. As new pages and sections get added, the mapping above should grow
+with them. For the full Enterprise matrix - every tactic, every technique, every sub-technique, with
+groups, software, mitigations, and detections - use the official source:
+<strong><a href="https://attack.mitre.org/">attack.mitre.org</a></strong>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.top", "navigation.instant", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

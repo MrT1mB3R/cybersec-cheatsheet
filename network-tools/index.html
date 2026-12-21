@@ -14,7 +14,7 @@
         <link rel="prev" href="..">
       
       
-        <link rel="next" href="../windows-red-team/">
+        <link rel="next" href="../ssh-remote-access/">
       
       
         
@@ -250,6 +250,25 @@
   
   
   
+    <li class="md-tabs__item">
+      <a href="../ssh-remote-access/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  SSH Remote Access
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
     
     
       <li class="md-tabs__item">
@@ -282,6 +301,44 @@
         </a>
       </li>
     
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../exploitation-frameworks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Exploitation Frameworks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../mitre-attack-mapping/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  MITRE ATT&CK Mapping
+
+      </a>
+    </li>
   
 
       
@@ -1439,10 +1496,299 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#17-vpn-basics-for-remote-labengagement-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. VPN basics for remote lab/engagement access
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="17. VPN basics for remote lab/engagement access">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#openvpn-config-fileovpn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        openvpn --config file.ovpn
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wireguard-client-basics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WireGuard client basics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="WireGuard client basics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#minimal-wg0conf-example-field-by-field" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Minimal wg0.conf example, field by field
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-additional-nmap-nse-and-discovery-techniques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. Additional Nmap NSE and discovery techniques
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="18. Additional Nmap NSE and discovery techniques">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nmap-sn-revisited-host-discovery-without-touching-ports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        nmap -sn revisited - host discovery without touching ports
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#useful-nse-scripts-beyond-the-defaults" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Useful NSE scripts beyond the defaults
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parsing-nmap-output-for-other-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parsing Nmap output for other tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19-hping3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. hping3
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="19. hping3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hping3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        hping3
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#20-web-fuzzing-deep-dive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20. Web fuzzing deep dive
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="20. Web fuzzing deep dive">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ffuf-directory-fuzzing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ffuf - directory fuzzing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ffuf-parameter-fuzzing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ffuf - parameter fuzzing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wfuzz-mention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        wfuzz (mention)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#21-certificate-and-tls-deep-inspection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21. Certificate and TLS deep inspection
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="21. Certificate and TLS deep inspection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#openssl-x509-text-read-every-field-of-a-certificate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        openssl x509 -text - read every field of a certificate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#checking-certificate-expiry-from-the-command-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checking certificate expiry from the command line
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#more-automated-alternatives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        More automated alternatives
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-snmpldapsmb-protocol-specific-scanning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22. SNMP/LDAP/SMB protocol-specific scanning
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="22. SNMP/LDAP/SMB protocol-specific scanning">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quick-first-checks-with-nmap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick first checks with Nmap
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
       
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ssh-remote-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSH Remote Access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1465,10 +1811,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
         
           
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
             
   
   
@@ -1486,8 +1832,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1578,10 +1924,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
             
   
   
@@ -1599,8 +1945,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1679,6 +2025,60 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../exploitation-frameworks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exploitation Frameworks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mitre-attack-mapping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MITRE ATT&CK Mapping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     
     
     
@@ -1691,10 +2091,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
             
   
   
@@ -1712,8 +2112,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2904,6 +3304,268 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#17-vpn-basics-for-remote-labengagement-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. VPN basics for remote lab/engagement access
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="17. VPN basics for remote lab/engagement access">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#openvpn-config-fileovpn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        openvpn --config file.ovpn
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wireguard-client-basics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WireGuard client basics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="WireGuard client basics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#minimal-wg0conf-example-field-by-field" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Minimal wg0.conf example, field by field
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-additional-nmap-nse-and-discovery-techniques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. Additional Nmap NSE and discovery techniques
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="18. Additional Nmap NSE and discovery techniques">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nmap-sn-revisited-host-discovery-without-touching-ports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        nmap -sn revisited - host discovery without touching ports
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#useful-nse-scripts-beyond-the-defaults" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Useful NSE scripts beyond the defaults
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parsing-nmap-output-for-other-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parsing Nmap output for other tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19-hping3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. hping3
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="19. hping3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hping3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        hping3
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#20-web-fuzzing-deep-dive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20. Web fuzzing deep dive
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="20. Web fuzzing deep dive">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ffuf-directory-fuzzing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ffuf - directory fuzzing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ffuf-parameter-fuzzing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ffuf - parameter fuzzing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wfuzz-mention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        wfuzz (mention)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#21-certificate-and-tls-deep-inspection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21. Certificate and TLS deep inspection
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="21. Certificate and TLS deep inspection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#openssl-x509-text-read-every-field-of-a-certificate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        openssl x509 -text - read every field of a certificate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#checking-certificate-expiry-from-the-command-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checking certificate expiry from the command line
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#more-automated-alternatives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        More automated alternatives
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-snmpldapsmb-protocol-specific-scanning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22. SNMP/LDAP/SMB protocol-specific scanning
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="22. SNMP/LDAP/SMB protocol-specific scanning">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quick-first-checks-with-nmap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick first checks with Nmap
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3726,8 +4388,254 @@ a network you are not explicitly authorized to test is both unethical and almost
 <td>Is the network itself the bottleneck?</td>
 <td><code>iperf3</code></td>
 </tr>
+<tr>
+<td>How do I reach an engagement's internal network?</td>
+<td>OpenVPN/WireGuard client, or SSH tunneling</td>
+</tr>
+<tr>
+<td>How do I craft custom test packets for a firewall/IDS rule?</td>
+<td><code>hping3</code></td>
+</tr>
+<tr>
+<td>How do I find hidden directories/parameters on a web app?</td>
+<td><code>ffuf</code>, <code>wfuzz</code></td>
+</tr>
+<tr>
+<td>How do I read every field of a certificate, or check its expiry?</td>
+<td><code>openssl x509 -text</code>, <code>openssl x509 -enddate</code></td>
+</tr>
 </tbody>
 </table>
+<hr />
+<h2 id="17-vpn-basics-for-remote-labengagement-access">17. VPN basics for remote lab/engagement access<a class="headerlink" href="#17-vpn-basics-for-remote-labengagement-access" title="Permanent link">&para;</a></h2>
+<p>Many engagements (internal pentests, CTF labs, red team ranges) hand out a VPN profile instead of direct
+network access, since it puts you on the internal segment without exposing it to the wider internet.</p>
+<h3 id="openvpn-config-fileovpn"><code>openvpn --config file.ovpn</code><a class="headerlink" href="#openvpn-config-fileovpn" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Connects to an OpenVPN server using a single <code>.ovpn</code> profile file that bundles the
+  server address, port, protocol, and certificates/keys needed to authenticate.</li>
+<li><strong>Use case:</strong> The most common way engagements and CTF platforms (HTB, THM, custom ranges) distribute
+  lab access - download one file, run one command, and you're routed onto the internal test network.</li>
+<li><strong>Example:</strong> <code>sudo openvpn --config lab-access.ovpn</code></li>
+<li><strong>Explain:</strong> <code>--config</code> points at the profile. Leave the terminal running in the foreground (or use
+  <code>--daemon</code> to background it); a new <code>tun0</code> interface appears with an internal IP once the handshake
+  completes - verify with <code>ip a</code> (section 1).</li>
+</ul>
+<h3 id="wireguard-client-basics">WireGuard client basics<a class="headerlink" href="#wireguard-client-basics" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> A modern, much simpler VPN protocol than OpenVPN - a single config file defines both
+  the tunnel and routing, and the kernel module (or a small userspace daemon) handles the rest.</li>
+<li><strong>Use case:</strong> Increasingly common for engagement VPN access because setup is faster and the config is
+  easy to audit by eye; also widely used for home-lab and site-to-site links.</li>
+<li><strong>Example:</strong> <code>sudo wg-quick up wg0</code></li>
+<li><strong>Explain:</strong> <code>wg-quick</code> reads <code>/etc/wireguard/wg0.conf</code> and brings the tunnel interface up in one step
+  (equivalent teardown: <code>wg-quick down wg0</code>). Check tunnel status/handshake time with <code>sudo wg show</code>.</li>
+</ul>
+<h4 id="minimal-wg0conf-example-field-by-field">Minimal <code>wg0.conf</code> example, field by field<a class="headerlink" href="#minimal-wg0conf-example-field-by-field" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><span class="k">[Interface]</span>
+<span class="na">PrivateKey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&lt;your private key&gt;</span>
+<span class="na">Address</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">10.8.0.2/24</span>
+<span class="na">DNS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">10.8.0.1</span>
+
+<span class="k">[Peer]</span>
+<span class="na">PublicKey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&lt;server's public key&gt;</span>
+<span class="na">Endpoint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">vpn.example.com:51820</span>
+<span class="na">AllowedIPs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">10.8.0.0/24</span>
+<span class="na">PersistentKeepalive</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">25</span>
+</code></pre></div>
+<ul>
+<li><strong><code>[Interface] PrivateKey</code>:</strong> your client's private key - keep this secret; the engagement provides it
+  or you generate a keypair and send them only the public half.</li>
+<li><strong><code>Address</code>:</strong> the IP this client uses <em>inside</em> the tunnel (not your real LAN IP).</li>
+<li><strong><code>DNS</code>:</strong> optional - a DNS server to use while the tunnel is up, often an internal resolver so internal
+  hostnames resolve correctly.</li>
+<li><strong><code>[Peer] PublicKey</code>:</strong> the VPN server's public key, used to verify you're talking to the real endpoint.</li>
+<li><strong><code>Endpoint</code>:</strong> the server's real-world reachable address and port.</li>
+<li><strong><code>AllowedIPs</code>:</strong> which destination networks get routed through the tunnel - <code>10.8.0.0/24</code> sends only
+  that subnet's traffic over the VPN, while <code>0.0.0.0/0</code> would route <em>everything</em> through it.</li>
+<li><strong><code>PersistentKeepalive</code>:</strong> sends a keepalive packet every 25 seconds, needed when the client is behind
+  NAT so the server can still reach it.</li>
+</ul>
+<blockquote>
+<p><strong>Lighter-weight alternative:</strong> if an engagement only needs you to reach a handful of specific internal
+services rather than the whole segment, SSH local/remote port forwarding is often simpler than standing
+up a full VPN client - see <code>docs/ssh-remote-access.md</code> for SSH-based tunneling.</p>
+</blockquote>
+<hr />
+<h2 id="18-additional-nmap-nse-and-discovery-techniques">18. Additional Nmap NSE and discovery techniques<a class="headerlink" href="#18-additional-nmap-nse-and-discovery-techniques" title="Permanent link">&para;</a></h2>
+<p>Section 5 already covers scan types, timing, and running NSE script categories (<code>--script=default,safe</code>,
+<code>--script vuln</code>). This section adds a few specific techniques worth calling out on their own.</p>
+<h3 id="nmap-sn-revisited-host-discovery-without-touching-ports"><code>nmap -sn</code> revisited - host discovery without touching ports<a class="headerlink" href="#nmap-sn-revisited-host-discovery-without-touching-ports" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> As in section 5, this skips port scanning entirely and only asks "is this host up?"</li>
+<li><strong>Use case:</strong> The fastest possible first pass on a large, unfamiliar range before committing time to a
+  full port scan on every live host.</li>
+<li><strong>Example:</strong> <code>nmap -sn 10.0.0.0/24 -oG - | grep Up</code></li>
+<li><strong>Explain:</strong> Combine with <code>-oG -</code> (grepable output to stdout) and <code>grep Up</code> to get a bare list of live
+  IPs with no extra noise - handy for piping straight into another tool.</li>
+</ul>
+<h3 id="useful-nse-scripts-beyond-the-defaults">Useful NSE scripts beyond the defaults<a class="headerlink" href="#useful-nse-scripts-beyond-the-defaults" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Script</th>
+<th>What it checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>smb-enum-shares</code></td>
+<td>Lists SMB shares visible to the scanning account (anonymous or supplied creds)</td>
+</tr>
+<tr>
+<td><code>http-title</code></td>
+<td>Grabs the <code>&lt;title&gt;</code> of a web page on every HTTP(S) port found - fast way to triage many hosts</td>
+</tr>
+<tr>
+<td><code>ssl-cert</code></td>
+<td>Pulls the TLS certificate's subject, issuer, and validity dates without a separate <code>openssl</code> call</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Example:</strong> <code>nmap -p 445 --script smb-enum-shares -T4 10.0.0.0/24</code></li>
+<li><strong>Example:</strong> <code>nmap -p 80,443 --script http-title,ssl-cert 10.0.0.0/24</code></li>
+<li><strong>Explain:</strong> Running <code>http-title</code> and <code>ssl-cert</code> together across a subnet quickly produces a readable
+  inventory ("which hosts run what, with which cert") without opening a browser on each one.</li>
+</ul>
+<h3 id="parsing-nmap-output-for-other-tools">Parsing Nmap output for other tools<a class="headerlink" href="#parsing-nmap-output-for-other-tools" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Grepable output:</strong> <code>nmap -sV -oG scan.gnmap 10.0.0.0/24</code> then <code>grep open scan.gnmap</code> - one line per
+  host, easy to <code>cut</code>/<code>awk</code> in a shell pipeline.</li>
+<li><strong>XML output:</strong> <code>nmap -sV -oX scan.xml 10.0.0.0/24</code> then parse with a proper XML parser (e.g. Python's
+  <code>xml.etree.ElementTree</code>, or tools like <code>xsltproc</code> with Nmap's bundled stylesheet) when you need
+  structured fields rather than text-munging - XML survives format changes better than grepping text.</li>
+<li><strong>Explain:</strong> <code>-oA basename</code> (section 5) writes all three formats (<code>.nmap</code>, <code>.gnmap</code>, <code>.xml</code>) at once, so
+  you rarely need to choose only one up front.</li>
+</ul>
+<hr />
+<h2 id="19-hping3">19. hping3<a class="headerlink" href="#19-hping3" title="Permanent link">&para;</a></h2>
+<h3 id="hping3"><code>hping3</code><a class="headerlink" href="#hping3" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Crafts and sends custom TCP/UDP/ICMP packets with fine control over flags, sequence
+  numbers, payload, and timing - useful for testing exactly how a firewall or IDS reacts to specific
+  traffic patterns, not just whether a port is open.</li>
+<li><strong>Use case:</strong> Verifying your <strong>own</strong> firewall/IDS rule behavior in a lab - for example, confirming that
+  a SYN-flood protection rule actually triggers, or that a specific crafted packet is dropped as expected.
+  Never point this at a system you don't own or aren't explicitly authorized to load-test; the examples
+  below assume a lab target under your control.</li>
+<li><strong>Example (single crafted SYN packet to a port):</strong> <code>hping3 -S -p 80 -c 1 10.0.0.15</code></li>
+<li><strong>Explain:</strong> <code>-S</code> sets the SYN flag, <code>-p 80</code> targets port 80, <code>-c 1</code> sends exactly one packet - useful
+  for watching a single crafted probe appear in <code>tcpdump</code> or an IDS alert log.</li>
+<li><strong>Example (SYN flood TEST against your own lab host/firewall):</strong> <code>sudo hping3 -S -p 80 --flood --rand-source 10.0.0.15</code></li>
+<li><strong>Explain:</strong> <code>--flood</code> sends as fast as possible (no reply waiting), <code>--rand-source</code> spoofs a random
+  source IP per packet. This is explicitly a <strong>test of your own firewall/IDS rate-limiting response in a
+  lab</strong> - it is the same primitive technique used in real SYN-flood DoS attacks, so run it only against
+  infrastructure you own, and stop the moment the test has told you what you needed to know.</li>
+</ul>
+<hr />
+<h2 id="20-web-fuzzing-deep-dive">20. Web fuzzing deep dive<a class="headerlink" href="#20-web-fuzzing-deep-dive" title="Permanent link">&para;</a></h2>
+<p>The directory brute-forcing covered elsewhere on this site checks a fixed wordlist of <em>known</em> paths one at
+a time against a single position in the URL. Fuzzing generalizes that: any part of a request (a path
+segment, a query parameter name or value, a header, a POST body field) can be replaced with wordlist
+entries, and the tool is built to filter/sort results by response size, status code, or word count so the
+one interesting response stands out from thousands of uniform ones.</p>
+<h3 id="ffuf-directory-fuzzing"><code>ffuf</code> - directory fuzzing<a class="headerlink" href="#ffuf-directory-fuzzing" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> A fast Go-based fuzzer that substitutes a <code>FUZZ</code> keyword anywhere in a request with
+  each line of a wordlist.</li>
+<li><strong>Use case:</strong> Discover hidden directories/files on a web app, filtering out the noise of a custom 404
+  page that returns HTTP 200.</li>
+<li><strong>Example:</strong> <code>ffuf -w /usr/share/wordlists/dirb/common.txt -u https://10.0.0.15/FUZZ -fc 404</code></li>
+<li><strong>Explain:</strong> <code>-w</code> wordlist, <code>-u</code> target URL with <code>FUZZ</code> marking the substitution point, <code>-fc 404</code> filters
+  out (hides) responses with status code 404 so only real hits are shown.</li>
+</ul>
+<h3 id="ffuf-parameter-fuzzing"><code>ffuf</code> - parameter fuzzing<a class="headerlink" href="#ffuf-parameter-fuzzing" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Same engine, pointed at a query parameter's name or value instead of a path.</li>
+<li><strong>Use case:</strong> Find hidden/undocumented GET parameters a backend quietly honors (debug flags, admin
+  toggles, IDOR-prone IDs) that aren't visible anywhere in the app's normal UI.</li>
+<li><strong>Example:</strong> <code>ffuf -w /usr/share/wordlists/seclists/Discovery/Web-Content/burp-parameter-names.txt -u 'https://10.0.0.15/profile?FUZZ=1' -fs 4120</code></li>
+<li><strong>Explain:</strong> <code>-fs 4120</code> filters out responses of exactly 4120 bytes (the app's normal/baseline response
+  size), so only requests that change the page in some way are left - a parameter that the app actually
+  reads usually changes the output size even slightly.</li>
+</ul>
+<h3 id="wfuzz-mention"><code>wfuzz</code> (mention)<a class="headerlink" href="#wfuzz-mention" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> An older, Python-based fuzzer with the same core idea as <code>ffuf</code> (a <code>FUZZ</code> placeholder
+  plus filtering), somewhat slower but still common in older write-ups and some CTF solutions.</li>
+<li><strong>Example:</strong> <code>wfuzz -w common.txt --hc 404 https://10.0.0.15/FUZZ</code></li>
+<li><strong>Explain:</strong> <code>--hc 404</code> ("hide code") is <code>wfuzz</code>'s equivalent of <code>ffuf</code>'s <code>-fc</code> - most practitioners now
+  default to <code>ffuf</code> for speed, but <code>wfuzz</code>'s syntax is worth recognizing when you see it in someone else's
+  notes.</li>
+</ul>
+<hr />
+<h2 id="21-certificate-and-tls-deep-inspection">21. Certificate and TLS deep inspection<a class="headerlink" href="#21-certificate-and-tls-deep-inspection" title="Permanent link">&para;</a></h2>
+<p>Section 12 already covers checking a live server's certificate with <code>openssl s_client</code> and a deeper
+automated audit with <code>testssl.sh</code> - this section adds reading a certificate's fields directly and a quick
+expiry check.</p>
+<h3 id="openssl-x509-text-read-every-field-of-a-certificate"><code>openssl x509 -text</code> - read every field of a certificate<a class="headerlink" href="#openssl-x509-text-read-every-field-of-a-certificate" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Pretty-prints the full contents of a certificate (subject, issuer, validity dates,
+  Subject Alternative Names, public key, extensions) in human-readable form.</li>
+<li><strong>Use case:</strong> You already have a cert file (exported from a browser, pulled by <code>openssl s_client</code>, or
+  found on disk) and need to see every field, not just the summary <code>-subject -issuer -dates</code> give.</li>
+<li><strong>Example:</strong> <code>openssl x509 -in cert.pem -noout -text</code></li>
+<li><strong>Explain:</strong> <code>-in cert.pem</code> the certificate file, <code>-noout</code> suppresses printing the raw base64 block,
+  <code>-text</code> prints the decoded fields. Look under <code>X509v3 Subject Alternative Name</code> for every hostname the
+  cert actually covers - a mismatch between the SAN list and the hostname in use is a common finding.</li>
+</ul>
+<h3 id="checking-certificate-expiry-from-the-command-line">Checking certificate expiry from the command line<a class="headerlink" href="#checking-certificate-expiry-from-the-command-line" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Example (from a file):</strong> <code>openssl x509 -in cert.pem -noout -enddate</code></li>
+<li><strong>Example (directly from a live server, no file needed):</strong> <code>echo | openssl s_client -connect example.com:443 -servername example.com 2&gt;/dev/null | openssl x509 -noout -enddate</code></li>
+<li><strong>Explain:</strong> <code>-enddate</code> prints only the <code>notAfter</code> field (e.g. <code>notAfter=Mar 1 12:00:00 2027 GMT</code>). The
+  live-server version pipes <code>s_client</code>'s output straight into <code>x509</code>, so you never have to manually save
+  the certificate to disk just to check when it expires.</li>
+</ul>
+<h3 id="more-automated-alternatives">More automated alternatives<a class="headerlink" href="#more-automated-alternatives" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>sslyze / testssl.sh:</strong> both run a full protocol/cipher/vulnerability sweep in one command instead of
+  checking fields one at a time by hand - <code>testssl.sh</code> is already covered in section 12; <code>sslyze</code> is a
+  faster, Python-based alternative with similar coverage (<code>sslyze example.com:443</code>). Reach for one of
+  these once a finding needs to cite every supported protocol/cipher, not just a single certificate's
+  fields.</li>
+</ul>
+<hr />
+<h2 id="22-snmpldapsmb-protocol-specific-scanning">22. SNMP/LDAP/SMB protocol-specific scanning<a class="headerlink" href="#22-snmpldapsmb-protocol-specific-scanning" title="Permanent link">&para;</a></h2>
+<p>From network-tools' cross-platform, "what's reachable" angle, Nmap's protocol-specific NSE scripts are a
+fast first check on these three protocols before reaching for the deeper Linux-side enumeration tools
+(<code>enum4linux-ng</code>, <code>ldapsearch</code>, <code>snmpwalk</code>) covered in depth elsewhere on this site.</p>
+<h3 id="quick-first-checks-with-nmap">Quick first checks with Nmap<a class="headerlink" href="#quick-first-checks-with-nmap" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nmap -p 445 --script smb-enum-shares,smb-os-discovery 10.0.0.15</code></td>
+<td>SMB shares and OS/version info, no separate SMB client needed</td>
+</tr>
+<tr>
+<td><code>nmap -p 389 --script ldap-search 10.0.0.15</code></td>
+<td>Performs an LDAP search (anonymous bind if allowed) and dumps results</td>
+</tr>
+<tr>
+<td><code>nmap -p 161 --script snmp-info -sU 10.0.0.15</code></td>
+<td>Pulls basic SNMP system info if a community string (often <code>public</code>) works</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Explain:</strong> These are deliberately quick triage checks - "is this worth a deeper look?" - not a
+  replacement for the protocol-specific tools. If <code>smb-enum-shares</code> shows shares, follow up with
+  <code>enum4linux-ng</code> for a full enumeration; if <code>ldap-search</code> succeeds, move to <code>ldapsearch</code> for structured
+  queries; if <code>snmp-info</code> responds, <code>snmpwalk</code> walks the full MIB tree. The Nmap scripts tell you <em>where</em>
+  to spend enumeration time; the dedicated tools do the actual deep dive.</li>
+</ul>
 
 
 

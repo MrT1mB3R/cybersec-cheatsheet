@@ -1,0 +1,2702 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Beginner-friendly Windows & Linux red team / blue team command reference">
+      
+      
+      
+      
+        <link rel="prev" href="../network-tools/">
+      
+      
+        <link rel="next" href="../windows-red-team/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>SSH Remote Access - Cybersecurity Command Notes</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#ssh-remote-access" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Cybersecurity Command Notes" class="md-header__button md-logo" aria-label="Cybersecurity Command Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Cybersecurity Command Notes
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              SSH Remote Access
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../network-tools/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Network Tools
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  SSH Remote Access
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../windows-red-team/" class="md-tabs__link">
+          
+  
+  
+  Windows
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../linux-red-team/" class="md-tabs__link">
+          
+  
+  
+  Linux
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../exploitation-frameworks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Exploitation Frameworks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../mitre-attack-mapping/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  MITRE ATT&CK Mapping
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../hyper-v/" class="md-tabs__link">
+          
+  
+  
+  Virtualization & Labs
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Cybersecurity Command Notes" class="md-nav__button md-logo" aria-label="Cybersecurity Command Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Cybersecurity Command Notes
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSH Remote Access
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSH Remote Access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-installingenabling-an-ssh-server-on-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Installing/enabling an SSH server on Linux
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Installing/enabling an SSH server on Linux">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#apt-install-openssh-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        apt install openssh-server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dnf-install-openssh-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dnf install openssh-server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#systemctl-enable-now-ssh-sshd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        systemctl enable --now ssh / sshd
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ss-tulpn-grep-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ss -tulpn | grep :22
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-installingenabling-an-ssh-server-on-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Installing/enabling an SSH server on Windows
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Installing/enabling an SSH server on Windows">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#add-windowscapability-online-name-opensshserver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add-WindowsCapability -Online -Name OpenSSH.Server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#start-service-sshd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start-Service sshd
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set-service-name-sshd-startuptype-automatic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set-Service -Name sshd -StartupType Automatic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#checking-the-firewall-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checking the firewall rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-generating-and-managing-ssh-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Generating and managing SSH keys
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Generating and managing SSH keys">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ssh-keygen-choosing-a-key-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ssh-keygen - choosing a key type
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-keys-live-and-their-permissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where keys live and their permissions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#passphrases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Passphrases
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ssh-agent-and-ssh-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ssh-agent and ssh-add
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-copying-your-public-key-to-a-vm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Copying your public key to a VM
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Copying your public key to a VM">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ssh-copy-id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ssh-copy-id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-manual-equivalent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The manual equivalent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#windows-targets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows targets
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-connecting-to-a-vm-by-platform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Connecting to a VM by platform
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Connecting to a VM by platform">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hypervisor-lab-network-hyper-v-virtualbox-vmware-internalprivatehost-only-switch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hypervisor lab network (Hyper-V / VirtualBox / VMware, Internal/Private/Host-only switch)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#virtualbox-nat-with-port-forwarding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VirtualBox NAT with port forwarding
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#docker-container" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docker container
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wsl2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WSL2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-the-ssh-client-config-file-sshconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. The SSH client config file (~/.ssh/config)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. The SSH client config file (~/.ssh/config)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#host-aliases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Host aliases
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-file-transfer-over-ssh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. File transfer over SSH
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. File transfer over SSH">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scp-single-file-and-recursive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        scp (single file and recursive)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sftp-interactive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sftp (interactive)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rsync-e-ssh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        rsync -e ssh
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-ssh-port-forwarding-and-tunneling-red-team-relevant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. SSH port forwarding and tunneling (red-team relevant)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. SSH port forwarding and tunneling (red-team relevant)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#local-forwarding-l" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Local forwarding (-L)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#remote-forwarding-r" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remote forwarding (-R)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dynamicsocks-proxy-forwarding-d" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dynamic/SOCKS proxy forwarding (-D)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proxyjump-j-bastion-host-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ProxyJump (-J) / bastion-host pattern
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-ssh-hardening-blue-team-relevant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. SSH hardening (blue-team relevant)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. SSH hardening (blue-team relevant)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#permitrootlogin-no" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PermitRootLogin no
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#passwordauthentication-no" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PasswordAuthentication no
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#disabling-weak-ciphers-and-algorithms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Disabling weak ciphers and algorithms
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changing-the-default-port-and-its-tradeoff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changing the default port - and its tradeoff
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fail2ban-for-ssh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fail2ban for SSH
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reviewing-authorized_keys-as-part-of-persistence-hunting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reviewing authorized_keys as part of persistence hunting
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-troubleshooting-connection-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Troubleshooting connection issues
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Troubleshooting connection issues">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#verbose-output-v-vvv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verbose output (-v / -vvv)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#permission-denied-publickey" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "Permission denied (publickey)"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#connection-refused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "Connection refused"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#connection-timed-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "Connection timed out"
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Windows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../windows-red-team/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Red Team
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../windows-blue-team/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blue Team
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Linux
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../linux-red-team/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Red Team
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../linux-blue-team/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blue Team
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exploitation-frameworks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exploitation Frameworks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mitre-attack-mapping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MITRE ATT&CK Mapping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Virtualization & Labs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Virtualization & Labs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hyper-v/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hyper-V
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../virtualbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VirtualBox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vmware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VMware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../other-virtualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WSL2 / QEMU-KVM / Proxmox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-installingenabling-an-ssh-server-on-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Installing/enabling an SSH server on Linux
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Installing/enabling an SSH server on Linux">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#apt-install-openssh-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        apt install openssh-server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dnf-install-openssh-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dnf install openssh-server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#systemctl-enable-now-ssh-sshd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        systemctl enable --now ssh / sshd
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ss-tulpn-grep-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ss -tulpn | grep :22
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-installingenabling-an-ssh-server-on-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Installing/enabling an SSH server on Windows
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Installing/enabling an SSH server on Windows">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#add-windowscapability-online-name-opensshserver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add-WindowsCapability -Online -Name OpenSSH.Server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#start-service-sshd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start-Service sshd
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set-service-name-sshd-startuptype-automatic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set-Service -Name sshd -StartupType Automatic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#checking-the-firewall-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checking the firewall rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-generating-and-managing-ssh-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Generating and managing SSH keys
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Generating and managing SSH keys">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ssh-keygen-choosing-a-key-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ssh-keygen - choosing a key type
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-keys-live-and-their-permissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where keys live and their permissions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#passphrases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Passphrases
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ssh-agent-and-ssh-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ssh-agent and ssh-add
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-copying-your-public-key-to-a-vm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Copying your public key to a VM
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Copying your public key to a VM">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ssh-copy-id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ssh-copy-id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-manual-equivalent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The manual equivalent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#windows-targets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows targets
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-connecting-to-a-vm-by-platform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Connecting to a VM by platform
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Connecting to a VM by platform">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hypervisor-lab-network-hyper-v-virtualbox-vmware-internalprivatehost-only-switch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hypervisor lab network (Hyper-V / VirtualBox / VMware, Internal/Private/Host-only switch)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#virtualbox-nat-with-port-forwarding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VirtualBox NAT with port forwarding
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#docker-container" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docker container
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wsl2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WSL2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-the-ssh-client-config-file-sshconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. The SSH client config file (~/.ssh/config)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. The SSH client config file (~/.ssh/config)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#host-aliases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Host aliases
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-file-transfer-over-ssh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. File transfer over SSH
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. File transfer over SSH">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scp-single-file-and-recursive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        scp (single file and recursive)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sftp-interactive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sftp (interactive)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rsync-e-ssh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        rsync -e ssh
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-ssh-port-forwarding-and-tunneling-red-team-relevant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. SSH port forwarding and tunneling (red-team relevant)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. SSH port forwarding and tunneling (red-team relevant)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#local-forwarding-l" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Local forwarding (-L)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#remote-forwarding-r" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remote forwarding (-R)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dynamicsocks-proxy-forwarding-d" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dynamic/SOCKS proxy forwarding (-D)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proxyjump-j-bastion-host-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ProxyJump (-J) / bastion-host pattern
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-ssh-hardening-blue-team-relevant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. SSH hardening (blue-team relevant)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. SSH hardening (blue-team relevant)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#permitrootlogin-no" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PermitRootLogin no
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#passwordauthentication-no" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PasswordAuthentication no
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#disabling-weak-ciphers-and-algorithms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Disabling weak ciphers and algorithms
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changing-the-default-port-and-its-tradeoff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changing the default port - and its tradeoff
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fail2ban-for-ssh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fail2ban for SSH
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reviewing-authorized_keys-as-part-of-persistence-hunting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reviewing authorized_keys as part of persistence hunting
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-troubleshooting-connection-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Troubleshooting connection issues
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Troubleshooting connection issues">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#verbose-output-v-vvv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verbose output (-v / -vvv)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#permission-denied-publickey" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "Permission denied (publickey)"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#connection-refused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "Connection refused"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#connection-timed-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "Connection timed out"
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="ssh-remote-access">SSH Remote Access<a class="headerlink" href="#ssh-remote-access" title="Permanent link">&para;</a></h1>
+<p>SSH (Secure Shell) is how you actually reach and work inside your lab VMs day to day - it's the
+thing you'll type more than any other command once a VM is up and running. It's also a core
+red-team pivoting/tunneling technique (turning one compromised host with SSH access into a
+gateway deeper into a network) and a core blue-team hardening target (a misconfigured SSH server
+is one of the most common ways into a box).</p>
+<blockquote>
+<p>Keep lab SSH servers on isolated/host-only networks. Never expose a lab SSH server to the
+internet with password authentication enabled - it will be found and brute-forced within hours.</p>
+</blockquote>
+<p>Shells used below: <strong>bash</strong> (Linux side) and <strong>PowerShell</strong> (<code>powershell.exe</code>, Windows side).</p>
+<hr />
+<h2 id="1-installingenabling-an-ssh-server-on-linux">1. Installing/enabling an SSH server on Linux<a class="headerlink" href="#1-installingenabling-an-ssh-server-on-linux" title="Permanent link">&para;</a></h2>
+<h3 id="apt-install-openssh-server"><code>apt install openssh-server</code><a class="headerlink" href="#apt-install-openssh-server" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Installs the OpenSSH server package on Debian/Ubuntu-based distributions.</li>
+<li><strong>Use case:</strong> First step to make a fresh Linux lab VM reachable over SSH instead of only through
+  the hypervisor's console window.</li>
+<li><strong>Example:</strong> <code>sudo apt update &amp;&amp; sudo apt install -y openssh-server</code></li>
+<li><strong>Explain:</strong> <code>apt update</code> refreshes the package index first. <code>-y</code> auto-confirms the install so it
+  can run unattended in a script.</li>
+</ul>
+<h3 id="dnf-install-openssh-server"><code>dnf install openssh-server</code><a class="headerlink" href="#dnf-install-openssh-server" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Installs the OpenSSH server package on RHEL/Fedora/CentOS-based distributions.</li>
+<li><strong>Example:</strong> <code>sudo dnf install -y openssh-server</code></li>
+<li><strong>Explain:</strong> <code>dnf</code> is the modern package manager on RHEL-family distros (replacing <code>yum</code>); the
+  package name is the same as on Debian-based systems.</li>
+</ul>
+<h3 id="systemctl-enable-now-ssh-sshd"><code>systemctl enable --now ssh</code> / <code>sshd</code><a class="headerlink" href="#systemctl-enable-now-ssh-sshd" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Enables the SSH service to start on boot and starts it immediately.</li>
+<li><strong>Example:</strong> <code>sudo systemctl enable --now ssh</code> (Debian/Ubuntu; the service is named <code>ssh</code>) or
+  <code>sudo systemctl enable --now sshd</code> (RHEL/Fedora; named <code>sshd</code>)</li>
+<li><strong>Explain:</strong> <code>--now</code> combines "enable at boot" and "start right now" into one command. Service
+  naming differs by distro family - check with <code>systemctl status ssh</code> or <code>systemctl status sshd</code>
+  if one of them fails with "unit not found."</li>
+</ul>
+<h3 id="ss-tulpn-grep-22"><code>ss -tulpn | grep :22</code><a class="headerlink" href="#ss-tulpn-grep-22" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Confirms the SSH daemon is actually listening on its port.</li>
+<li><strong>Use case:</strong> The quick sanity check after installing/enabling the service, before trying to
+  connect from another machine.</li>
+<li><strong>Example:</strong> <code>ss -tulpn | grep :22</code></li>
+<li><strong>Explain:</strong> <code>-t</code> TCP, <code>-u</code> UDP, <code>-l</code> listening sockets only, <code>-p</code> show the owning process, <code>-n</code>
+  show numeric ports instead of names. A line showing <code>sshd</code> bound to <code>0.0.0.0:22</code> (or <code>:::22</code>)
+  confirms it's listening on all interfaces.</li>
+</ul>
+<hr />
+<h2 id="2-installingenabling-an-ssh-server-on-windows">2. Installing/enabling an SSH server on Windows<a class="headerlink" href="#2-installingenabling-an-ssh-server-on-windows" title="Permanent link">&para;</a></h2>
+<h3 id="add-windowscapability-online-name-opensshserver"><code>Add-WindowsCapability -Online -Name OpenSSH.Server</code><a class="headerlink" href="#add-windowscapability-online-name-opensshserver" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Installs the optional Windows OpenSSH Server feature.</li>
+<li><strong>Use case:</strong> Making a Windows lab VM reachable over SSH, which is often more convenient than
+  RDP for quick command-line work or scripted access.</li>
+<li><strong>Example:</strong> <code>Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0</code></li>
+<li><strong>Explain:</strong> <code>-Online</code> targets the running OS. The odd-looking <code>~~~~0.0.1.0</code> suffix is how
+  Windows names optional-feature capability packages - list the exact current name first with
+  <code>Get-WindowsCapability -Online | Where-Object Name -like 'OpenSSH*'</code> if this fails.</li>
+</ul>
+<h3 id="start-service-sshd"><code>Start-Service sshd</code><a class="headerlink" href="#start-service-sshd" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Starts the SSH daemon service.</li>
+<li><strong>Example:</strong> <code>Start-Service sshd</code></li>
+<li><strong>Explain:</strong> Run this once installation finishes. Pair with <code>Get-Service sshd</code> to confirm the
+  <code>Status</code> shows <code>Running</code>.</li>
+</ul>
+<h3 id="set-service-name-sshd-startuptype-automatic"><code>Set-Service -Name sshd -StartupType Automatic</code><a class="headerlink" href="#set-service-name-sshd-startuptype-automatic" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Configures the SSH service to start automatically on every boot.</li>
+<li><strong>Example:</strong> <code>Set-Service -Name sshd -StartupType Automatic</code></li>
+<li><strong>Explain:</strong> Without this, <code>sshd</code> stays <code>Manual</code> start type and won't be listening after the VM
+  reboots - a common "it worked yesterday" troubleshooting trap.</li>
+</ul>
+<h3 id="checking-the-firewall-rule">Checking the firewall rule<a class="headerlink" href="#checking-the-firewall-rule" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Confirms the inbound firewall rule the OpenSSH feature creates is present and
+  enabled.</li>
+<li><strong>Example:</strong> <code>Get-NetFirewallRule -Name *ssh* | Select-Object Name, DisplayName, Enabled, Direction</code></li>
+<li><strong>Explain:</strong> Installing the OpenSSH Server capability normally creates and enables a rule named
+  <code>OpenSSH-Server-In-TCP</code> automatically. If it's missing or <code>Enabled: False</code>, connections will time
+  out even though the service itself is running.</li>
+</ul>
+<hr />
+<h2 id="3-generating-and-managing-ssh-keys">3. Generating and managing SSH keys<a class="headerlink" href="#3-generating-and-managing-ssh-keys" title="Permanent link">&para;</a></h2>
+<h3 id="ssh-keygen-choosing-a-key-type"><code>ssh-keygen</code> - choosing a key type<a class="headerlink" href="#ssh-keygen-choosing-a-key-type" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Generates a new public/private key pair for authentication.</li>
+<li><strong>Use case:</strong> Setting up key-based login so you stop typing passwords into every lab VM.</li>
+<li><strong>Example:</strong> <code>ssh-keygen -t ed25519 -C "kali-lab-key"</code></li>
+<li><strong>Explain:</strong> <code>-t ed25519</code> picks the modern Ed25519 algorithm - shorter keys, faster, and
+  considered at least as secure as RSA at a fraction of the key size. Use <code>-t rsa -b 4096</code> instead
+  only when a target system is old enough to lack Ed25519 support. <code>-C</code> sets a comment (shown when
+  listing keys) to help you tell multiple keys apart later.</li>
+</ul>
+<h3 id="where-keys-live-and-their-permissions">Where keys live and their permissions<a class="headerlink" href="#where-keys-live-and-their-permissions" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> By default, keys are written to <code>~/.ssh/id_ed25519</code> (private) and
+  <code>~/.ssh/id_ed25519.pub</code> (public).</li>
+<li><strong>Example:</strong> <code>chmod 600 ~/.ssh/id_ed25519</code> and <code>chmod 644 ~/.ssh/id_ed25519.pub</code></li>
+<li><strong>Explain:</strong> OpenSSH refuses to use a private key with permissions looser than <code>600</code> (owner
+  read/write only) and will error out with "UNPROTECTED PRIVATE KEY FILE" instead of silently
+  failing. The public key's permissions don't matter for security but <code>644</code> is conventional.</li>
+</ul>
+<h3 id="passphrases">Passphrases<a class="headerlink" href="#passphrases" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> <code>ssh-keygen</code> prompts for an optional passphrase to encrypt the private key at
+  rest.</li>
+<li><strong>Use case:</strong> A passphrase means a stolen key file alone isn't enough to use it - worth setting
+  on any key that will live on a laptop or shared lab host.</li>
+<li><strong>Example:</strong> Leave it blank for a fully automated lab script, or set one and use <code>ssh-agent</code>
+  (below) so you only type it once per session.</li>
+<li><strong>Explain:</strong> An empty passphrase is convenient for throwaway lab VMs but means anyone who copies
+  the private key file can use it immediately with no further challenge.</li>
+</ul>
+<h3 id="ssh-agent-and-ssh-add"><code>ssh-agent</code> and <code>ssh-add</code><a class="headerlink" href="#ssh-agent-and-ssh-add" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> <code>ssh-agent</code> holds decrypted private keys in memory for the life of a session;
+  <code>ssh-add</code> loads a key into it.</li>
+<li><strong>Use case:</strong> Avoids re-typing a key's passphrase on every single connection.</li>
+<li><strong>Example:</strong> <code>eval "$(ssh-agent -s)"</code> then <code>ssh-add ~/.ssh/id_ed25519</code></li>
+<li><strong>Explain:</strong> <code>eval "$(ssh-agent -s)"</code> starts the agent and exports the environment variables
+  (<code>SSH_AUTH_SOCK</code>, <code>SSH_AGENT_PID</code>) your shell needs to talk to it. <code>ssh-add -l</code> lists currently
+  loaded keys.</li>
+</ul>
+<hr />
+<h2 id="4-copying-your-public-key-to-a-vm">4. Copying your public key to a VM<a class="headerlink" href="#4-copying-your-public-key-to-a-vm" title="Permanent link">&para;</a></h2>
+<h3 id="ssh-copy-id"><code>ssh-copy-id</code><a class="headerlink" href="#ssh-copy-id" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Appends your public key to a remote user's <code>~/.ssh/authorized_keys</code> file over
+  an existing password-based SSH connection.</li>
+<li><strong>Use case:</strong> The fastest way to switch a Linux lab VM from password login to key-based login.</li>
+<li><strong>Example:</strong> <code>ssh-copy-id user@192.168.56.10</code></li>
+<li><strong>Explain:</strong> It prompts once for the account's current password, then handles creating <code>~/.ssh</code>
+  with correct permissions and appending the key - that's the whole point of the tool versus doing
+  it by hand.</li>
+</ul>
+<h3 id="the-manual-equivalent">The manual equivalent<a class="headerlink" href="#the-manual-equivalent" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Achieves the same result without <code>ssh-copy-id</code>, useful when it isn't installed
+  or the target is Windows (which has no <code>ssh-copy-id</code> by default).</li>
+<li><strong>Example:</strong> <code>cat ~/.ssh/id_ed25519.pub | ssh user@192.168.56.10 "mkdir -p ~/.ssh &amp;&amp; chmod 700 ~/.ssh &amp;&amp; cat &gt;&gt; ~/.ssh/authorized_keys &amp;&amp; chmod 600 ~/.ssh/authorized_keys"</code></li>
+<li><strong>Explain:</strong> Pipes your public key over an existing SSH session and appends it server-side.
+  <code>mkdir -p ~/.ssh</code> creates the directory if it doesn't exist yet; the <code>chmod</code> calls set the
+  permissions OpenSSH requires (<code>700</code> on the directory, <code>600</code> on the file) or it will ignore the
+  key entirely.</li>
+</ul>
+<h3 id="windows-targets">Windows targets<a class="headerlink" href="#windows-targets" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> On Windows OpenSSH Server, a non-administrator user's key goes in
+  <code>C:\Users\&lt;user&gt;\.ssh\authorized_keys</code>; an administrator's key goes in the special, shared
+  <code>C:\ProgramData\ssh\administrators_authorized_keys</code> file instead.</li>
+<li><strong>Example:</strong> <code>type $env:USERPROFILE\.ssh\id_ed25519.pub &gt;&gt; C:\ProgramData\ssh\administrators_authorized_keys</code>
+  (run elevated, on the Windows target itself or via an existing session)</li>
+<li><strong>Explain:</strong> Windows OpenSSH Server treats admin accounts specially for security reasons - it
+  will not honor a per-user <code>authorized_keys</code> file for an account in the Administrators group.
+  After editing <code>administrators_authorized_keys</code>, the ACL must restrict it to Administrators and
+  SYSTEM only, or <code>sshd</code> will reject it; see Microsoft's OpenSSH documentation for the exact
+  <code>icacls</code> commands if you hit a permissions error.</li>
+</ul>
+<hr />
+<h2 id="5-connecting-to-a-vm-by-platform">5. Connecting to a VM by platform<a class="headerlink" href="#5-connecting-to-a-vm-by-platform" title="Permanent link">&para;</a></h2>
+<h3 id="hypervisor-lab-network-hyper-v-virtualbox-vmware-internalprivatehost-only-switch">Hypervisor lab network (Hyper-V / VirtualBox / VMware, Internal/Private/Host-only switch)<a class="headerlink" href="#hypervisor-lab-network-hyper-v-virtualbox-vmware-internalprivatehost-only-switch" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Connects straight to a VM's IP address on an isolated lab network.</li>
+<li><strong>Use case:</strong> The normal day-to-day way to reach any lab VM once its network is set up per
+  <a href="../hyper-v/">hyper-v.md</a>, <a href="../virtualbox/">virtualbox.md</a>, or <a href="../vmware/">vmware.md</a>.</li>
+<li><strong>Example:</strong> Find the VM's IP from inside the guest first - <code>ip a</code> (Linux) or <code>ipconfig</code>
+  (Windows) - then: <code>ssh user@192.168.56.10</code></li>
+<li><strong>Explain:</strong> This only works when the VM is on a switch type that reaches your host (Hyper-V's
+  Internal/Private, VirtualBox's Host-only/Internal Network, or VMware's Host-only/Custom vmnet) -
+  not a switch that's isolated from the host entirely without a route you've set up.</li>
+</ul>
+<h3 id="virtualbox-nat-with-port-forwarding">VirtualBox NAT with port forwarding<a class="headerlink" href="#virtualbox-nat-with-port-forwarding" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Reaches a VM that's on VirtualBox's default NAT mode (no direct host route) via
+  a forwarded port on <code>127.0.0.1</code> instead.</li>
+<li><strong>Use case:</strong> When a lab VM is intentionally left on NAT for simplicity and you've set up a
+  forwarding rule rather than switching it to Host-only - see the networking modes section of
+  <a href="../virtualbox/">virtualbox.md</a>.</li>
+<li><strong>Example:</strong> <code>VBoxManage modifyvm "Victim-Win10" --natpf1 "ssh,tcp,127.0.0.1,2222,,22"</code> then
+  <code>ssh -p 2222 user@127.0.0.1</code></li>
+<li><strong>Explain:</strong> The forwarding rule maps host port <code>2222</code> to guest port <code>22</code>. <code>-p 2222</code> tells the
+  SSH client to use that port instead of the default <code>22</code> when connecting to <code>127.0.0.1</code> (the
+  host, which VirtualBox transparently forwards from).</li>
+</ul>
+<h3 id="docker-container">Docker container<a class="headerlink" href="#docker-container" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Reaches a shell inside a running container.</li>
+<li><strong>Use case:</strong> For almost every lab scenario, <code>docker exec -it &lt;container&gt; bash</code> (see
+  <a href="../docker/">docker.md</a>) is the better tool - it needs no SSH server, no keys, and no exposed
+  port, and it's how containers are meant to be administered.</li>
+<li><strong>Example:</strong> <code>docker exec -it labapp bash</code> is usually all you need. If a lab specifically
+  requires SSH-to-container (for example, practicing a technique that assumes SSH access), install
+  and start <code>openssh-server</code> inside the image per Section 1, expose the port, then connect
+  normally: <code>docker run -d -p 2222:22 ssh-lab-image</code> followed by <code>ssh -p 2222 user@127.0.0.1</code>.</li>
+<li><strong>Explain:</strong> Running an SSH daemon inside a container adds an extra process, an extra attack
+  surface, and a credential to manage, for a problem <code>docker exec</code> already solves - only reach for
+  it when the lab's goal is specifically to practice SSH itself.</li>
+</ul>
+<h3 id="wsl2">WSL2<a class="headerlink" href="#wsl2" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Connects to a WSL2 distribution's own SSH server from Windows or from another
+  machine on the LAN.</li>
+<li><strong>Example:</strong> From the Windows host itself: <code>ssh user@localhost</code> (after installing/enabling
+  <code>openssh-server</code> inside the WSL2 distro per Section 1). From another machine, see the
+  networking caveat below.</li>
+<li><strong>Explain:</strong> WSL2 sits behind its own NAT'd virtual network adapter (see
+  <a href="../other-virtualization/">other-virtualization.md</a>), so <code>localhost</code> from the Windows host usually
+  reaches it automatically, but reaching it from a <em>different</em> physical machine on your LAN
+  requires a Windows port-forward rule (<code>netsh interface portproxy</code>) because WSL2's internal IP
+  changes on every reboot and isn't directly routable from outside the host.</li>
+</ul>
+<hr />
+<h2 id="6-the-ssh-client-config-file-sshconfig">6. The SSH client config file (~/.ssh/config)<a class="headerlink" href="#6-the-ssh-client-config-file-sshconfig" title="Permanent link">&para;</a></h2>
+<h3 id="host-aliases">Host aliases<a class="headerlink" href="#host-aliases" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Lets you define short, memorable aliases for full connection details (hostname,
+  user, port, key) in <code>~/.ssh/config</code>, so you type <code>ssh victim-ubuntu</code> instead of the full command
+  every time.</li>
+<li><strong>Use case:</strong> Any lab with more than one or two VMs - this file turns a growing pile of
+  easily-mistyped IPs and usernames into names you'll actually remember.</li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>Host attacker-kali
+    HostName 192.168.56.5
+    User kali
+    IdentityFile ~/.ssh/id_ed25519
+
+Host victim-win
+    HostName 192.168.56.10
+    User labadmin
+    Port 22
+
+Host victim-ubuntu
+    HostName 192.168.56.20
+    User ubuntu
+    IdentityFile ~/.ssh/id_ed25519_lab
+</code></pre></div>
+  Then just run: <code>ssh victim-ubuntu</code></li>
+<li><strong>Explain:</strong> <code>Host</code> is the alias you type. <code>HostName</code> is the real address. <code>User</code> sets the
+  default login name so you don't need <code>user@</code> every time. <code>Port</code> only needs stating when it isn't
+  the default <code>22</code> (for example, a VirtualBox NAT forward on <code>2222</code>). <code>IdentityFile</code> pins a
+  specific private key per host, useful when different lab VMs trust different keys.</li>
+</ul>
+<hr />
+<h2 id="7-file-transfer-over-ssh">7. File transfer over SSH<a class="headerlink" href="#7-file-transfer-over-ssh" title="Permanent link">&para;</a></h2>
+<h3 id="scp-single-file-and-recursive"><code>scp</code> (single file and recursive)<a class="headerlink" href="#scp-single-file-and-recursive" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Copies files to or from a remote host over an encrypted SSH connection.</li>
+<li><strong>Example:</strong> <code>scp tool.sh user@victim-ubuntu:/tmp/</code> (single file) and
+  <code>scp -r loot/ user@victim-ubuntu:/tmp/loot/</code> (recursive directory copy)</li>
+<li><strong>Explain:</strong> <code>-r</code> is required to copy a directory and its contents; without it <code>scp</code> will refuse
+  with "not a regular file." The destination path follows the same <code>host:path</code> syntax either way.</li>
+</ul>
+<h3 id="sftp-interactive"><code>sftp</code> (interactive)<a class="headerlink" href="#sftp-interactive" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Opens an interactive file-transfer session over SSH, with <code>ls</code>/<code>cd</code>/<code>get</code>/<code>put</code>
+  commands similar to classic FTP.</li>
+<li><strong>Use case:</strong> Browsing a remote directory structure before deciding what to pull down, rather
+  than guessing exact paths for <code>scp</code>.</li>
+<li><strong>Example:</strong> <code>sftp user@victim-ubuntu</code> then, inside the session, <code>ls</code>, <code>cd /var/www</code>, <code>get index.php</code></li>
+<li><strong>Explain:</strong> <code>get</code> downloads a remote file to your local machine; <code>put</code> uploads a local file to
+  the remote host. Type <code>exit</code> or <code>bye</code> to close the session.</li>
+</ul>
+<h3 id="rsync-e-ssh"><code>rsync -e ssh</code><a class="headerlink" href="#rsync-e-ssh" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Synchronizes files/directories over SSH, transferring only the parts that
+  changed.</li>
+<li><strong>Use case:</strong> The more robust choice for repeated transfers of large directories - resumable,
+  and far faster than <code>scp</code> on a second run against mostly-unchanged data.</li>
+<li><strong>Example:</strong> <code>rsync -avz -e ssh ./loot/ user@victim-ubuntu:/tmp/loot/</code></li>
+<li><strong>Explain:</strong> <code>-a</code> archive mode (preserves permissions, timestamps, symlinks). <code>-v</code> verbose. <code>-z</code>
+  compresses data in transit. <code>-e ssh</code> tells <code>rsync</code> to tunnel over SSH rather than its own
+  unencrypted daemon protocol - almost always what you want.</li>
+</ul>
+<hr />
+<h2 id="8-ssh-port-forwarding-and-tunneling-red-team-relevant">8. SSH port forwarding and tunneling (red-team relevant)<a class="headerlink" href="#8-ssh-port-forwarding-and-tunneling-red-team-relevant" title="Permanent link">&para;</a></h2>
+<h3 id="local-forwarding-l">Local forwarding (<code>-L</code>)<a class="headerlink" href="#local-forwarding-l" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Makes a port on your local machine forward into a port on (or reachable from)
+  the remote host.</li>
+<li><strong>Use case:</strong> Reaching an internal service that's only visible from the remote host - for
+  example, a database or admin panel on a victim's internal network that isn't directly routable
+  from your attack box.</li>
+<li><strong>Example:</strong> <code>ssh -L 8080:10.10.10.5:3306 user@pivot-host</code></li>
+<li><strong>Explain:</strong> Connections to <code>localhost:8080</code> on your machine get forwarded, through the SSH
+  connection to <code>pivot-host</code>, out to <code>10.10.10.5:3306</code> as seen <em>from that pivot host</em> - not from
+  you. The target never sees your real IP, only the pivot's.</li>
+</ul>
+<h3 id="remote-forwarding-r">Remote forwarding (<code>-R</code>)<a class="headerlink" href="#remote-forwarding-r" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> The reverse of <code>-L</code> - makes a port on the remote host forward back to a
+  service on your local machine (or reachable from it).</li>
+<li><strong>Use case:</strong> Giving a remote host access to a listener running on your attack machine, such as
+  exposing a local web server or callback listener to a host that can't otherwise reach you
+  directly.</li>
+<li><strong>Example:</strong> <code>ssh -R 9001:127.0.0.1:9001 user@pivot-host</code></li>
+<li><strong>Explain:</strong> Connections made to <code>pivot-host:9001</code> get forwarded back through the tunnel to
+  <code>127.0.0.1:9001</code> on your own machine. Requires <code>GatewayPorts</code> considerations server-side if you
+  need the forwarded port reachable from other hosts, not just from the pivot host itself.</li>
+</ul>
+<h3 id="dynamicsocks-proxy-forwarding-d">Dynamic/SOCKS proxy forwarding (<code>-D</code>)<a class="headerlink" href="#dynamicsocks-proxy-forwarding-d" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Turns the SSH connection into a general-purpose SOCKS proxy, rather than
+  forwarding one fixed port.</li>
+<li><strong>Use case:</strong> This is the classic pivoting technique in authorized internal pentests: once you
+  have SSH access to a compromised/pivot host, <code>-D</code> lets you route <em>any</em> tool's traffic (a browser,
+  <code>nmap</code>, <code>proxychains</code>-wrapped tools) through that host and out into the network it can reach,
+  without setting up a separate forward for every single port or service you want to touch.</li>
+<li><strong>Example:</strong> <code>ssh -D 1080 user@pivot-host</code> then configure tools to use <code>socks5://127.0.0.1:1080</code>
+  (directly, or via <code>proxychains</code> for tools with no native SOCKS support).</li>
+<li><strong>Explain:</strong> All traffic sent into the SOCKS proxy on <code>127.0.0.1:1080</code> gets relayed through the
+  SSH connection and out from the pivot host's network vantage point - effectively making you
+  "present" on the pivot's network segment for anything you route through it.</li>
+</ul>
+<h3 id="proxyjump-j-bastion-host-pattern"><code>ProxyJump</code> (<code>-J</code>) / bastion-host pattern<a class="headerlink" href="#proxyjump-j-bastion-host-pattern" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Chains SSH connections through one or more intermediate hosts automatically,
+  without manually nesting <code>ssh</code> commands.</li>
+<li><strong>Use case:</strong> Multi-hop access where you can only reach a target through a bastion/jump host -
+  common in both legitimate bastion-host network designs and in a pentest where a pivot host is
+  the only path to a deeper network segment.</li>
+<li><strong>Example:</strong> <code>ssh -J user@bastion-host user@10.10.10.5</code></li>
+<li><strong>Explain:</strong> This connects to <code>bastion-host</code> first, then tunnels a second SSH connection through
+  it to <code>10.10.10.5</code> - equivalent to, but far cleaner than, manually running <code>-L</code> to forward a port
+  and then SSHing into <code>localhost</code> on that port. Chain multiple jumps with commas:
+  <code>-J user@bastion1,user@bastion2</code>.</li>
+</ul>
+<hr />
+<h2 id="9-ssh-hardening-blue-team-relevant">9. SSH hardening (blue-team relevant)<a class="headerlink" href="#9-ssh-hardening-blue-team-relevant" title="Permanent link">&para;</a></h2>
+<h3 id="permitrootlogin-no"><code>PermitRootLogin no</code><a class="headerlink" href="#permitrootlogin-no" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Disables direct SSH login as the <code>root</code> user.</li>
+<li><strong>Use case:</strong> Standard hardening baseline - forces an attacker (or an admin) to log in as a
+  named user and escalate via <code>sudo</code>, which is logged and attributable, instead of authenticating
+  directly as root.</li>
+<li><strong>Example:</strong> In <code>/etc/ssh/sshd_config</code>: <code>PermitRootLogin no</code>, then <code>sudo systemctl restart sshd</code></li>
+<li><strong>Explain:</strong> Always confirm you have a working non-root account with <code>sudo</code> access <em>before</em>
+  restarting <code>sshd</code> with this set, or you can lock yourself out of a remote box.</li>
+</ul>
+<h3 id="passwordauthentication-no"><code>PasswordAuthentication no</code><a class="headerlink" href="#passwordauthentication-no" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Disables password-based login entirely, requiring key-based authentication.</li>
+<li><strong>Use case:</strong> The single highest-impact SSH hardening setting - it eliminates brute-force and
+  credential-stuffing attacks against SSH outright, since there's no password to guess.</li>
+<li><strong>Example:</strong> In <code>/etc/ssh/sshd_config</code>: <code>PasswordAuthentication no</code>, then <code>sudo systemctl restart sshd</code></li>
+<li><strong>Explain:</strong> Set this only after you've confirmed key-based login works (Sections 3-4) - test in
+  a second terminal/session before closing your current one.</li>
+</ul>
+<h3 id="disabling-weak-ciphers-and-algorithms">Disabling weak ciphers and algorithms<a class="headerlink" href="#disabling-weak-ciphers-and-algorithms" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Restricts <code>sshd</code> to a modern, vetted set of ciphers, MACs, and key exchange
+  algorithms.</li>
+<li><strong>Example:</strong> In <code>/etc/ssh/sshd_config</code>:
+  <div class="highlight"><pre><span></span><code>Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com
+MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com
+</code></pre></div></li>
+<li><strong>Explain:</strong> Modern OpenSSH versions already default to strong algorithms, but explicitly listing
+  them removes legacy, weaker options (such as older CBC-mode ciphers) that remain available for
+  backward compatibility with very old clients you likely don't need to support in a lab.</li>
+</ul>
+<h3 id="changing-the-default-port-and-its-tradeoff">Changing the default port - and its tradeoff<a class="headerlink" href="#changing-the-default-port-and-its-tradeoff" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Moves <code>sshd</code> off port 22 onto a non-standard port.</li>
+<li><strong>Example:</strong> In <code>/etc/ssh/sshd_config</code>: <code>Port 2222</code></li>
+<li><strong>Explain:</strong> This reduces log noise from the constant stream of automated internet-wide scans
+  that only check port 22, but it is <strong>security through obscurity</strong> - it does nothing against a
+  targeted attacker who simply scans all ports, and it adds friction for your own legitimate
+  access (remembering <code>-p 2222</code> everywhere, firewall rule updates). Treat it as a minor noise
+  filter, never as a substitute for <code>PasswordAuthentication no</code> or proper key management.</li>
+</ul>
+<h3 id="fail2ban-for-ssh">fail2ban for SSH<a class="headerlink" href="#fail2ban-for-ssh" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Watches SSH auth logs for repeated failures and temporarily firewalls off the
+  offending IP.</li>
+<li><strong>Use case:</strong> A safety net against the credential-stuffing/brute-force attempts that
+  <code>PasswordAuthentication no</code> already mostly eliminates, and against the login attempts that still
+  reach you if you haven't disabled passwords yet.</li>
+<li><strong>Example:</strong> See the <code>fail2ban-client status sshd</code> entry in
+  <a href="../linux-blue-team/">linux-blue-team.md</a>'s firewall section for checking it's active and seeing
+  currently banned IPs.</li>
+<li><strong>Explain:</strong> fail2ban is a detection/response layer on top of hardening, not a replacement for
+  it - it reacts after failed attempts happen, where <code>PasswordAuthentication no</code> prevents the
+  attack vector from existing at all.</li>
+</ul>
+<h3 id="reviewing-authorized_keys-as-part-of-persistence-hunting">Reviewing authorized_keys as part of persistence hunting<a class="headerlink" href="#reviewing-authorized_keys-as-part-of-persistence-hunting" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Checks every user's <code>~/.ssh/authorized_keys</code> file for keys that shouldn't be
+  there.</li>
+<li><strong>Use case:</strong> A compromised account's <code>authorized_keys</code> file is a classic, quiet persistence
+  mechanism - an attacker who adds their own public key there keeps access even after a password
+  reset.</li>
+<li><strong>Example:</strong> See <a href="../linux-blue-team/">linux-blue-team.md</a>'s persistence-hunting section for the
+  <code>find</code>-based command that lists and prints every user's <code>authorized_keys</code> file on a host.</li>
+<li><strong>Explain:</strong> Every key found must map to a known person and a known reason it's there. An
+  unexplained key, especially on a privileged account, is a strong indicator of compromise.</li>
+</ul>
+<hr />
+<h2 id="10-troubleshooting-connection-issues">10. Troubleshooting connection issues<a class="headerlink" href="#10-troubleshooting-connection-issues" title="Permanent link">&para;</a></h2>
+<h3 id="verbose-output-v-vvv">Verbose output (<code>-v</code> / <code>-vvv</code>)<a class="headerlink" href="#verbose-output-v-vvv" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does:</strong> Shows the SSH client's connection and authentication process in increasing
+  detail.</li>
+<li><strong>Use case:</strong> First step for almost any connection failure - the verbose log usually states
+  exactly where the handshake stopped.</li>
+<li><strong>Example:</strong> <code>ssh -vvv user@victim-ubuntu</code></li>
+<li><strong>Explain:</strong> <code>-v</code> gives basic phase information; stacking it to <code>-vvv</code> adds full detail on key
+  offers, algorithm negotiation, and authentication attempts - look near the end of the output for
+  the actual failure reason.</li>
+</ul>
+<h3 id="permission-denied-publickey">"Permission denied (publickey)"<a class="headerlink" href="#permission-denied-publickey" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does/means:</strong> The server rejected every key (or password) offered.</li>
+<li><strong>Common fixes:</strong> Wrong key permissions (<code>chmod 600</code> on the private key, Section 3), the wrong
+  username for the target account, or the public key was never actually added to that account's
+  <code>authorized_keys</code> (Section 4).</li>
+<li><strong>Example:</strong> <code>ssh -vvv user@victim-ubuntu 2&gt;&amp;1 | grep -i "identity file\|publickey"</code> to confirm
+  which key(s) the client actually tried.</li>
+</ul>
+<h3 id="connection-refused">"Connection refused"<a class="headerlink" href="#connection-refused" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does/means:</strong> Something actively rejected the TCP connection - typically, nothing is
+  listening on that port.</li>
+<li><strong>Common fixes:</strong> The SSH service isn't running (recheck Section 1/2's <code>systemctl</code>/<code>Start-Service</code>
+  steps), or a host-based firewall on the target is blocking the port.</li>
+<li><strong>Example:</strong> On the target: <code>ss -tulpn | grep :22</code> (Linux) or
+  <code>Get-NetFirewallRule -Name *ssh*</code> (Windows) to confirm the service is listening and the firewall
+  rule exists.</li>
+</ul>
+<h3 id="connection-timed-out">"Connection timed out"<a class="headerlink" href="#connection-timed-out" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>What it does/means:</strong> Your packets aren't reaching the target at all - no response, no
+  rejection, just silence until the client gives up.</li>
+<li><strong>Common fixes:</strong> Wrong IP address, or the VM is on a network mode that doesn't actually route to
+  you (for example, a VirtualBox NAT VM you're trying to reach directly instead of through a
+  forwarded port - see Section 5).</li>
+<li><strong>Example:</strong> Confirm basic reachability first with <code>ping &lt;ip&gt;</code> or
+  <code>Test-NetConnection -ComputerName &lt;ip&gt; -Port 22</code>, then re-check the VM's network switch/adapter
+  settings in <a href="../hyper-v/">hyper-v.md</a>, <a href="../virtualbox/">virtualbox.md</a>, or <a href="../vmware/">vmware.md</a>.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.top", "navigation.instant", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
