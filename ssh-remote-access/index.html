@@ -88,7 +88,9 @@
     
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href=".." title="Cybersecurity Command Notes" class="md-header__button md-logo" aria-label="Cybersecurity Command Notes" data-md-component="logo">
       
@@ -193,14 +195,8 @@
     
   </nav>
   
-</header>
     
-    <div class="md-container" data-md-component="container">
       
-      
-        
-          
-            
 <nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
   <div class="md-grid">
     <ul class="md-tabs__list">
@@ -276,6 +272,8 @@
           
   
   
+    
+  
   Windows
 
         </a>
@@ -295,6 +293,8 @@
         <a href="../linux-red-team/" class="md-tabs__link">
           
   
+  
+    
   
   Linux
 
@@ -354,6 +354,8 @@
           
   
   
+    
+  
   Virtualization & Labs
 
         </a>
@@ -365,7 +367,13 @@
     </ul>
   </div>
 </nav>
-          
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
         
       
       <main class="md-main" data-md-component="main">
@@ -382,7 +390,9 @@
   
 
 
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href=".." title="Cybersecurity Command Notes" class="md-nav__button md-logo" aria-label="Cybersecurity Command Notes" data-md-component="logo">
       
@@ -1108,6 +1118,12 @@
   
     
     
+      
+        
+      
+        
+      
+    
     
     
       
@@ -1220,6 +1236,12 @@
   
   
     
+    
+      
+        
+      
+        
+      
     
     
     
@@ -1387,6 +1409,18 @@
   
   
     
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1583,609 +1617,6 @@
                 </div>
               </div>
             
-            
-              
-              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
-                <div class="md-sidebar__scrollwrap">
-                  <div class="md-sidebar__inner">
-                    
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#1-installingenabling-an-ssh-server-on-linux" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1. Installing/enabling an SSH server on Linux
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="1. Installing/enabling an SSH server on Linux">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#apt-install-openssh-server" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        apt install openssh-server
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#dnf-install-openssh-server" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        dnf install openssh-server
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#systemctl-enable-now-ssh-sshd" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        systemctl enable --now ssh / sshd
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#ss-tulpn-grep-22" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ss -tulpn | grep :22
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2-installingenabling-an-ssh-server-on-windows" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2. Installing/enabling an SSH server on Windows
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="2. Installing/enabling an SSH server on Windows">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#add-windowscapability-online-name-opensshserver" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Add-WindowsCapability -Online -Name OpenSSH.Server
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#start-service-sshd" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Start-Service sshd
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#set-service-name-sshd-startuptype-automatic" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Set-Service -Name sshd -StartupType Automatic
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#checking-the-firewall-rule" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Checking the firewall rule
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#3-generating-and-managing-ssh-keys" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. Generating and managing SSH keys
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="3. Generating and managing SSH keys">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#ssh-keygen-choosing-a-key-type" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ssh-keygen - choosing a key type
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#where-keys-live-and-their-permissions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Where keys live and their permissions
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#passphrases" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Passphrases
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#ssh-agent-and-ssh-add" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ssh-agent and ssh-add
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#4-copying-your-public-key-to-a-vm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. Copying your public key to a VM
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="4. Copying your public key to a VM">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#ssh-copy-id" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ssh-copy-id
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#the-manual-equivalent" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The manual equivalent
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#windows-targets" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Windows targets
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#5-connecting-to-a-vm-by-platform" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Connecting to a VM by platform
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="5. Connecting to a VM by platform">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#hypervisor-lab-network-hyper-v-virtualbox-vmware-internalprivatehost-only-switch" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Hypervisor lab network (Hyper-V / VirtualBox / VMware, Internal/Private/Host-only switch)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#virtualbox-nat-with-port-forwarding" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        VirtualBox NAT with port forwarding
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#docker-container" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Docker container
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#wsl2" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        WSL2
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#6-the-ssh-client-config-file-sshconfig" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. The SSH client config file (~/.ssh/config)
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="6. The SSH client config file (~/.ssh/config)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#host-aliases" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Host aliases
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#7-file-transfer-over-ssh" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7. File transfer over SSH
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="7. File transfer over SSH">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#scp-single-file-and-recursive" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        scp (single file and recursive)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#sftp-interactive" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        sftp (interactive)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#rsync-e-ssh" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        rsync -e ssh
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#8-ssh-port-forwarding-and-tunneling-red-team-relevant" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8. SSH port forwarding and tunneling (red-team relevant)
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="8. SSH port forwarding and tunneling (red-team relevant)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#local-forwarding-l" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Local forwarding (-L)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#remote-forwarding-r" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Remote forwarding (-R)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#dynamicsocks-proxy-forwarding-d" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Dynamic/SOCKS proxy forwarding (-D)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#proxyjump-j-bastion-host-pattern" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ProxyJump (-J) / bastion-host pattern
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#9-ssh-hardening-blue-team-relevant" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        9. SSH hardening (blue-team relevant)
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="9. SSH hardening (blue-team relevant)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#permitrootlogin-no" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        PermitRootLogin no
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#passwordauthentication-no" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        PasswordAuthentication no
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#disabling-weak-ciphers-and-algorithms" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Disabling weak ciphers and algorithms
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#changing-the-default-port-and-its-tradeoff" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Changing the default port - and its tradeoff
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#fail2ban-for-ssh" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        fail2ban for SSH
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#reviewing-authorized_keys-as-part-of-persistence-hunting" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Reviewing authorized_keys as part of persistence hunting
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#10-troubleshooting-connection-issues" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        10. Troubleshooting connection issues
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="10. Troubleshooting connection issues">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#verbose-output-v-vvv" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Verbose output (-v / -vvv)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#permission-denied-publickey" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        "Permission denied (publickey)"
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#connection-refused" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        "Connection refused"
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#connection-timed-out" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        "Connection timed out"
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-                  </div>
-                </div>
-              </div>
             
           
           
@@ -2692,7 +2123,7 @@ MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.top", "navigation.instant", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.instant", "navigation.indexes", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>

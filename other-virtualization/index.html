@@ -86,7 +86,9 @@
     
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href=".." title="Cybersecurity Command Notes" class="md-header__button md-logo" aria-label="Cybersecurity Command Notes" data-md-component="logo">
       
@@ -191,14 +193,8 @@
     
   </nav>
   
-</header>
     
-    <div class="md-container" data-md-component="container">
       
-      
-        
-          
-            
 <nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
   <div class="md-grid">
     <ul class="md-tabs__list">
@@ -272,6 +268,8 @@
           
   
   
+    
+  
   Windows
 
         </a>
@@ -291,6 +289,8 @@
         <a href="../linux-red-team/" class="md-tabs__link">
           
   
+  
+    
   
   Linux
 
@@ -352,6 +352,8 @@
           
   
   
+    
+  
   Virtualization & Labs
 
         </a>
@@ -363,7 +365,13 @@
     </ul>
   </div>
 </nav>
-          
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
         
       
       <main class="md-main" data-md-component="main">
@@ -380,7 +388,9 @@
   
 
 
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href=".." title="Cybersecurity Command Notes" class="md-nav__button md-logo" aria-label="Cybersecurity Command Notes" data-md-component="logo">
       
@@ -481,6 +491,12 @@
   
   
     
+    
+      
+        
+      
+        
+      
     
     
     
@@ -594,6 +610,12 @@
   
   
     
+    
+      
+        
+      
+        
+      
     
     
     
@@ -763,6 +785,18 @@
   
   
     
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1254,276 +1288,6 @@
               </div>
             
             
-              
-              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
-                <div class="md-sidebar__scrollwrap">
-                  <div class="md-sidebar__inner">
-                    
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#1-wsl2-windows-subsystem-for-linux-2" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1. WSL2 (Windows Subsystem for Linux 2)
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="1. WSL2 (Windows Subsystem for Linux 2)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#wsl-install" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        wsl --install
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#wsl-list-verbose" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        wsl --list --verbose
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#wsl-set-version" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        wsl --set-version
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#installing-kali-via-wsl" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Installing Kali via WSL
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#networking-caveat" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Networking caveat
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2-qemukvm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2. QEMU/KVM
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="2. QEMU/KVM">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#checking-kvm-support" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Checking KVM support
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#qemu-img-create" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        qemu-img create
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#qemu-system-x86_64-basic-launch" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        qemu-system-x86_64 — basic launch
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#virt-manager-as-the-gui-frontend" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        virt-manager as the GUI frontend
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#libvirt-networking-modes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        libvirt networking modes
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#3-proxmox-ve" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. Proxmox VE
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="3. Proxmox VE">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#what-proxmox-ve-is" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What Proxmox VE is
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#creating-a-vm-via-the-web-ui" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Creating a VM via the web UI
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#qm-cli-basics-full-vms" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        qm CLI basics (full VMs)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#pct-cli-basics-lxc-containers" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        pct CLI basics (LXC containers)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#isolated-vlanbridge-setup-for-lab-segmentation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Isolated VLAN/bridge setup for lab segmentation
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#4-ssh-into-wsl2-qemu-kvm-proxmox-guests" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. SSH into WSL2 / QEMU-KVM / Proxmox guests
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="4. SSH into WSL2 / QEMU-KVM / Proxmox guests">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#one-line-per-platform" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        One line per platform
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-                  </div>
-                </div>
-              </div>
-            
           
           
             <div class="md-content" data-md-component="content">
@@ -1746,7 +1510,7 @@ bridged to a production network, without explicit authorization.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.top", "navigation.instant", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.instant", "navigation.indexes", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>

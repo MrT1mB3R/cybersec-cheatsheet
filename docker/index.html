@@ -88,7 +88,9 @@
     
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href=".." title="Cybersecurity Command Notes" class="md-header__button md-logo" aria-label="Cybersecurity Command Notes" data-md-component="logo">
       
@@ -193,14 +195,8 @@
     
   </nav>
   
-</header>
     
-    <div class="md-container" data-md-component="container">
       
-      
-        
-          
-            
 <nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
   <div class="md-grid">
     <ul class="md-tabs__list">
@@ -274,6 +270,8 @@
           
   
   
+    
+  
   Windows
 
         </a>
@@ -293,6 +291,8 @@
         <a href="../linux-red-team/" class="md-tabs__link">
           
   
+  
+    
   
   Linux
 
@@ -354,6 +354,8 @@
           
   
   
+    
+  
   Virtualization & Labs
 
         </a>
@@ -365,7 +367,13 @@
     </ul>
   </div>
 </nav>
-          
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
         
       
       <main class="md-main" data-md-component="main">
@@ -382,7 +390,9 @@
   
 
 
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href=".." title="Cybersecurity Command Notes" class="md-nav__button md-logo" aria-label="Cybersecurity Command Notes" data-md-component="logo">
       
@@ -483,6 +493,12 @@
   
   
     
+    
+      
+        
+      
+        
+      
     
     
     
@@ -596,6 +612,12 @@
   
   
     
+    
+      
+        
+      
+        
+      
     
     
     
@@ -765,6 +787,18 @@
   
   
     
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1424,444 +1458,6 @@
               </div>
             
             
-              
-              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
-                <div class="md-sidebar__scrollwrap">
-                  <div class="md-sidebar__inner">
-                    
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#1-why-containers-matter-for-security-work" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1. Why containers matter for security work
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="1. Why containers matter for security work">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#containers-vs-vms-for-lab-isolation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Containers vs VMs for lab isolation
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2-checking-your-docker-install" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2. Checking your Docker install
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="2. Checking your Docker install">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#docker-version" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        docker version
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#docker-info" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        docker info
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#3-running-containers" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. Running containers
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="3. Running containers">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#docker-run-detached-interactive-ports-volumes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        docker run (detached, interactive, ports, volumes)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#docker-ps" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        docker ps
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#docker-stop-docker-rm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        docker stop / docker rm
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#4-images" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. Images
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="4. Images">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#docker-pull-docker-images" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        docker pull / docker images
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#docker-build-a-minimal-dockerfile" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        docker build — a minimal Dockerfile
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#docker-rmi" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        docker rmi
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#5-running-common-security-tools-via-docker" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Running common security tools via Docker
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="5. Running common security tools via Docker">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#vulnerable-app-container-juice-shop" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Vulnerable app container (Juice Shop)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#tool-container-nmap" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Tool container (nmap)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#6-networking" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. Networking
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="6. Networking">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#docker-network-ls-create-inspect" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        docker network ls / create / inspect
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#bridge-vs-host-vs-none-drivers" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Bridge vs host vs none drivers
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#7-docker-compose-basics" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7. Docker Compose basics
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="7. Docker Compose basics">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#minimal-docker-composeyml-vulnerable-app-database" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Minimal docker-compose.yml — vulnerable app + database
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#docker-compose-up-down" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        docker compose up / down
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#8-container-security-basics-for-a-home-lab" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8. Container security basics for a home lab
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="8. Container security basics for a home lab">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#dockersock-exposure-risk" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        docker.sock exposure risk
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#running-as-non-root-inside-containers" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Running as non-root inside containers
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#-privileged-flag-risk" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        --privileged flag risk
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#image-scanning-concept" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Image scanning concept
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#9-cleanup" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        9. Cleanup
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="9. Cleanup">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#docker-system-prune" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        docker system prune
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#docker-volume-prune" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        docker volume prune
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#10-accessing-a-container-over-ssh-or-why-you-usually-shouldnt" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        10. Accessing a container over SSH (or why you usually shouldn't)
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="10. Accessing a container over SSH (or why you usually shouldn&#39;t)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#prefer-docker-exec-but-heres-the-pattern-if-a-lab-needs-ssh" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Prefer docker exec, but here's the pattern if a lab needs SSH
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-                  </div>
-                </div>
-              </div>
-            
           
           
             <div class="md-content" data-md-component="content">
@@ -2165,7 +1761,7 @@ network, never exposed to a production LAN, without explicit authorization.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.top", "navigation.instant", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.instant", "navigation.indexes", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>

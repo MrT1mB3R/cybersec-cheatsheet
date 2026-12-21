@@ -88,7 +88,9 @@
     
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href=".." title="Cybersecurity Command Notes" class="md-header__button md-logo" aria-label="Cybersecurity Command Notes" data-md-component="logo">
       
@@ -193,14 +195,8 @@
     
   </nav>
   
-</header>
     
-    <div class="md-container" data-md-component="container">
       
-      
-        
-          
-            
 <nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
   <div class="md-grid">
     <ul class="md-tabs__list">
@@ -274,6 +270,8 @@
           
   
   
+    
+  
   Windows
 
         </a>
@@ -295,6 +293,8 @@
         <a href="./" class="md-tabs__link">
           
   
+  
+    
   
   Linux
 
@@ -354,6 +354,8 @@
           
   
   
+    
+  
   Virtualization & Labs
 
         </a>
@@ -365,7 +367,13 @@
     </ul>
   </div>
 </nav>
-          
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
         
       
       <main class="md-main" data-md-component="main">
@@ -382,7 +390,9 @@
   
 
 
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href=".." title="Cybersecurity Command Notes" class="md-nav__button md-logo" aria-label="Cybersecurity Command Notes" data-md-component="logo">
       
@@ -483,6 +493,12 @@
   
   
     
+    
+      
+        
+      
+        
+      
     
     
     
@@ -598,6 +614,12 @@
   
   
     
+    
+      
+        
+      
+        
+      
     
     
     
@@ -1741,6 +1763,18 @@
   
     
     
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
     
     
       
@@ -1936,957 +1970,6 @@
                 </div>
               </div>
             
-            
-              
-              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
-                <div class="md-sidebar__scrollwrap">
-                  <div class="md-sidebar__inner">
-                    
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#1-know-where-you-are" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1. Know where you are
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="1. Know where you are">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#id" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        id
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#whoami-and-hostname" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        whoami and hostname
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#uname-a-and-cat-etcos-release" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        uname -a and cat /etc/os-release
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#lscpu-and-lsblk" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        lscpu and lsblk
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#mount-and-etcfstab" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        mount and /etc/fstab
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#environment-and-path" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Environment and PATH
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#shell-history-inspection" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Shell history inspection
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2-users-and-credentials" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2. Users and credentials
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="2. Users and credentials">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#local-users-with-a-login-shell" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Local users with a login shell
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#uid-0-accounts-should-only-be-root" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        UID 0 accounts (should only be root)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#checking-readability-of-etcpasswd-and-etcshadow" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Checking readability of /etc/passwd and /etc/shadow
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#id-and-groups-together" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        id and groups together
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#password-hashes-only-readable-as-root-lab" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Password hashes (only readable as root - LAB)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#sudo-rights-the-most-common-escalation-check" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Sudo rights - the most common escalation check
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#ssh-keys-and-authorized-keys" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        SSH keys and authorized keys
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#bash-history-often-contains-typed-passwords" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Bash history (often contains typed passwords)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#3-processes-services-and-cron" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. Processes, services, and cron
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="3. Processes, services, and cron">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#running-processes-as-a-tree" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Running processes as a tree
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#processes-running-as-root-with-arguments" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Processes running as root with arguments
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#cron-jobs-system-and-user" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Cron jobs (system and user)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#systemd-timers-and-services" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Systemd timers and services
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#enumerating-all-active-units-broader-sweep" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Enumerating all active units (broader sweep)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#4-files-and-permissions-escalation-hunting" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. Files and permissions (escalation hunting)
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="4. Files and permissions (escalation hunting)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#suid-binaries-run-with-owners-rights" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        SUID binaries (run with owner's rights)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#sgid-binaries-run-with-groups-rights" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        SGID binaries (run with group's rights)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#writable-files-and-folders" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Writable files and folders
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#world-writable-directories-without-sticky-bit" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        World-writable directories without sticky bit
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#linux-capabilities-a-quieter-alternative-to-suid" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Linux capabilities (a quieter alternative to SUID)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#config-files-with-secrets" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Config files with secrets
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#mounted-file-systems-and-nfs-exports" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Mounted file systems and NFS exports
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#5-network-enumeration" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Network enumeration
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="5. Network enumeration">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#interfaces-and-ip-addresses" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Interfaces and IP addresses
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#routing-table" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Routing table
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#arp-table-locally-visible-hosts" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ARP table (locally visible hosts)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#listening-services" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Listening services
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#static-name-resolution-and-dns-config" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Static name resolution and DNS config
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#internal-network-sweep-from-a-foothold" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Internal network sweep from a foothold
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#active-directory-integration-check-if-the-linux-box-is-joined" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Active Directory integration check (if the Linux box is joined)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#6-web-application-recon-in-scope-only" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. Web application recon (in scope only)
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="6. Web application recon (in scope only)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#checking-response-headers-with-curl-i" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Checking response headers with curl -I
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#sending-custom-headers-with-curl" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Sending custom headers with curl
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#directory-and-file-brute-force-with-gobuster" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Directory and file brute force with gobuster
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#fast-fuzzing-with-ffuf" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Fast fuzzing with ffuf
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#directory-brute-force-with-dirsearch" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Directory brute force with dirsearch
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#quick-web-vulnerability-scan-lab-or-authorized" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Quick web vulnerability scan (LAB or authorized)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#robots-and-sitemap" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Robots and sitemap
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#7-exploit-research" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7. Exploit research
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="7. Exploit research">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#search-the-local-exploit-db-copy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Search the local Exploit-DB copy
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#automated-local-privilege-escalation-enumeration-lab" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Automated local privilege escalation enumeration (LAB)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#8-shells-file-transfer-and-pivoting-lab-only" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8. Shells, file transfer, and pivoting (LAB ONLY)
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="8. Shells, file transfer, and pivoting (LAB ONLY)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#uploaddownload-with-a-simple-web-server" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Upload/download with a simple web server
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#file-transfer-with-scp" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        File transfer with scp
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#file-transfer-with-wget" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        File transfer with wget
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#file-transfer-with-nc-no-web-server-needed" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        File transfer with nc (no web server needed)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#reverse-shell-listener-lab-only" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Reverse shell listener (LAB ONLY)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#what-a-reverse-shell-is-and-the-standard-teaching-example-lab-only" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What a reverse shell is, and the standard teaching example (LAB ONLY)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#stabilise-a-basic-shell-after-a-lab-connection" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Stabilise a basic shell (after a lab connection)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#ssh-tunnel-to-reach-an-internal-service-pivot" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        SSH tunnel to reach an internal service (pivot)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#9-password-cracking-after-legitimately-obtained-hashes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        9. Password cracking (after legitimately obtained hashes)
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="9. Password cracking (after legitimately obtained hashes)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#identifying-a-hash-format" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Identifying a hash format
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#cracking-with-hashcat" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Cracking with hashcat
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#cracking-with-john-john-the-ripper" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Cracking with john (John the Ripper)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#10-docker-and-container-escape-awareness-brief" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        10. Docker and container escape awareness (brief)
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="10. Docker and container escape awareness (brief)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#spotting-a-mounted-docker-socket" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Spotting a mounted Docker socket
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#checking-for-an-exposed-kubernetes-api-if-the-engagement-scope-includes-a-cluster" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Checking for an exposed Kubernetes API (if the engagement scope includes a cluster)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#checking-your-own-permissions-with-kubectl-auth-can-i" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Checking your own permissions with kubectl auth can-i
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#11-cleanup-and-reporting-red-team-ethics" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        11. Cleanup and reporting (red team ethics)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#12-smb-and-active-directory-enumeration-from-linux" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        12. SMB and Active Directory enumeration from Linux
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="12. SMB and Active Directory enumeration from Linux">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#enum4linux-ng-basics" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        enum4linux-ng basics
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#smbclient-l-for-listing-shares" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        smbclient -L for listing shares
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#rpcclient-basics-enumdomusers" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        rpcclient basics (enumdomusers)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#crackmapexec-netexec-pointer-only" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        crackmapexec / netexec (pointer only)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#13-ldap-enumeration" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        13. LDAP enumeration
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="13. LDAP enumeration">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#ldapsearch-anonymous-bind" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ldapsearch anonymous bind
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#14-snmp-enumeration" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        14. SNMP enumeration
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="14. SNMP enumeration">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#snmpwalk-basic-usage" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        snmpwalk basic usage
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-                  </div>
-                </div>
-              </div>
             
           
           
@@ -3405,7 +2488,7 @@ you know what to look for while enumerating a host, not a complete container sec
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.top", "navigation.instant", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.instant", "navigation.indexes", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>

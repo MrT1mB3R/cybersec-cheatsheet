@@ -88,7 +88,9 @@
     
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href=".." title="Cybersecurity Command Notes" class="md-header__button md-logo" aria-label="Cybersecurity Command Notes" data-md-component="logo">
       
@@ -193,14 +195,8 @@
     
   </nav>
   
-</header>
     
-    <div class="md-container" data-md-component="container">
       
-      
-        
-          
-            
 <nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
   <div class="md-grid">
     <ul class="md-tabs__list">
@@ -274,6 +270,8 @@
           
   
   
+    
+  
   Windows
 
         </a>
@@ -293,6 +291,8 @@
         <a href="../linux-red-team/" class="md-tabs__link">
           
   
+  
+    
   
   Linux
 
@@ -354,6 +354,8 @@
           
   
   
+    
+  
   Virtualization & Labs
 
         </a>
@@ -365,7 +367,13 @@
     </ul>
   </div>
 </nav>
-          
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
         
       
       <main class="md-main" data-md-component="main">
@@ -382,7 +390,9 @@
   
 
 
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href=".." title="Cybersecurity Command Notes" class="md-nav__button md-logo" aria-label="Cybersecurity Command Notes" data-md-component="logo">
       
@@ -483,6 +493,12 @@
   
   
     
+    
+      
+        
+      
+        
+      
     
     
     
@@ -596,6 +612,12 @@
   
   
     
+    
+      
+        
+      
+        
+      
     
     
     
@@ -765,6 +787,18 @@
   
   
     
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1491,511 +1525,6 @@
               </div>
             
             
-              
-              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
-                <div class="md-sidebar__scrollwrap">
-                  <div class="md-sidebar__inner">
-                    
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#1-enabling-hyper-v" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1. Enabling Hyper-V
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="1. Enabling Hyper-V">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#enable-windowsoptionalfeature" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Enable-WindowsOptionalFeature
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#dism-equivalent" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        DISM equivalent
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#systeminfo-hyper-v-requirements-check" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        systeminfo (Hyper-V Requirements check)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2-creating-a-vm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2. Creating a VM
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="2. Creating a VM">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#new-vm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        New-VM
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#3-virtual-disks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. Virtual disks
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="3. Virtual disks">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#new-vhd" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        New-VHD
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#add-vmharddiskdrive" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Add-VMHardDiskDrive
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#set-vmdvddrive-mounting-an-iso" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Set-VMDvdDrive (mounting an ISO)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#4-virtual-networking" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. Virtual networking
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="4. Virtual networking">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#new-vmswitch" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        New-VMSwitch
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#get-vmswitch" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Get-VMSwitch
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#connect-vmnetworkadapter" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Connect-VMNetworkAdapter
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#5-starting-stopping-and-managing-vm-state" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Starting, stopping, and managing VM state
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="5. Starting, stopping, and managing VM state">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#start-vm-stop-vm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Start-VM / Stop-VM
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#save-vm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Save-VM
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#get-vm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Get-VM
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#6-checkpoints-snapshots" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. Checkpoints (snapshots)
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="6. Checkpoints (snapshots)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#checkpoint-vm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Checkpoint-VM
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#get-vmsnapshot" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Get-VMSnapshot
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#restore-vmsnapshot" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Restore-VMSnapshot
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#7-isolating-a-lab-network" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7. Isolating a lab network
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="7. Isolating a lab network">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#building-an-air-gapped-attackervictim-pair-step-by-step" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Building an air-gapped attacker/victim pair, step by step
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#8-nested-virtualization" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8. Nested virtualization
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="8. Nested virtualization">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#set-vmprocessor-exposevirtualizationextensions-true" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Set-VMProcessor -ExposeVirtualizationExtensions $true
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#9-importing-and-exporting-vms" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        9. Importing and exporting VMs
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="9. Importing and exporting VMs">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#export-vm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Export-VM
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#import-vm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Import-VM
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#10-enhanced-session-mode-and-integration-services" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        10. Enhanced session mode and integration services
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="10. Enhanced session mode and integration services">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#enhanced-session-mode" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Enhanced session mode
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#integration-services" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Integration Services
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#11-resource-limits" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        11. Resource limits
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="11. Resource limits">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#set-vmmemory-dynamic-memory" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Set-VMMemory (dynamic memory)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#set-vmprocessor-count" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Set-VMProcessor -Count
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#12-accessing-a-hyper-v-vm-over-ssh" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        12. Accessing a Hyper-V VM over SSH
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="12. Accessing a Hyper-V VM over SSH">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#finding-the-vms-ip-and-connecting" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Finding the VM's IP and connecting
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-                  </div>
-                </div>
-              </div>
-            
           
           
             <div class="md-content" data-md-component="content">
@@ -2308,7 +1837,7 @@ Private switch here), never bridged to a production network without explicit aut
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.top", "navigation.instant", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.instant", "navigation.indexes", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>

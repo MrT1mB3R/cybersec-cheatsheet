@@ -88,7 +88,9 @@
     
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href=".." title="Cybersecurity Command Notes" class="md-header__button md-logo" aria-label="Cybersecurity Command Notes" data-md-component="logo">
       
@@ -193,14 +195,8 @@
     
   </nav>
   
-</header>
     
-    <div class="md-container" data-md-component="container">
       
-      
-        
-          
-            
 <nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
   <div class="md-grid">
     <ul class="md-tabs__list">
@@ -276,6 +272,8 @@
           
   
   
+    
+  
   Windows
 
         </a>
@@ -295,6 +293,8 @@
         <a href="../linux-red-team/" class="md-tabs__link">
           
   
+  
+    
   
   Linux
 
@@ -354,6 +354,8 @@
           
   
   
+    
+  
   Virtualization & Labs
 
         </a>
@@ -365,7 +367,13 @@
     </ul>
   </div>
 </nav>
-          
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
         
       
       <main class="md-main" data-md-component="main">
@@ -382,7 +390,9 @@
   
 
 
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href=".." title="Cybersecurity Command Notes" class="md-nav__button md-logo" aria-label="Cybersecurity Command Notes" data-md-component="logo">
       
@@ -485,6 +495,12 @@
   
   
     
+    
+      
+        
+      
+        
+      
     
     
     
@@ -1780,6 +1796,12 @@
   
     
     
+      
+        
+      
+        
+      
+    
     
     
       
@@ -1946,6 +1968,18 @@
   
   
     
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -2142,1163 +2176,6 @@
                 </div>
               </div>
             
-            
-              
-              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
-                <div class="md-sidebar__scrollwrap">
-                  <div class="md-sidebar__inner">
-                    
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#1-event-logs-the-core-of-detection" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1. Event logs: the core of detection
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="1. Event logs: the core of detection">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#failed-logons-in-the-last-24-hours" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Failed logons in the last 24 hours
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#successful-rdp-logons-type-10" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Successful RDP logons (type 10)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#new-accounts-and-group-changes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        New accounts and group changes
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#new-services-common-attacker-persistence" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        New services (common attacker persistence)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#scheduled-tasks-created" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Scheduled tasks created
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#process-creation-with-command-lines" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Process creation with command lines
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#check-whether-the-audit-log-was-cleared" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Check whether the audit log was cleared
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#quick-event-search-with-wevtutil" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Quick event search with wevtutil
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#powershell-script-block-logging" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        PowerShell script block logging
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2-running-processes-and-connections" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2. Running processes and connections
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="2. Running processes and connections">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#processes-with-their-command-lines" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Processes with their command lines
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#who-owns-a-suspicious-process" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Who owns a suspicious process
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#established-outbound-connections-with-process-names" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Established outbound connections with process names
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#listening-ports-look-for-unexpected-services" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Listening ports (look for unexpected services)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#netstat-ano-cmd" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        netstat -ano (cmd)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#3-persistence-hunting-where-attackers-hide" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. Persistence hunting (where attackers hide)
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="3. Persistence hunting (where attackers hide)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#run-keys-autostart-at-logon" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Run keys (autostart at logon)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#scheduled-tasks-all-with-actions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Scheduled tasks (all, with actions)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#services-installed-running-with-paths" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Services (installed, running, with paths)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#wmi-event-subscriptions-stealthy-persistence" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        WMI event subscriptions (stealthy persistence)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#autoruns-sysinternals-best-single-view" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Autoruns (Sysinternals, best single view)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#startup-folders" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Startup folders
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#4-accounts-and-privilege" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. Accounts and privilege
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="4. Accounts and privilege">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#members-of-local-administrators" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Members of local Administrators
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#domain-admins" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Domain Admins
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#accounts-with-passwords-that-never-expire" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Accounts with passwords that never expire
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#recent-logons-by-account" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Recent logons by account
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#group-policy-result-what-settings-this-machine-applies" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Group Policy result (what settings this machine applies)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#5-malware-and-threat-checks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Malware and threat checks
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="5. Malware and threat checks">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#microsoft-defender-status" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Microsoft Defender status
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#threat-detection-history" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Threat detection history
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#quick-scan-safe-read-only-on-results" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Quick scan (safe, read-only on results)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#file-hash-check-virustotal-style-lookup" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        File hash check (VirusTotal-style lookup)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#check-digital-signature" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Check digital signature
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#defender-exclusion-review" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Defender exclusion review
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#6-network-triage-and-firewall" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. Network triage and firewall
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="6. Network triage and firewall">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#firewall-profiles" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Firewall profiles
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#inbound-allow-rules-what-is-opened" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Inbound allow rules (what is opened)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#smb-shares-and-sessions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        SMB shares and sessions
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#who-is-connected-via-smb-to-this-machine" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Who is connected via SMB to this machine
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#dns-cache-recent-lookups" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        DNS cache (recent lookups)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#outbound-rules-and-default-deny-posture" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Outbound rules and default-deny posture
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#7-integrity-and-hardening-checks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7. Integrity and hardening checks
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="7. Integrity and hardening checks">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#system-file-integrity" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        System file integrity
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#component-store-repair" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Component store repair
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#audit-policy-what-events-are-being-logged" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Audit policy (what events are being logged)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#which-audit-subcategories-matter-most" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Which audit subcategories matter most
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#enable-command-line-process-auditing-change-needs-admin" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Enable command-line process auditing (change, needs admin)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#check-smbv1-is-disabled" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Check SMBv1 is disabled
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#check-rdp-network-level-authentication" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Check RDP Network Level Authentication
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#local-admin-password-uniqueness-concept" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Local admin password uniqueness (concept)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#8-incident-response-checklist-quick" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8. Incident response checklist (quick)
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="8. Incident response checklist (quick)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#isolating-a-host-without-losing-evidence" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Isolating a host without losing evidence
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#preserving-volatile-data-before-anything-else" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Preserving volatile data before anything else
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#9-sysmon-enhanced-process-and-network-visibility" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        9. Sysmon — enhanced process and network visibility
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="9. Sysmon — enhanced process and network visibility">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#what-sysmon-is-and-why-teams-install-it" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What Sysmon is and why teams install it
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#key-sysmon-event-ids" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Key Sysmon Event IDs
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#querying-sysmon-process-creation-events" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Querying Sysmon process-creation events
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#querying-sysmon-for-credential-access-indicators" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Querying Sysmon for credential-access indicators
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#10-powershell-logging-module-and-script-block-logging" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        10. PowerShell logging (module and script block logging)
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="10. PowerShell logging (module and script block logging)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#module-logging" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Module logging
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#script-block-logging" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Script block logging
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#where-the-logs-land-and-how-to-search-them" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Where the logs land and how to search them
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#11-windows-update-and-patch-compliance" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        11. Windows Update and patch compliance
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="11. Windows Update and patch compliance">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#get-hotfix-quick-local-check" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Get-HotFix (quick local check)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#wsus-patch-status-check" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        WSUS / patch status check
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#checking-for-pending-reboots-patches-installed-but-not-active" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Checking for pending reboots (patches installed but not active)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#12-bitlocker-and-disk-encryption-status" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        12. BitLocker and disk encryption status
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="12. BitLocker and disk encryption status">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#get-bitlockervolume" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Get-BitLockerVolume
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#manage-bde-status" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        manage-bde -status
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#13-rdp-and-winrm-hardening" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        13. RDP and WinRM hardening
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="13. RDP and WinRM hardening">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#enforcing-nla" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Enforcing NLA
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#restricting-winrm-to-specific-hosts" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Restricting WinRM to specific hosts
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#disabling-winrm-if-unused" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Disabling WinRM if unused
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#14-laps-deployment-awareness" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        14. LAPS deployment awareness
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="14. LAPS deployment awareness">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#what-laps-fixes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What LAPS fixes
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#checking-if-laps-is-deployed-concept" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Checking if LAPS is deployed (concept)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#15-windows-event-forwarding-wef-basics" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        15. Windows Event Forwarding (WEF) basics
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="15. Windows Event Forwarding (WEF) basics">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#what-wef-is-and-why-it-matters-at-scale" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What WEF is and why it matters at scale
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#wecutil-basics" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        wecutil basics
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#source-side-setup-and-where-forwarded-events-land" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Source-side setup and where forwarded events land
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#16-credential-guard-and-defender-application-control-awareness" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        16. Credential Guard and Defender Application Control awareness
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="16. Credential Guard and Defender Application Control awareness">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#get-computerinfo-deviceguard-fields" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Get-ComputerInfo (DeviceGuard fields)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#what-credential-guard-protects-against" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What Credential Guard protects against
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#defender-application-control-wdac-awareness" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Defender Application Control (WDAC) — awareness
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#17-detecting-kerberoasting-and-as-rep-roasting" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        17. Detecting Kerberoasting and AS-REP Roasting
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="17. Detecting Kerberoasting and AS-REP Roasting">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#event-id-4769-with-rc4-encryption-as-a-red-flag" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Event ID 4769 with RC4 encryption as a red flag
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#detecting-as-rep-roasting-via-event-id-4768" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Detecting AS-REP Roasting via Event ID 4768
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#baselining-spn-accounts-to-cut-false-positives" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Baselining SPN accounts to cut false positives
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#18-attack-surface-reduction-asr-rules" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        18. Attack Surface Reduction (ASR) rules
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="18. Attack Surface Reduction (ASR) rules">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#get-mppreference-asr-rule-status" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Get-MpPreference (ASR rule status)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#why-asr-rules-block-common-lolbin-abuse-patterns" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Why ASR rules block common LOLBin abuse patterns
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-                  </div>
-                </div>
-              </div>
             
           
           
@@ -3961,7 +2838,7 @@ Key event IDs to remember:</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.top", "navigation.instant", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.instant", "navigation.indexes", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>

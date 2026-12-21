@@ -88,7 +88,9 @@
     
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href=".." title="Cybersecurity Command Notes" class="md-header__button md-logo" aria-label="Cybersecurity Command Notes" data-md-component="logo">
       
@@ -193,14 +195,8 @@
     
   </nav>
   
-</header>
     
-    <div class="md-container" data-md-component="container">
       
-      
-        
-          
-            
 <nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
   <div class="md-grid">
     <ul class="md-tabs__list">
@@ -274,6 +270,8 @@
           
   
   
+    
+  
   Windows
 
         </a>
@@ -293,6 +291,8 @@
         <a href="../linux-red-team/" class="md-tabs__link">
           
   
+  
+    
   
   Linux
 
@@ -354,6 +354,8 @@
           
   
   
+    
+  
   Virtualization & Labs
 
         </a>
@@ -365,7 +367,13 @@
     </ul>
   </div>
 </nav>
-          
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
         
       
       <main class="md-main" data-md-component="main">
@@ -382,7 +390,9 @@
   
 
 
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href=".." title="Cybersecurity Command Notes" class="md-nav__button md-logo" aria-label="Cybersecurity Command Notes" data-md-component="logo">
       
@@ -483,6 +493,12 @@
   
   
     
+    
+      
+        
+      
+        
+      
     
     
     
@@ -596,6 +612,12 @@
   
   
     
+    
+      
+        
+      
+        
+      
     
     
     
@@ -765,6 +787,18 @@
   
   
     
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1513,533 +1547,6 @@
               </div>
             
             
-              
-              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
-                <div class="md-sidebar__scrollwrap">
-                  <div class="md-sidebar__inner">
-                    
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#1-installing-and-checking-virtualbox" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1. Installing and checking VirtualBox
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="1. Installing and checking VirtualBox">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#install-and-verify" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Install and verify
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#extension-pack" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Extension Pack
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2-creating-a-vm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2. Creating a VM
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="2. Creating a VM">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#vboxmanage-createvm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        VBoxManage createvm
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#vboxmanage-modifyvm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        VBoxManage modifyvm
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#3-virtual-disks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. Virtual disks
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="3. Virtual disks">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#vboxmanage-createhd-createmedium" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        VBoxManage createhd / createmedium
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#vboxmanage-storagectl-and-storageattach" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        VBoxManage storagectl and storageattach
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#attaching-an-iso" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Attaching an ISO
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#4-networking-modes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. Networking modes
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="4. Networking modes">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#nat" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        NAT
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#bridged" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Bridged
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#internal-network" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Internal Network
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#host-only" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Host-only
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#nat-network" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        NAT Network
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#5-snapshots" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Snapshots
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="5. Snapshots">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#vboxmanage-snapshot-take" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        VBoxManage snapshot take
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#vboxmanage-snapshot-restore" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        VBoxManage snapshot restore
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#vboxmanage-snapshot-delete" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        VBoxManage snapshot delete
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#6-starting-and-stopping-vms-headless" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. Starting and stopping VMs headless
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="6. Starting and stopping VMs headless">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#vboxmanage-startvm-type-headless" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        VBoxManage startvm --type headless
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#vboxmanage-controlvm-poweroff-acpipowerbutton" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        VBoxManage controlvm poweroff / acpipowerbutton
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#7-shared-folders-and-clipboard" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7. Shared folders and clipboard
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="7. Shared folders and clipboard">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#shared-folders" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Shared folders
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#why-to-disable-shared-foldersclipboard-for-malware-analysis" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Why to disable shared folders/clipboard for malware analysis
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#8-cloning-vms" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8. Cloning VMs
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="8. Cloning VMs">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#vboxmanage-clonevm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        VBoxManage clonevm
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#9-exporting-and-importing-ova-appliances" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        9. Exporting and importing OVA appliances
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="9. Exporting and importing OVA appliances">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#vboxmanage-export" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        VBoxManage export
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#vboxmanage-import" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        VBoxManage import
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#10-guest-additions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        10. Guest Additions
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="10. Guest Additions">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#what-they-are" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What they are
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#why-you-might-skip-them-on-a-victim-vm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Why you might skip them on a victim VM
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#11-resource-and-display-tweaks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        11. Resource and display tweaks
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="11. Resource and display tweaks">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#vboxmanage-modifyvm-memory-cpus" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        VBoxManage modifyvm --memory / --cpus
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#vboxmanage-modifyvm-nested-hw-virt" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        VBoxManage modifyvm --nested-hw-virt
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#12-accessing-a-virtualbox-vm-over-ssh" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        12. Accessing a VirtualBox VM over SSH
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="12. Accessing a VirtualBox VM over SSH">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#host-only-ip-or-nat-port-forwarding" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Host-only IP, or NAT port forwarding
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-                  </div>
-                </div>
-              </div>
-            
           
           
             <div class="md-content" data-md-component="content">
@@ -2386,7 +1893,7 @@ VBoxManage modifyvm "Victim-Win10" --clipboard-mode disabled --draganddrop disab
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.top", "navigation.instant", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.instant", "navigation.indexes", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
