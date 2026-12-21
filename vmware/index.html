@@ -1864,7 +1864,9 @@ Custom vmnet), never Bridged to a production network, without explicit authoriza
 <li><strong>What it does:</strong> Walks through creating a VM: guest OS type, disk size, memory, and network
   type.</li>
 <li><strong>Use case:</strong> The normal way to build a new attacker or victim VM interactively.</li>
-<li><strong>Example:</strong> <code>File &gt; New Virtual Machine &gt; Typical &gt; point to an ISO &gt; set disk to 60GB &gt; Finish</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>File<span class="w"> </span>&gt;<span class="w"> </span>New<span class="w"> </span>Virtual<span class="w"> </span>Machine<span class="w"> </span>&gt;<span class="w"> </span>Typical<span class="w"> </span>&gt;<span class="w"> </span>point<span class="w"> </span>to<span class="w"> </span>an<span class="w"> </span>ISO<span class="w"> </span>&gt;<span class="w"> </span><span class="nb">set</span><span class="w"> </span>disk<span class="w"> </span>to<span class="w"> </span>60GB<span class="w"> </span>&gt;<span class="w"> </span>Finish
+</code></pre></div></li>
 <li><strong>Explain:</strong> Pick <strong>Host-only</strong> or a <strong>Custom</strong> network at creation time, not Bridged, if this VM
   will ever touch untrusted or malicious code.</li>
 </ul>
@@ -1872,14 +1874,18 @@ Custom vmnet), never Bridged to a production network, without explicit authoriza
 <ul>
 <li><strong>What it does:</strong> Starts or stops a VM from the command line, without opening the GUI.</li>
 <li><strong>Use case:</strong> Scripting a lab reset: stop every VM, revert snapshots, start them again in order.</li>
-<li><strong>Example:</strong> <code>vmrun -T ws start "C:\VMs\Kali\Kali.vmx" nogui</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>vmrun<span class="w"> </span>-T<span class="w"> </span>ws<span class="w"> </span>start<span class="w"> </span><span class="s2">"C:\VMs\Kali\Kali.vmx"</span><span class="w"> </span>nogui
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>-T ws</code> targets Workstation. <code>nogui</code> starts the VM headless. <code>stop</code> takes the same
   <code>.vmx</code> path plus <code>hard</code> or <code>soft</code> for the shutdown method.</li>
 </ul>
 <h3 id="vmrun-list"><code>vmrun list</code><a class="headerlink" href="#vmrun-list" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Lists all currently running VMs.</li>
-<li><strong>Example:</strong> <code>vmrun list</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>vmrun<span class="w"> </span>list
+</code></pre></div></li>
 <li><strong>Explain:</strong> Useful in a script to confirm a VM actually started before running the next step.</li>
 </ul>
 <hr />
@@ -1897,7 +1903,9 @@ Custom vmnet), never Bridged to a production network, without explicit authoriza
 <ul>
 <li><strong>What it does:</strong> Grows (or shrinks/defragments) a virtual disk from the command line.</li>
 <li><strong>Use case:</strong> A vulnerable VM download is too small for the tools you want to install.</li>
-<li><strong>Example:</strong> <code>vmware-vdiskmanager -x 80GB "C:\VMs\Victim\Victim.vmdk"</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>vmware-vdiskmanager<span class="w"> </span>-x<span class="w"> </span>80GB<span class="w"> </span><span class="s2">"C:\VMs\Victim\Victim.vmdk"</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>-x 80GB</code> sets the new maximum size. The guest OS still needs to extend its
   partition/filesystem afterward (e.g. <code>diskpart</code> on Windows, <code>growpart</code> on Linux) — this only
   resizes the virtual container.</li>
@@ -1944,8 +1952,10 @@ Custom vmnet), never Bridged to a production network, without explicit authoriza
 <h3 id="vmrun-snapshot-vmrun-reverttosnapshot"><code>vmrun snapshot</code> / <code>vmrun revertToSnapshot</code><a class="headerlink" href="#vmrun-snapshot-vmrun-reverttosnapshot" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Same snapshot operations, scriptable from the command line.</li>
-<li><strong>Example:</strong> <code>vmrun -T ws snapshot "C:\VMs\Victim\Victim.vmx" "clean-install"</code> and
-  <code>vmrun -T ws revertToSnapshot "C:\VMs\Victim\Victim.vmx" "clean-install"</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>vmrun<span class="w"> </span>-T<span class="w"> </span>ws<span class="w"> </span>snapshot<span class="w"> </span><span class="s2">"C:\VMs\Victim\Victim.vmx"</span><span class="w"> </span><span class="s2">"clean-install"</span>
+vmrun<span class="w"> </span>-T<span class="w"> </span>ws<span class="w"> </span>revertToSnapshot<span class="w"> </span><span class="s2">"C:\VMs\Victim\Victim.vmx"</span><span class="w"> </span><span class="s2">"clean-install"</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> The quoted string is the snapshot name you chose. Scripting this lets a lab reset
   itself between CTF attempts or automated test runs.</li>
 </ul>
@@ -1977,7 +1987,10 @@ Custom vmnet), never Bridged to a production network, without explicit authoriza
 <ul>
 <li><strong>What it does:</strong> A command-line tool for managing an ESXi host directly (networking, storage,
   VM lifecycle) over SSH or the local shell.</li>
-<li><strong>Example:</strong> <code>esxcli network vswitch standard list</code> and <code>esxcli vm process list</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>esxcli<span class="w"> </span>network<span class="w"> </span>vswitch<span class="w"> </span>standard<span class="w"> </span>list
+esxcli<span class="w"> </span>vm<span class="w"> </span>process<span class="w"> </span>list
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>vswitch standard list</code> shows virtual switches on the host; <code>vm process list</code> shows
   running VMs with their World ID, useful for scripted management.</li>
 </ul>
@@ -1985,7 +1998,9 @@ Custom vmnet), never Bridged to a production network, without explicit authoriza
 <ul>
 <li><strong>What it does:</strong> The web UI's "Create/Register VM" wizard builds a new VM on the host.</li>
 <li><strong>Use case:</strong> The normal, GUI-driven way to stand up a lab VM on ESXi.</li>
-<li><strong>Example:</strong> <code>vSphere Web Client &gt; Virtual Machines &gt; Create/Register VM &gt; New VM &gt; select datastore and ISO</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>vSphere<span class="w"> </span>Web<span class="w"> </span>Client<span class="w"> </span>&gt;<span class="w"> </span>Virtual<span class="w"> </span>Machines<span class="w"> </span>&gt;<span class="w"> </span>Create/Register<span class="w"> </span>VM<span class="w"> </span>&gt;<span class="w"> </span>New<span class="w"> </span>VM<span class="w"> </span>&gt;<span class="w"> </span><span class="k">select</span><span class="w"> </span>datastore<span class="w"> </span>and<span class="w"> </span>ISO
+</code></pre></div></li>
 <li><strong>Explain:</strong> Since ESXi is managed entirely through its web UI (or vCenter), most day-to-day VM
   creation here is conceptual/GUI-driven rather than scripted, unlike <code>vmrun</code> on Workstation.</li>
 </ul>
@@ -2008,7 +2023,9 @@ Custom vmnet), never Bridged to a production network, without explicit authoriza
   vulnerable VMs (VulnHub, some CTF images) ship in.</li>
 <li><strong>Use case:</strong> Deploying a downloaded vulnerable VM into Workstation or ESXi without manually
   recreating its configuration.</li>
-<li><strong>Example:</strong> <code>ovftool "Metasploitable2.ova" "C:\VMs\Metasploitable2\Metasploitable2.vmx"</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>ovftool<span class="w"> </span><span class="s2">"Metasploitable2.ova"</span><span class="w"> </span><span class="s2">"C:\VMs\Metasploitable2\Metasploitable2.vmx"</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> The first argument is the source <code>.ova</code>/<code>.ovf</code>, the second is the destination —
   a local <code>.vmx</code> path for Workstation, or a <code>vi://user:pass@esxi-host</code> URI to deploy straight to
   ESXi.</li>
@@ -2022,8 +2039,9 @@ Custom vmnet), never Bridged to a production network, without explicit authoriza
 <li><strong>Use case:</strong> Running a second layer of virtualization inside a lab VM, useful for practicing
   vSphere administration or running Kali with its own VMs without consuming separate host
   resources.</li>
-<li><strong>Example:</strong> Power off the VM, edit its <code>.vmx</code> file, and add or change the line:
-  <code>vhv.enable = "TRUE"</code></li>
+<li><strong>Example:</strong> Power off the VM, edit its <code>.vmx</code> file, and add or change this line:
+  <div class="highlight"><pre><span></span><code>vhv.enable = "TRUE"
+</code></pre></div></li>
 <li><strong>Explain:</strong> The VM's own CPU must also expose virtualization extensions to its guest, which this
   setting enables; the physical host CPU still needs VT-x/AMD-V support regardless.</li>
 </ul>

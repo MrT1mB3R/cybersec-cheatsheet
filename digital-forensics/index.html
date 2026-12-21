@@ -2057,7 +2057,9 @@ assumes a lab/CTF/authorized-IR context.</p>
 <li><strong>Use case:</strong> This hash becomes your evidence's fingerprint for the rest of the
   investigation - every later copy, or the original itself before analysis, gets re-hashed
   and compared against this first value.</li>
-<li><strong>Example:</strong> <code>sha256sum evidence.img &gt; evidence.img.sha256</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>sha256sum<span class="w"> </span>evidence.img<span class="w"> </span>&gt;<span class="w"> </span>evidence.img.sha256
+</code></pre></div></li>
 <li><strong>Explain:</strong> Run this the moment acquisition finishes, before the image is copied anywhere
   else or opened by any tool. This is the same <code>sha256sum</code> used for general integrity
   checking in <a href="../linux-blue-team/">Linux Blue Team - Section 7</a>, applied here specifically
@@ -2065,7 +2067,9 @@ assumes a lab/CTF/authorized-IR context.</p>
 </ul>
 <h3 id="hash-immediately-after-acquisition-windows">Hash immediately after acquisition (Windows)<a class="headerlink" href="#hash-immediately-after-acquisition-windows" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>Get-FileHash -Algorithm SHA256 evidence.img | Tee-Object -FilePath evidence.img.sha256.txt</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>Get-FileHash<span class="w"> </span>-Algorithm<span class="w"> </span>SHA256<span class="w"> </span>evidence.img<span class="w"> </span><span class="p">|</span><span class="w"> </span>Tee-Object<span class="w"> </span>-FilePath<span class="w"> </span>evidence.img.sha256.txt
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>Get-FileHash</code> is PowerShell's native hashing cmdlet; <code>Tee-Object</code> both prints
   the result and saves it to a file in one step, so you have a record without a second
   command.</li>
@@ -2077,7 +2081,9 @@ assumes a lab/CTF/authorized-IR context.</p>
 <li><strong>Use case:</strong> Confirms the copy you are about to analyze is bit-for-bit identical to what
   was acquired - whether it sat on a shelf for a week or was copied across three machines to
   reach your analysis workstation.</li>
-<li><strong>Example:</strong> <code>sha256sum -c evidence.img.sha256</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>sha256sum<span class="w"> </span>-c<span class="w"> </span>evidence.img.sha256
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>-c</code> reads the saved hash file and reports whether the current file matches.
   A mismatch here means the evidence was altered or corrupted somewhere in transit - <strong>stop
   and investigate the discrepancy before proceeding with analysis</strong>; do not continue working
@@ -2093,7 +2099,9 @@ assumes a lab/CTF/authorized-IR context.</p>
 <li><strong>Use case:</strong> The fundamental disk acquisition step - everything in <a href="#6-diskfilesystem-analysis-basics">Section 6</a>
   depends on having an image like this to work from, rather than analyzing a live, changing
   disk.</li>
-<li><strong>Example:</strong> <code>sudo dd if=/dev/sdX of=evidence.img bs=4M status=progress</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>dd<span class="w"> </span><span class="k">if</span><span class="o">=</span>/dev/sdX<span class="w"> </span><span class="nv">of</span><span class="o">=</span>evidence.img<span class="w"> </span><span class="nv">bs</span><span class="o">=</span>4M<span class="w"> </span><span class="nv">status</span><span class="o">=</span>progress
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>if=/dev/sdX</code> the source device (identify it with <code>lsblk</code> first - imaging the
   wrong device destroys nothing on the source but wastes time and disk space on the wrong
   target); <code>of=evidence.img</code> the output file; <code>bs=4M</code> reads in 4MB blocks for reasonable
@@ -2107,7 +2115,9 @@ assumes a lab/CTF/authorized-IR context.</p>
 <li><strong>Use case:</strong> Preferred over plain <code>dd</code> when it's available, because it produces the
   integrity hash from <a href="#2-hashing-evidence-for-integrity">Section 2</a> as part of the same
   acquisition step, rather than as a separate command run afterward.</li>
-<li><strong>Example:</strong> <code>sudo dcfldd if=/dev/sdX of=evidence.img bs=4M hash=sha256 hashlog=evidence.sha256.log</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>dcfldd<span class="w"> </span><span class="k">if</span><span class="o">=</span>/dev/sdX<span class="w"> </span><span class="nv">of</span><span class="o">=</span>evidence.img<span class="w"> </span><span class="nv">bs</span><span class="o">=</span>4M<span class="w"> </span><span class="nv">hash</span><span class="o">=</span>sha256<span class="w"> </span><span class="nv">hashlog</span><span class="o">=</span>evidence.sha256.log
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>hash=sha256</code> computes the hash while copying; <code>hashlog=</code> writes it to a file.
   This produces the chain-of-custody hash and the image in one pass, so there's no gap where
   an unhashed image exists.</li>
@@ -2148,7 +2158,9 @@ assumes a lab/CTF/authorized-IR context.</p>
   read memory that user-mode tools can't access directly.</li>
 <li><strong>Use case:</strong> The standard free option when DumpIt isn't available or you need a
   scriptable/command-line capture rather than DumpIt's one-click interface.</li>
-<li><strong>Example:</strong> <code>winpmem.exe memory.aff4</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>winpmem.exe<span class="w"> </span>memory.aff4
+</code></pre></div></li>
 <li><strong>Explain:</strong> Run from an elevated command prompt; the output defaults to the AFF4 forensic
   container format, which bundles the raw memory image with metadata. Copy the result
   straight to external storage - writing it to the same disk you're investigating can
@@ -2188,7 +2200,9 @@ assumes a lab/CTF/authorized-IR context.</p>
   decide which processes deserve a closer look (unexpected names, odd parent/child
   relationships, processes with no matching entry in the live triage data you captured
   earlier).</li>
-<li><strong>Example:</strong> <code>vol -f memory.img windows.pslist</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>vol<span class="w"> </span>-f<span class="w"> </span>memory.img<span class="w"> </span>windows.pslist
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>-f memory.img</code> points Volatility at the acquired image; <code>windows.pslist</code>
   walks the kernel's doubly-linked list of <code>EPROCESS</code> structures - the same data structure
   Windows itself uses, so this is a direct read of what the OS believed was running, not a
@@ -2196,7 +2210,9 @@ assumes a lab/CTF/authorized-IR context.</p>
 </ul>
 <h3 id="network-connections-from-memory">Network connections from memory<a class="headerlink" href="#network-connections-from-memory" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>vol -f memory.img windows.netscan</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>vol<span class="w"> </span>-f<span class="w"> </span>memory.img<span class="w"> </span>windows.netscan
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>netscan</code> finds network connection structures in memory even after the
   connection has closed, which a live <code>netstat</code>/<code>ss</code> snapshot can't do - useful for spotting
   a short-lived command-and-control connection that's long gone by the time you're analyzing
@@ -2204,7 +2220,9 @@ assumes a lab/CTF/authorized-IR context.</p>
 </ul>
 <h3 id="process-command-lines">Process command lines<a class="headerlink" href="#process-command-lines" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>vol -f memory.img windows.cmdline</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>vol<span class="w"> </span>-f<span class="w"> </span>memory.img<span class="w"> </span>windows.cmdline
+</code></pre></div></li>
 <li><strong>Explain:</strong> Recovers the full command line each process was launched with - the same
   value Event ID 4688 captures live (see
   <a href="../windows-blue-team/">Windows Blue Team - Section 1</a>), but reconstructed after the fact
@@ -2233,7 +2251,9 @@ assumes a lab/CTF/authorized-IR context.</p>
 <li><strong>Use case:</strong> The safest way to casually look through a filesystem's structure before
   reaching for more specialized tools - but only ever mount a <strong>copy</strong> of the evidence, and
   always with the read-only flag.</li>
-<li><strong>Example:</strong> <code>sudo mount -o ro,loop image.img /mnt</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>mount<span class="w"> </span>-o<span class="w"> </span>ro,loop<span class="w"> </span>image.img<span class="w"> </span>/mnt
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>ro</code> forces read-only (never omit this on evidence); <code>loop</code> lets a regular
   file be mounted as if it were a block device. Unmount with <code>sudo umount /mnt</code> when done.</li>
 </ul>
@@ -2245,7 +2265,9 @@ assumes a lab/CTF/authorized-IR context.</p>
 <li><strong>Use case:</strong> Preferred over mounting when you want to see deleted files, or when you don't
   want to mount the image at all (mounting, even read-only, touches some filesystem metadata
   like access times on certain filesystems/configurations).</li>
-<li><strong>Example:</strong> <code>fls -r -m / evidence.img &gt; bodyfile.txt</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>fls<span class="w"> </span>-r<span class="w"> </span>-m<span class="w"> </span>/<span class="w"> </span>evidence.img<span class="w"> </span>&gt;<span class="w"> </span>bodyfile.txt
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>-r</code> recurses into subdirectories; <code>-m /</code> outputs in "bodyfile" format
   (prefixed with the mount point <code>/</code>) - the exact input format
   <a href="#7-timeline-analysis">log2timeline/plaso</a> expects, which is why this command and the
@@ -2258,7 +2280,9 @@ assumes a lab/CTF/authorized-IR context.</p>
   is gone but whose inode and data blocks haven't been overwritten yet.</li>
 <li><strong>Use case:</strong> Recovering a specific deleted file once <code>fls</code> has shown you its inode number
   in the listing.</li>
-<li><strong>Example:</strong> <code>icat evidence.img 12345 &gt; recovered_file.bin</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>icat<span class="w"> </span>evidence.img<span class="w"> </span><span class="m">12345</span><span class="w"> </span>&gt;<span class="w"> </span>recovered_file.bin
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>12345</code> is the inode number from the <code>fls</code> output. The recovered file may be
   partial or corrupted if some of its data blocks have already been reused by the
   filesystem - this is expected, and the file should still be hashed and documented like any
@@ -2303,7 +2327,10 @@ assumes a lab/CTF/authorized-IR context.</p>
 <li><strong>Use case:</strong> The standard tool for building a super-timeline without manually
   writing parsers for each artifact type; its output feeds into <code>psort.py</code> to filter, sort,
   and export the final timeline (e.g. to CSV) for review.</li>
-<li><strong>Example:</strong> <code>log2timeline.py timeline.plaso evidence.img</code> then <code>psort.py -o l2tcsv -w timeline.csv timeline.plaso</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>log2timeline.py<span class="w"> </span>timeline.plaso<span class="w"> </span>evidence.img
+psort.py<span class="w"> </span>-o<span class="w"> </span>l2tcsv<span class="w"> </span>-w<span class="w"> </span>timeline.csv<span class="w"> </span>timeline.plaso
+</code></pre></div></li>
 <li><strong>Explain:</strong> The first command scans the image and writes every parsed event into a
   <code>.plaso</code> storage file (this step can take a long time on a large image); the second
   (<code>psort.py</code>) reads that storage file and exports it to a human-reviewable CSV, sorted
@@ -2316,7 +2343,9 @@ assumes a lab/CTF/authorized-IR context.</p>
 <li><strong>Use case:</strong> When a full plaso run is overkill - for example, you already have a rough
   idea of when the incident started (from a log entry or alert time) and just want a quick
   list of what changed on disk since then.</li>
-<li><strong>Example:</strong> <code>touch -t 202612200900 /tmp/reference &amp;&amp; sudo find / -newer /tmp/reference -type f 2&gt;/dev/null</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>touch<span class="w"> </span>-t<span class="w"> </span><span class="m">202612200900</span><span class="w"> </span>/tmp/reference<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>find<span class="w"> </span>/<span class="w"> </span>-newer<span class="w"> </span>/tmp/reference<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span><span class="m">2</span>&gt;/dev/null
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>touch -t</code> creates a reference file stamped with the time you care about
   (here, 2026-12-20 09:00); <code>find -newer</code> then lists every file modified after that
   reference's timestamp. Fast and dependency-free, but far less complete than a proper
@@ -2393,7 +2422,9 @@ assumes a lab/CTF/authorized-IR context.</p>
 <li><strong>Use case:</strong> The standard way to pull Run keys, Shimcache, recently-used file lists, USB
   device history, and dozens of other artifacts out of <code>SYSTEM</code>/<code>SOFTWARE</code>/<code>NTUSER.DAT</code>
   hives extracted from an image, without hand-parsing registry binary structures.</li>
-<li><strong>Example:</strong> <code>rip.pl -r SYSTEM -p shimcache</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>rip.pl<span class="w"> </span>-r<span class="w"> </span>SYSTEM<span class="w"> </span>-p<span class="w"> </span>shimcache
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>-r</code> points at the extracted hive file; <code>-p</code> selects which plugin (artifact
   type) to extract. Run multiple plugins against the same hive to pull different artifact
   categories from one file.</li>
@@ -2427,7 +2458,9 @@ specifically for forensic reconstruction after the fact.</p>
   a reboot is recoverable at all - critical to check early, since it changes whether
   <code>journalctl</code> history survives the containment/reboot decision discussed in the blue-team
   incident-response sections.</li>
-<li><strong>Example:</strong> <code>journalctl --list-boots</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>journalctl<span class="w"> </span>--list-boots
+</code></pre></div></li>
 <li><strong>Explain:</strong> Lists every boot session the journal has records for, each with its boot ID
   and the time range covered. If only the current boot appears, the journal is likely
   volatile-only (or was only recently made persistent); multiple prior boots listed confirms
@@ -2442,7 +2475,9 @@ specifically for forensic reconstruction after the fact.</p>
   wrong): a process deletes its own log or payload file to hide it, while continuing to
   write to or read from the now-unlinked file - the data is still fully recoverable while
   that process stays running.</li>
-<li><strong>Example:</strong> <code>sudo lsof +L1</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>lsof<span class="w"> </span>+L1
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>+L1</code> lists open files with a link count of 1 or less that have been
   unlinked (deleted) while still held open - exactly the "deleted but still open" case. This
   overlaps with the odd-process-location check in
@@ -2454,7 +2489,9 @@ specifically for forensic reconstruction after the fact.</p>
 <li><strong>What it does:</strong> Once <code>lsof +L1</code> identifies the PID and file descriptor number holding a
   deleted file open, the live data can be copied straight out of <code>/proc</code> before the process
   exits (which releases the data for real).</li>
-<li><strong>Example:</strong> <code>sudo cp /proc/1234/fd/7 recovered_log.txt</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>cp<span class="w"> </span>/proc/1234/fd/7<span class="w"> </span>recovered_log.txt
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>1234</code> is the PID from the <code>lsof</code> output, <code>7</code> is the file descriptor number
   shown in the same output. Copy it off immediately - if that process exits or closes the
   descriptor, the data is gone for good, since nothing else was holding it.</li>

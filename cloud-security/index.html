@@ -2050,41 +2050,54 @@ cloud account behind it; check the program's scope rules first.</p>
 <ul>
 <li><strong>What it does:</strong> Sets up the AWS CLI with an access key, secret key, default region, and output format.</li>
 <li><strong>Use case:</strong> First step before running any AWS command - the CLI needs credentials to call the API.</li>
-<li><strong>Example:</strong> <code>aws configure</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>aws<span class="w"> </span>configure
+</code></pre></div></li>
 <li><strong>Explain:</strong> Prompts for <code>AWS Access Key ID</code>, <code>AWS Secret Access Key</code>, <code>Default region name</code>, and <code>Default output format</code>. Credentials are stored in <code>~/.aws/credentials</code>; never commit this file or paste its contents into a report.</li>
 </ul>
 <h3 id="aws-sts-get-caller-identity"><code>aws sts get-caller-identity</code><a class="headerlink" href="#aws-sts-get-caller-identity" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Confirms who you are authenticated as and which account you are operating in.</li>
 <li><strong>Use case:</strong> Always run this first after configuring credentials - it's the cloud equivalent of <code>whoami</code>.</li>
-<li><strong>Example:</strong> <code>aws sts get-caller-identity</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>aws<span class="w"> </span>sts<span class="w"> </span>get-caller-identity
+</code></pre></div></li>
 <li><strong>Explain:</strong> Returns the <code>UserId</code>, <code>Account</code> (12-digit AWS account ID), and <code>Arn</code> (full identity path). Confirm the <code>Account</code> matches the engagement scope before running anything else.</li>
 </ul>
 <h3 id="aws-iam-list-users"><code>aws iam list-users</code><a class="headerlink" href="#aws-iam-list-users" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Lists IAM users in the account.</li>
 <li><strong>Use case:</strong> Permission and identity enumeration - mapping who exists before checking what they can do.</li>
-<li><strong>Example:</strong> <code>aws iam list-users --output table</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>aws<span class="w"> </span>iam<span class="w"> </span>list-users<span class="w"> </span>--output<span class="w"> </span>table
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>--output table</code> formats the result for readability. Requires <code>iam:ListUsers</code> permission; a denied call here is itself informative about your current access level.</li>
 </ul>
 <h3 id="aws-iam-list-attached-user-policies"><code>aws iam list-attached-user-policies</code><a class="headerlink" href="#aws-iam-list-attached-user-policies" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Lists the managed IAM policies attached to a specific user.</li>
 <li><strong>Use case:</strong> Checking what permissions a user (including your own credentials) actually have.</li>
-<li><strong>Example:</strong> <code>aws iam list-attached-user-policies --user-name alice</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>aws<span class="w"> </span>iam<span class="w"> </span>list-attached-user-policies<span class="w"> </span>--user-name<span class="w"> </span>alice
+</code></pre></div></li>
 <li><strong>Explain:</strong> Only shows managed (attached) policies - inline policies need <code>aws iam list-user-policies</code> separately. Combine both to get the full picture for one user.</li>
 </ul>
 <h3 id="aws-s3-ls"><code>aws s3 ls</code><a class="headerlink" href="#aws-s3-ls" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Lists all S3 buckets in the account (or objects inside one, when given a bucket path).</li>
 <li><strong>Use case:</strong> Bucket enumeration - the starting point for any S3 misconfiguration check.</li>
-<li><strong>Example:</strong> <code>aws s3 ls</code> and <code>aws s3 ls s3://example-bucket</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>aws<span class="w"> </span>s3<span class="w"> </span>ls
+aws<span class="w"> </span>s3<span class="w"> </span>ls<span class="w"> </span>s3://example-bucket
+</code></pre></div></li>
 <li><strong>Explain:</strong> The first form lists bucket names account-wide; the second lists the objects/prefixes inside a named bucket. Requires <code>s3:ListAllMyBuckets</code> and <code>s3:ListBucket</code> respectively.</li>
 </ul>
 <h3 id="checking-a-buckets-public-access-block-config">Checking a bucket's public access block config<a class="headerlink" href="#checking-a-buckets-public-access-block-config" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Shows whether S3's account-level or bucket-level "Block Public Access" settings are protecting a bucket from accidental public exposure.</li>
-<li><strong>Example:</strong> <code>aws s3api get-public-access-block --bucket example-bucket</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>aws<span class="w"> </span>s3api<span class="w"> </span>get-public-access-block<span class="w"> </span>--bucket<span class="w"> </span>example-bucket
+</code></pre></div></li>
 <li><strong>Explain:</strong> Four settings are returned (<code>BlockPublicAcls</code>, <code>IgnorePublicAcls</code>, <code>BlockPublicPolicy</code>, <code>RestrictPublicBuckets</code>); all <code>true</code> is the safe default. A bucket with none of these set, or with them explicitly disabled, is worth checking for actual public access next (Section 2).</li>
 </ul>
 <hr />
@@ -2093,28 +2106,36 @@ cloud account behind it; check the program's scope rules first.</p>
 <ul>
 <li><strong>What it does:</strong> <code>get-bucket-acl</code> shows the bucket's access control list; <code>get-public-access-block</code> (Section 1) shows whether public-access protections are active.</li>
 <li><strong>Use case:</strong> The single most common cloud finding - a bucket readable or writable by anyone on the internet, often holding backups, logs, or source code.</li>
-<li><strong>Example:</strong> <code>aws s3api get-bucket-acl --bucket example-bucket</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>aws<span class="w"> </span>s3api<span class="w"> </span>get-bucket-acl<span class="w"> </span>--bucket<span class="w"> </span>example-bucket
+</code></pre></div></li>
 <li><strong>Explain:</strong> Look for a grantee URI of <code>http://acs.amazonaws.com/groups/global/AllUsers</code> (anyone, unauthenticated) or <code>.../AuthenticatedUsers</code> (any AWS account, not just this one) with <code>READ</code> or <code>WRITE</code> permission - either is a reportable misconfiguration.</li>
 </ul>
 <h3 id="overly-permissive-iam-policies">Overly permissive IAM policies<a class="headerlink" href="#overly-permissive-iam-policies" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Reviews a policy document for wildcard grants.</li>
 <li><strong>Use case:</strong> A policy with <code>"Action": "*"</code> and <code>"Resource": "*"</code> grants full control over the entire account - a critical finding if attached to a user, role, or service that doesn't need it.</li>
-<li><strong>Example:</strong> <code>aws iam get-policy-version --policy-arn arn:aws:iam::123456789012:policy/ExamplePolicy --version-id v1</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>aws<span class="w"> </span>iam<span class="w"> </span>get-policy-version<span class="w"> </span>--policy-arn<span class="w"> </span>arn:aws:iam::123456789012:policy/ExamplePolicy<span class="w"> </span>--version-id<span class="w"> </span>v1
+</code></pre></div></li>
 <li><strong>Explain:</strong> Inspect the returned JSON's <code>Statement</code> blocks for <code>"Effect": "Allow"</code> paired with <code>"Action": "*"</code> and <code>"Resource": "*"</code> - this is the AWS equivalent of root access with no restrictions.</li>
 </ul>
 <h3 id="unused-or-old-access-keys">Unused or old access keys<a class="headerlink" href="#unused-or-old-access-keys" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Lists access keys for a user along with their creation date and last-used status.</li>
 <li><strong>Use case:</strong> Long-lived, unrotated access keys are a persistent credential-exposure risk - the longer a key exists, the more places it may have leaked.</li>
-<li><strong>Example:</strong> <code>aws iam list-access-keys --user-name alice</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>aws<span class="w"> </span>iam<span class="w"> </span>list-access-keys<span class="w"> </span>--user-name<span class="w"> </span>alice
+</code></pre></div></li>
 <li><strong>Explain:</strong> Cross-reference the <code>CreateDate</code> against your rotation policy (commonly 90 days), and pair with <code>aws iam get-access-key-last-used --access-key-id &lt;id&gt;</code> to flag keys that are old <em>and</em> still active but rarely used - often forgotten service credentials.</li>
 </ul>
 <h3 id="security-groups-open-to-00000-on-sensitive-ports">Security groups open to 0.0.0.0/0 on sensitive ports<a class="headerlink" href="#security-groups-open-to-00000-on-sensitive-ports" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Lists EC2 security group rules.</li>
 <li><strong>Use case:</strong> Finding firewall rules that expose administrative or database ports to the entire internet.</li>
-<li><strong>Example:</strong> <code>aws ec2 describe-security-groups --query "SecurityGroups[].IpPermissions[?contains(IpRanges[].CidrIp, '0.0.0.0/0')]"</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>aws<span class="w"> </span>ec2<span class="w"> </span>describe-security-groups<span class="w"> </span>--query<span class="w"> </span><span class="s2">"SecurityGroups[].IpPermissions[?contains(IpRanges[].CidrIp, '0.0.0.0/0')]"</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>0.0.0.0/0</code> means "any IPv4 address." Flag this combined with sensitive ports: <code>22</code> (SSH), <code>3389</code> (RDP), <code>3306</code>/<code>5432</code> (databases), or <code>0-65535</code> (all ports) - any of these open to the world is a high-severity finding.</li>
 </ul>
 <hr />
@@ -2123,42 +2144,54 @@ cloud account behind it; check the program's scope rules first.</p>
 <ul>
 <li><strong>What it does:</strong> Authenticates the Azure CLI, opening a browser for interactive sign-in.</li>
 <li><strong>Use case:</strong> First step before running any Azure command.</li>
-<li><strong>Example:</strong> <code>az login</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>az<span class="w"> </span>login
+</code></pre></div></li>
 <li><strong>Explain:</strong> For automation or headless environments, use <code>az login --service-principal -u &lt;app-id&gt; -p &lt;password-or-cert&gt; --tenant &lt;tenant-id&gt;</code> instead.</li>
 </ul>
 <h3 id="az-account-show"><code>az account show</code><a class="headerlink" href="#az-account-show" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Shows the currently active subscription.</li>
 <li><strong>Use case:</strong> Confirming which subscription you're operating in before running anything - the Azure equivalent of <code>aws sts get-caller-identity</code>.</li>
-<li><strong>Example:</strong> <code>az account show</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>az<span class="w"> </span>account<span class="w"> </span>show
+</code></pre></div></li>
 <li><strong>Explain:</strong> Returns <code>id</code> (subscription ID), <code>name</code>, <code>tenantId</code>, and the signed-in <code>user</code>. If you have access to multiple subscriptions, switch with <code>az account set --subscription &lt;id&gt;</code>.</li>
 </ul>
 <h3 id="az-ad-signed-in-user-show"><code>az ad signed-in-user show</code><a class="headerlink" href="#az-ad-signed-in-user-show" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Shows details of the currently authenticated Azure AD (Entra ID) user.</li>
 <li><strong>Use case:</strong> Confirming your own identity and object ID for permission checks.</li>
-<li><strong>Example:</strong> <code>az ad signed-in-user show</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>az<span class="w"> </span>ad<span class="w"> </span>signed-in-user<span class="w"> </span>show
+</code></pre></div></li>
 <li><strong>Explain:</strong> Returns the user's <code>displayName</code>, <code>userPrincipalName</code>, and <code>id</code> (object ID) - useful as input to <code>az role assignment list --assignee &lt;id&gt;</code> below.</li>
 </ul>
 <h3 id="az-vm-list"><code>az vm list</code><a class="headerlink" href="#az-vm-list" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Lists virtual machines in the current subscription.</li>
 <li><strong>Use case:</strong> Asset enumeration - inventorying compute resources in scope.</li>
-<li><strong>Example:</strong> <code>az vm list --output table</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>az<span class="w"> </span>vm<span class="w"> </span>list<span class="w"> </span>--output<span class="w"> </span>table
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>--output table</code> gives a readable summary; drop it for full JSON including network config, OS disk, and tags.</li>
 </ul>
 <h3 id="az-storage-account-list"><code>az storage account list</code><a class="headerlink" href="#az-storage-account-list" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Lists storage accounts (Azure's equivalent of S3) in the current subscription.</li>
 <li><strong>Use case:</strong> Starting point for storage enumeration, mirroring <code>aws s3 ls</code>.</li>
-<li><strong>Example:</strong> <code>az storage account list --output table</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>az<span class="w"> </span>storage<span class="w"> </span>account<span class="w"> </span>list<span class="w"> </span>--output<span class="w"> </span>table
+</code></pre></div></li>
 <li><strong>Explain:</strong> Each storage account can contain blob containers, file shares, queues, and tables - follow up with Section 4 to check container-level permissions.</li>
 </ul>
 <h3 id="az-role-assignment-list"><code>az role assignment list</code><a class="headerlink" href="#az-role-assignment-list" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Lists RBAC role assignments, scoped to a user, group, or resource.</li>
 <li><strong>Use case:</strong> Checking your own effective permissions, or auditing who has what access on a resource.</li>
-<li><strong>Example:</strong> <code>az role assignment list --assignee &lt;object-id&gt; --all --output table</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>az<span class="w"> </span>role<span class="w"> </span>assignment<span class="w"> </span>list<span class="w"> </span>--assignee<span class="w"> </span>&lt;object-id&gt;<span class="w"> </span>--all<span class="w"> </span>--output<span class="w"> </span>table
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>--all</code> includes assignments inherited from management group or subscription scope, not just the current resource group. Look at the <code>roleDefinitionName</code> column for <code>Owner</code> or <code>Contributor</code> at a broad scope.</li>
 </ul>
 <hr />
@@ -2167,21 +2200,27 @@ cloud account behind it; check the program's scope rules first.</p>
 <ul>
 <li><strong>What it does:</strong> Shows the public access level configured on a blob container.</li>
 <li><strong>Use case:</strong> The Azure equivalent of a public S3 bucket check.</li>
-<li><strong>Example:</strong> <code>az storage container show-permission --name example-container --account-name examplestorage --auth-mode login</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>az<span class="w"> </span>storage<span class="w"> </span>container<span class="w"> </span>show-permission<span class="w"> </span>--name<span class="w"> </span>example-container<span class="w"> </span>--account-name<span class="w"> </span>examplestorage<span class="w"> </span>--auth-mode<span class="w"> </span>login
+</code></pre></div></li>
 <li><strong>Explain:</strong> The returned <code>publicAccess</code> field will be <code>off</code> (private, the safe default), <code>blob</code> (anonymous read of blobs, but not container listing), or <code>container</code> (anonymous read and listing of everything) - either non-<code>off</code> value needs justification.</li>
 </ul>
 <h3 id="overly-broad-rbac-role-assignments">Overly broad RBAC role assignments<a class="headerlink" href="#overly-broad-rbac-role-assignments" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Reviews role assignments for scope and privilege level.</li>
 <li><strong>Use case:</strong> <code>Owner</code> or <code>Contributor</code> granted at the subscription level (instead of a single resource group) means that identity can affect every resource in the subscription.</li>
-<li><strong>Example:</strong> <code>az role assignment list --all --query "[?roleDefinitionName=='Owner' || roleDefinitionName=='Contributor']" --output table</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>az<span class="w"> </span>role<span class="w"> </span>assignment<span class="w"> </span>list<span class="w"> </span>--all<span class="w"> </span>--query<span class="w"> </span><span class="s2">"[?roleDefinitionName=='Owner' || roleDefinitionName=='Contributor']"</span><span class="w"> </span>--output<span class="w"> </span>table
+</code></pre></div></li>
 <li><strong>Explain:</strong> Check the <code>scope</code> field on each result - <code>/subscriptions/&lt;id&gt;</code> is subscription-wide; <code>/subscriptions/&lt;id&gt;/resourceGroups/&lt;name&gt;</code> is scoped to one resource group. Broad scope plus a high-privilege role on a non-admin identity is a standard finding.</li>
 </ul>
 <h3 id="nsgs-open-to-the-internet">NSGs open to the internet<a class="headerlink" href="#nsgs-open-to-the-internet" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Lists Network Security Group rules.</li>
 <li><strong>Use case:</strong> The Azure equivalent of the AWS security-group check - finding firewall rules that expose sensitive ports to any source.</li>
-<li><strong>Example:</strong> <code>az network nsg list --query "[].securityRules[?access=='Allow' &amp;&amp; sourceAddressPrefix=='*']" --output table</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>az<span class="w"> </span>network<span class="w"> </span>nsg<span class="w"> </span>list<span class="w"> </span>--query<span class="w"> </span><span class="s2">"[].securityRules[?access=='Allow' &amp;&amp; sourceAddressPrefix=='*']"</span><span class="w"> </span>--output<span class="w"> </span>table
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>sourceAddressPrefix: '*'</code> (or <code>Internet</code>) combined with <code>Allow</code> on a sensitive destination port (<code>22</code>, <code>3389</code>, <code>1433</code> for SQL Server, etc.) is the same class of finding as an AWS security group open to <code>0.0.0.0/0</code>.</li>
 </ul>
 <hr />
@@ -2190,35 +2229,46 @@ cloud account behind it; check the program's scope rules first.</p>
 <ul>
 <li><strong>What it does:</strong> Authenticates the gcloud CLI via a browser sign-in flow.</li>
 <li><strong>Use case:</strong> First step before running any gcloud or gsutil command.</li>
-<li><strong>Example:</strong> <code>gcloud auth login</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>gcloud<span class="w"> </span>auth<span class="w"> </span>login
+</code></pre></div></li>
 <li><strong>Explain:</strong> For service accounts and automation, use <code>gcloud auth activate-service-account --key-file=key.json</code> instead - never commit that key file.</li>
 </ul>
 <h3 id="gcloud-config-list"><code>gcloud config list</code><a class="headerlink" href="#gcloud-config-list" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Shows the current gcloud CLI configuration - active account, project, and region/zone defaults.</li>
 <li><strong>Use case:</strong> Confirming which project and identity you're operating as before running anything else.</li>
-<li><strong>Example:</strong> <code>gcloud config list</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>gcloud<span class="w"> </span>config<span class="w"> </span>list
+</code></pre></div></li>
 <li><strong>Explain:</strong> The <code>core.account</code> and <code>core.project</code> values are what every subsequent command will default to unless overridden with <code>--project</code> or <code>--account</code> flags.</li>
 </ul>
 <h3 id="gcloud-projects-list"><code>gcloud projects list</code><a class="headerlink" href="#gcloud-projects-list" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Lists GCP projects the current identity can see.</li>
 <li><strong>Use case:</strong> Asset/scope enumeration - confirming which projects exist and are in scope.</li>
-<li><strong>Example:</strong> <code>gcloud projects list</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>gcloud<span class="w"> </span>projects<span class="w"> </span>list
+</code></pre></div></li>
 <li><strong>Explain:</strong> Only returns projects your identity has at least <code>resourcemanager.projects.get</code> on - a short list doesn't necessarily mean the organization only has a few projects, just that you can only see a few.</li>
 </ul>
 <h3 id="gcloud-iam-service-accounts-list"><code>gcloud iam service-accounts list</code><a class="headerlink" href="#gcloud-iam-service-accounts-list" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Lists service accounts in the current project.</li>
 <li><strong>Use case:</strong> Service accounts are GCP's non-human identities, often over-permissioned since they're created once and rarely reviewed.</li>
-<li><strong>Example:</strong> <code>gcloud iam service-accounts list</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>gcloud<span class="w"> </span>iam<span class="w"> </span>service-accounts<span class="w"> </span>list
+</code></pre></div></li>
 <li><strong>Explain:</strong> Follow up on any account of interest with <code>gcloud projects get-iam-policy &lt;project-id&gt; --flatten="bindings[].members" --filter="bindings.members:serviceAccount:&lt;email&gt;"</code> to see exactly what roles it holds.</li>
 </ul>
 <h3 id="gsutil-ls-bucket-enumeration"><code>gsutil ls</code> (bucket enumeration)<a class="headerlink" href="#gsutil-ls-bucket-enumeration" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Lists GCS (Google Cloud Storage) buckets, or objects inside one.</li>
 <li><strong>Use case:</strong> The GCP equivalent of <code>aws s3 ls</code> - starting point for storage enumeration.</li>
-<li><strong>Example:</strong> <code>gsutil ls</code> and <code>gsutil ls gs://example-bucket</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>gsutil<span class="w"> </span>ls
+gsutil<span class="w"> </span>ls<span class="w"> </span>gs://example-bucket
+</code></pre></div></li>
 <li><strong>Explain:</strong> The first form lists all buckets visible to your identity project-wide; the second lists contents of a named bucket.</li>
 </ul>
 <hr />
@@ -2227,21 +2277,27 @@ cloud account behind it; check the program's scope rules first.</p>
 <ul>
 <li><strong>What it does:</strong> Shows the IAM policy bindings on a specific bucket.</li>
 <li><strong>Use case:</strong> The GCP equivalent of checking an S3 bucket ACL or an Azure container's public access level.</li>
-<li><strong>Example:</strong> <code>gsutil iam get gs://example-bucket</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>gsutil<span class="w"> </span>iam<span class="w"> </span>get<span class="w"> </span>gs://example-bucket
+</code></pre></div></li>
 <li><strong>Explain:</strong> Look for a binding where <code>members</code> includes <code>allUsers</code> (anyone on the internet, unauthenticated) or <code>allAuthenticatedUsers</code> (any Google account) with a role like <code>roles/storage.objectViewer</code> or broader - either is a reportable misconfiguration.</li>
 </ul>
 <h3 id="overly-permissive-service-account-roles">Overly permissive service account roles<a class="headerlink" href="#overly-permissive-service-account-roles" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Reviews the IAM roles bound to a service account at the project level.</li>
 <li><strong>Use case:</strong> A service account with <code>roles/owner</code> or <code>roles/editor</code> at the project scope can affect or read nearly everything in that project - a common and serious over-provisioning finding.</li>
-<li><strong>Example:</strong> <code>gcloud projects get-iam-policy &lt;project-id&gt; --flatten="bindings[].members" --filter="bindings.role:roles/owner OR bindings.role:roles/editor"</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>gcloud<span class="w"> </span>projects<span class="w"> </span>get-iam-policy<span class="w"> </span>&lt;project-id&gt;<span class="w"> </span>--flatten<span class="o">=</span><span class="s2">"bindings[].members"</span><span class="w"> </span>--filter<span class="o">=</span><span class="s2">"bindings.role:roles/owner OR bindings.role:roles/editor"</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Compare the bound role against what the service account's actual workload needs - most service accounts only need a handful of narrowly-scoped permissions, not <code>owner</code>/<code>editor</code>.</li>
 </ul>
 <h3 id="firewall-rules-allowing-00000">Firewall rules allowing 0.0.0.0/0<a class="headerlink" href="#firewall-rules-allowing-00000" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Lists VPC firewall rules.</li>
 <li><strong>Use case:</strong> The GCP equivalent of the AWS/Azure open-firewall checks.</li>
-<li><strong>Example:</strong> <code>gcloud compute firewall-rules list --filter="sourceRanges:0.0.0.0/0" --format="table(name,sourceRanges.list(),allowed[].map().firewall_rule().list())"</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>gcloud<span class="w"> </span>compute<span class="w"> </span>firewall-rules<span class="w"> </span>list<span class="w"> </span>--filter<span class="o">=</span><span class="s2">"sourceRanges:0.0.0.0/0"</span><span class="w"> </span>--format<span class="o">=</span><span class="s2">"table(name,sourceRanges.list(),allowed[].map().firewall_rule().list())"</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Any rule with <code>sourceRanges</code> of <code>0.0.0.0/0</code> and an <code>allowed</code> port of <code>22</code>, <code>3389</code>, or a database port is a high-severity finding, same reasoning as the AWS and Azure equivalents above.</li>
 </ul>
 <hr />
@@ -2250,14 +2306,18 @@ cloud account behind it; check the program's scope rules first.</p>
 <ul>
 <li><strong>What it does:</strong> A multi-cloud (AWS, Azure, GCP, Alibaba Cloud, Oracle Cloud) auditing tool that uses each provider's own API to pull configuration data and generates a browsable HTML report flagging misconfigurations.</li>
 <li><strong>Use case:</strong> Used in authorized assessments to get broad configuration coverage quickly across an entire account, rather than checking each service by hand.</li>
-<li><strong>Example (LAB / AUTHORIZED-ONLY):</strong> <code>scout aws --profile example-profile</code></li>
+<li><strong>Example (LAB / AUTHORIZED-ONLY):</strong>
+  <div class="highlight"><pre><span></span><code>scout<span class="w"> </span>aws<span class="w"> </span>--profile<span class="w"> </span>example-profile
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>--profile</code> selects which configured AWS CLI profile to audit. Run only against accounts you are explicitly authorized to assess - it calls read-only API actions across dozens of services, which can itself trigger monitoring alerts the account owner should be expecting.</li>
 </ul>
 <h3 id="prowler">Prowler<a class="headerlink" href="#prowler" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> An AWS-focused (with growing Azure/GCP support) command-line security assessment tool that runs hundreds of checks mapped to standards like CIS Benchmarks, and outputs pass/fail results per check.</li>
 <li><strong>Use case:</strong> Used in authorized assessments for compliance-oriented audits - it's often the tool organizations run against their own accounts, and that pentesters run to validate the same baseline.</li>
-<li><strong>Example (LAB / AUTHORIZED-ONLY):</strong> <code>prowler aws --profile example-profile</code></li>
+<li><strong>Example (LAB / AUTHORIZED-ONLY):</strong>
+  <div class="highlight"><pre><span></span><code>prowler<span class="w"> </span>aws<span class="w"> </span>--profile<span class="w"> </span>example-profile
+</code></pre></div></li>
 <li><strong>Explain:</strong> Produces a detailed, check-by-check report (CSV, JSON, or HTML). Like ScoutSuite, this makes many read-only API calls across the account - confirm authorization and scope before running it, and expect it to be visible in the account's own audit logging (Section 9).</li>
 </ul>
 <h3 id="why-automated-scanning-doesnt-replace-manual-verification">Why automated scanning doesn't replace manual verification<a class="headerlink" href="#why-automated-scanning-doesnt-replace-manual-verification" title="Permanent link">&para;</a></h3>
@@ -2290,21 +2350,27 @@ cloud account behind it; check the program's scope rules first.</p>
 <ul>
 <li><strong>What it does:</strong> Records every API call made in an AWS account - who made it, from where, when, and what the result was - functioning as the cloud equivalent of Windows Event Logs.</li>
 <li><strong>Use case:</strong> The first place to look during a cloud incident or audit: every <code>s3:GetObject</code>, <code>iam:CreatePolicy</code>, or console login leaves a CloudTrail event.</li>
-<li><strong>Example:</strong> <code>aws cloudtrail lookup-events --lookup-attributes AttributeKey=EventName,AttributeValue=ConsoleLogin --max-results 20</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>aws<span class="w"> </span>cloudtrail<span class="w"> </span>lookup-events<span class="w"> </span>--lookup-attributes<span class="w"> </span><span class="nv">AttributeKey</span><span class="o">=</span>EventName,AttributeValue<span class="o">=</span>ConsoleLogin<span class="w"> </span>--max-results<span class="w"> </span><span class="m">20</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>lookup-events</code> queries the last 90 days by default without needing a configured trail; for longer retention and more reliable querying, trails are normally also delivered to an S3 bucket and queried via Athena.</li>
 </ul>
 <h3 id="activity-log-azure">Activity Log (Azure)<a class="headerlink" href="#activity-log-azure" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Records subscription-level control-plane operations - resource creation, deletion, and role assignment changes - the Azure equivalent of CloudTrail.</li>
 <li><strong>Use case:</strong> Reviewing who changed what in a subscription, especially around an incident window.</li>
-<li><strong>Example:</strong> <code>az monitor activity-log list --start-time 2026-12-20T00:00:00Z --query "[?level=='Critical' || level=='Error']" --output table</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>az<span class="w"> </span>monitor<span class="w"> </span>activity-log<span class="w"> </span>list<span class="w"> </span>--start-time<span class="w"> </span><span class="m">2026</span>-12-20T00:00:00Z<span class="w"> </span>--query<span class="w"> </span><span class="s2">"[?level=='Critical' || level=='Error']"</span><span class="w"> </span>--output<span class="w"> </span>table
+</code></pre></div></li>
 <li><strong>Explain:</strong> Azure Activity Log covers control-plane (management) operations only - data-plane operations (like reading a blob's contents) need separate diagnostic logging enabled on that specific resource.</li>
 </ul>
 <h3 id="cloud-audit-logs-gcp">Cloud Audit Logs (GCP)<a class="headerlink" href="#cloud-audit-logs-gcp" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Records administrative actions (Admin Activity logs, always on) and, where enabled, data access (Data Access logs) across GCP services - the GCP equivalent of CloudTrail and Activity Log.</li>
 <li><strong>Use case:</strong> Reviewing IAM policy changes, resource creation/deletion, and (if enabled) who read what data.</li>
-<li><strong>Example:</strong> <code>gcloud logging read "logName:activity" --limit 20 --format json</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>gcloud<span class="w"> </span>logging<span class="w"> </span><span class="nb">read</span><span class="w"> </span><span class="s2">"logName:activity"</span><span class="w"> </span>--limit<span class="w"> </span><span class="m">20</span><span class="w"> </span>--format<span class="w"> </span>json
+</code></pre></div></li>
 <li><strong>Explain:</strong> Admin Activity logs are free and always on; Data Access logs for services like Cloud Storage and BigQuery must be explicitly enabled per-service and incur extra cost, so confirm during an assessment whether they're actually turned on before assuming a trail exists.</li>
 </ul>
 <h3 id="why-reviewing-iam-policy-changes-and-failed-api-calls-matters">Why reviewing IAM policy changes and failed API calls matters<a class="headerlink" href="#why-reviewing-iam-policy-changes-and-failed-api-calls-matters" title="Permanent link">&para;</a></h3>

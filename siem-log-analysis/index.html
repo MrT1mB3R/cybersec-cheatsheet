@@ -1859,7 +1859,9 @@ and is not covered here beyond brief pointers in Section 9.</p>
 <li><strong>What it does:</strong> Filters events down to a specific index, sourcetype, and field value.</li>
 <li><strong>Use case:</strong> The starting point of almost every Splunk search — narrow to the data source you
   care about before doing anything else.</li>
-<li><strong>Example:</strong> <code>index=main sourcetype=windows EventCode=4625</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nv">index</span><span class="o">=</span>main<span class="w"> </span><span class="nv">sourcetype</span><span class="o">=</span>windows<span class="w"> </span><span class="nv">EventCode</span><span class="o">=</span><span class="m">4625</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>index=main</code> searches the <code>main</code> index (Splunk's data is partitioned into indexes,
   often by log source or retention policy). <code>sourcetype=windows</code> narrows to events tagged as Windows
   logs. <code>EventCode=4625</code> matches the failed-logon event ID from
@@ -1870,7 +1872,9 @@ and is not covered here beyond brief pointers in Section 9.</p>
 <ul>
 <li><strong>What it does:</strong> Aggregates matched events into summary statistics.</li>
 <li><strong>Use case:</strong> Turning thousands of raw event lines into a short, readable count.</li>
-<li><strong>Example:</strong> <code>index=main sourcetype=windows EventCode=4625 | stats count by src_ip</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nv">index</span><span class="o">=</span>main<span class="w"> </span><span class="nv">sourcetype</span><span class="o">=</span>windows<span class="w"> </span><span class="nv">EventCode</span><span class="o">=</span><span class="m">4625</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>stats<span class="w"> </span>count<span class="w"> </span>by<span class="w"> </span>src_ip
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>|</code> pipes the search results into the next command, the same way a Unix pipe chains
   commands. <code>stats count by src_ip</code> counts how many matching events came from each source IP,
   producing one row per IP with its count.</li>
@@ -1881,7 +1885,9 @@ and is not covered here beyond brief pointers in Section 9.</p>
   results.</li>
 <li><strong>Use case:</strong> Cleaning up a stats result into a presentable list, e.g. for a report or a
   dashboard panel.</li>
-<li><strong>Example:</strong> <code>index=main sourcetype=windows EventCode=4625 | stats count by src_ip | table src_ip count | sort -count | head 10</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nv">index</span><span class="o">=</span>main<span class="w"> </span><span class="nv">sourcetype</span><span class="o">=</span>windows<span class="w"> </span><span class="nv">EventCode</span><span class="o">=</span><span class="m">4625</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>stats<span class="w"> </span>count<span class="w"> </span>by<span class="w"> </span>src_ip<span class="w"> </span><span class="p">|</span><span class="w"> </span>table<span class="w"> </span>src_ip<span class="w"> </span>count<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-count<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span><span class="m">10</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>table src_ip count</code> keeps only those two columns in that order. <code>sort -count</code> sorts
   descending by count (the <code>-</code> means descending; omit it for ascending). <code>head 10</code> keeps the top 10
   rows — together this is the realistic "top 10 source IPs for failed logons" query.</li>
@@ -1895,7 +1901,9 @@ and is not covered here beyond brief pointers in Section 9.</p>
 <li><strong>Use case:</strong> A single failed logon is normal — someone fat-fingered a password. Ten or more failed
   logons for the same account from the same source in a short window is a brute-force attempt, not a
   typo.</li>
-<li><strong>Example:</strong> <code>index=windows EventCode=4625 | stats count by user, src_ip | where count &gt; 10</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nv">index</span><span class="o">=</span>windows<span class="w"> </span><span class="nv">EventCode</span><span class="o">=</span><span class="m">4625</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>stats<span class="w"> </span>count<span class="w"> </span>by<span class="w"> </span>user,<span class="w"> </span>src_ip<span class="w"> </span><span class="p">|</span><span class="w"> </span>where<span class="w"> </span>count<span class="w"> </span>&gt;<span class="w"> </span><span class="m">10</span>
+</code></pre></div></li>
 <li><strong>Explain, piece by piece:</strong></li>
 <li><code>index=windows EventCode=4625</code> — pull failed-logon events, same as Section 2.</li>
 <li><code>stats count by user, src_ip</code> — group events by the <em>combination</em> of user and source IP (not
@@ -1922,7 +1930,9 @@ and is not covered here beyond brief pointers in Section 9.</p>
 <h3 id="kibana-query-language-kql">Kibana Query Language (KQL)<a class="headerlink" href="#kibana-query-language-kql" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Kibana's default, simpler query syntax for filtering documents by field value.</li>
-<li><strong>Example:</strong> <code>event.code: 4625 and user.name: "admin"</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>event.code:<span class="w"> </span><span class="m">4625</span><span class="w"> </span>and<span class="w"> </span>user.name:<span class="w"> </span><span class="s2">"admin"</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>field: value</code> matches a field to a value; <code>and</code>/<code>or</code>/<code>not</code> combine conditions.
   <code>event.code</code> and <code>user.name</code> follow the Elastic Common Schema (ECS) — the normalized field naming
   Elastic uses so a Windows event and a Linux auth event can share the same field names.</li>
@@ -1933,7 +1943,9 @@ and is not covered here beyond brief pointers in Section 9.</p>
 <li><strong>Use case:</strong> Still available as a toggle in Kibana's search bar, and still commonly seen in older
   dashboards, saved searches, and tutorials — worth recognizing even if you default to KQL for new
   work.</li>
-<li><strong>Example:</strong> <code>event.code:4625 AND user.name:"admin"</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>event.code:4625<span class="w"> </span>AND<span class="w"> </span>user.name:<span class="s2">"admin"</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Nearly identical to KQL for simple cases (note the capitalized <code>AND</code>), but Lucene
   syntax supports things like field-level boosting and fuzzy matching (<code>~</code>) that KQL does not, while
   KQL is generally easier to read and is what Elastic recommends for new searches.</li>
@@ -1956,7 +1968,9 @@ and is not covered here beyond brief pointers in Section 9.</p>
 <ul>
 <li><strong>What it does:</strong> Filters to failed-logon events as a starting point for the same detection logic
   built in Splunk above.</li>
-<li><strong>Example:</strong> <code>event.code: 4625</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>event.code:<span class="w"> </span><span class="m">4625</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> This alone is just a filter, not a detection — Elastic detections generally aren't
   built as a single ad hoc query the way SPL's <code>| stats ... | where</code> pipeline is. Instead, you'd point
   a <strong>detection rule</strong> (see below) at this same filter and configure its own threshold and time

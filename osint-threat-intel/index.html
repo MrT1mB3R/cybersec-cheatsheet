@@ -1751,7 +1751,9 @@ abusive use.</p>
   domain by querying a wide range of public sources in one pass.</li>
 <li><strong>Use case:</strong> First step of recon on a new engagement - quickly answer "what subdomains exist, and
   who works there?" without touching the target directly.</li>
-<li><strong>Example:</strong> <code>theHarvester -d target.com -b all</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>theHarvester<span class="w"> </span>-d<span class="w"> </span>target.com<span class="w"> </span>-b<span class="w"> </span>all
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>-d target.com</code> is the target domain. <code>-b</code> selects the data source(s) to query - <code>all</code>
   queries every supported source in one run. Common individual sources: <code>google</code> and <code>bing</code> (search
   engine scraping for mentions and indexed subdomains), <code>crtsh</code> (certificate transparency logs, see
@@ -1776,13 +1778,17 @@ abusive use.</p>
 <h3 id="shodan-init"><code>shodan init</code><a class="headerlink" href="#shodan-init" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Configures the Shodan CLI with your API key.</li>
-<li><strong>Example:</strong> <code>shodan init YOUR_API_KEY</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>shodan<span class="w"> </span>init<span class="w"> </span>YOUR_API_KEY
+</code></pre></div></li>
 <li><strong>Explain:</strong> Run once; the key is stored locally and used by every subsequent <code>shodan</code> command.</li>
 </ul>
 <h3 id="shodan-search"><code>shodan search</code><a class="headerlink" href="#shodan-search" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Runs a search query against Shodan's indexed host database from the command line.</li>
-<li><strong>Example:</strong> <code>shodan search "apache" country:US</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>shodan<span class="w"> </span>search<span class="w"> </span><span class="s2">"apache"</span><span class="w"> </span>country:US
+</code></pre></div></li>
 <li><strong>Explain:</strong> Free-text terms match banners/metadata; <code>country:US</code> is a search filter. Other common
   filters: <code>org:"Target Org"</code>, <code>port:3389</code>, <code>net:10.0.0.0/24</code> (if you have an ASN or netblock),
   <code>hostname:target.com</code>.</li>
@@ -1790,7 +1796,9 @@ abusive use.</p>
 <h3 id="shodan-host-ip"><code>shodan host &lt;ip&gt;</code><a class="headerlink" href="#shodan-host-ip" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Shows everything Shodan has indexed for one specific IP.</li>
-<li><strong>Example:</strong> <code>shodan host 203.0.113.50</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>shodan<span class="w"> </span>host<span class="w"> </span><span class="m">203</span>.0.113.50
+</code></pre></div></li>
 <li><strong>Explain:</strong> Returns every open port Shodan has seen on that host, each port's banner/service, and
   when it was last scanned - useful for a quick "what is this thing running" check on a single IP
   found from another source.</li>
@@ -1804,7 +1812,9 @@ abusive use.</p>
 <li><strong>Use case:</strong> Reveal subdomains you did not know existed, because any certificate ever issued for
   <code>*.target.com</code> or a specific subdomain shows up in the log, even for subdomains that are no longer
   in DNS or were only ever used briefly (a staging environment, a forgotten dev box).</li>
-<li><strong>Example:</strong> <code>https://crt.sh/?q=%25.target.com</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>https://crt.sh/?q<span class="o">=</span>%25.target.com
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>%25</code> is the URL-encoded <code>%</code> wildcard, so the query matches any certificate issued for
   any subdomain of <code>target.com</code>. Cross-reference the resulting hostname list against
   <code>docs/network-tools.md</code> section 11 (DNS tools) - run <code>dig +short A</code> against each discovered name to
@@ -1822,7 +1832,8 @@ abusive use.</p>
   it yourself.</li>
 <li><strong>Example (website):</strong> search a SHA256 hash, URL, or domain directly at <code>virustotal.com</code>.</li>
 <li><strong>Example (API):</strong>
-  <code>curl -s --request GET --url 'https://www.virustotal.com/api/v3/domains/target.com' --header 'x-apikey: YOUR_API_KEY'</code></li>
+  <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-s<span class="w"> </span>--request<span class="w"> </span>GET<span class="w"> </span>--url<span class="w"> </span><span class="s1">'https://www.virustotal.com/api/v3/domains/target.com'</span><span class="w"> </span>--header<span class="w"> </span><span class="s1">'x-apikey: YOUR_API_KEY'</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> The <strong>passive DNS</strong> tab shows every IP a domain has historically resolved to, and the
   <strong>relations</strong> tab shows other domains/IPs/files connected to the one you're looking up - this is how
   a single known-bad IP or domain gets pivoted into a much larger picture of an attacker's
@@ -1842,7 +1853,8 @@ abusive use.</p>
   appears in a new breach.</li>
 <li><strong>Example (website):</strong> check a single email at <code>haveibeenpwned.com</code>.</li>
 <li><strong>Example (API):</strong>
-  <code>curl -s --header "hibp-api-key: YOUR_API_KEY" --header "user-agent: recon-tool" 'https://haveibeenpwned.com/api/v3/breachedaccount/user@target.com'</code></li>
+  <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-s<span class="w"> </span>--header<span class="w"> </span><span class="s2">"hibp-api-key: YOUR_API_KEY"</span><span class="w"> </span>--header<span class="w"> </span><span class="s2">"user-agent: recon-tool"</span><span class="w"> </span><span class="s1">'https://haveibeenpwned.com/api/v3/breachedaccount/user@target.com'</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> The website is fine for a one-off personal check. The API (requires a paid key as of
   HIBP's current model) is what you use to check many addresses programmatically during an engagement.
   Domain-wide search requires proving ownership of the domain, so you cannot bulk-check someone else's

@@ -1958,14 +1958,18 @@ Private switch here), never bridged to a production network without explicit aut
 <li><strong>What it does:</strong> Turns on the Hyper-V Windows feature and its management tools.</li>
 <li><strong>Use case:</strong> First step before any VM work; requires a reboot and CPU virtualization support
   (Intel VT-x/AMD-V) enabled in firmware.</li>
-<li><strong>Example:</strong> <code>Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V -All</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Enable-WindowsOptionalFeature</span> <span class="n">-Online</span> <span class="n">-FeatureName</span> <span class="n">Microsoft-Hyper-V</span> <span class="n">-All</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>-Online</code> applies to the running OS (not an offline image). <code>-All</code> includes sub-features
   like the management tools and PowerShell module.</li>
 </ul>
 <h3 id="dism-equivalent"><code>DISM</code> equivalent<a class="headerlink" href="#dism-equivalent" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Same result via the Deployment Image Servicing and Management tool.</li>
-<li><strong>Example:</strong> <code>DISM /Online /Enable-Feature /All /FeatureName:Microsoft-Hyper-V</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="n">DISM</span> <span class="p">/</span><span class="n">Online</span> <span class="p">/</span><span class="nb">Enable-Feature</span> <span class="p">/</span><span class="n">All</span> <span class="p">/</span><span class="n">FeatureName</span><span class="p">:</span><span class="n">Microsoft-Hyper-V</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Useful in environments or scripts where DISM is preferred over the PowerShell cmdlet.
   GUI path: <em>Control Panel &gt; Programs &gt; Turn Windows features on or off &gt; Hyper-V</em>.</li>
 </ul>
@@ -1973,7 +1977,9 @@ Private switch here), never bridged to a production network without explicit aut
 <ul>
 <li><strong>What it does:</strong> Reports whether the host's CPU and firmware support the features Hyper-V needs.</li>
 <li><strong>Use case:</strong> Run before enabling the feature to confirm the host is capable.</li>
-<li><strong>Example:</strong> <code>systeminfo | findstr /C:"Hyper-V Requirements" /C:"VM Monitor" /C:"Virtualization Enabled"</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="n">systeminfo</span> <span class="p">|</span> <span class="n">findstr</span> <span class="p">/</span><span class="n">C</span><span class="p">:</span><span class="s2">"Hyper-V Requirements"</span> <span class="p">/</span><span class="n">C</span><span class="p">:</span><span class="s2">"VM Monitor"</span> <span class="p">/</span><span class="n">C</span><span class="p">:</span><span class="s2">"Virtualization Enabled"</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> All four requirement lines must read "Yes". If virtualization is disabled, it must be
   turned on in BIOS/UEFI first.</li>
 </ul>
@@ -1984,7 +1990,9 @@ Private switch here), never bridged to a production network without explicit aut
 <li><strong>What it does:</strong> Creates a new virtual machine definition.</li>
 <li><strong>Use case:</strong> Standing up an attacker box (e.g. Kali) or a victim box (e.g. a vulnerable Windows/Linux
   image) in a lab.</li>
-<li><strong>Example:</strong> <code>New-VM -Name "Victim-Win10" -MemoryStartupBytes 4GB -Generation 2 -Path "D:\Labs\VMs"</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">New-VM</span> <span class="n">-Name</span> <span class="s2">"Victim-Win10"</span> <span class="n">-MemoryStartupBytes</span> <span class="n">4GB</span> <span class="n">-Generation</span> <span class="n">2</span> <span class="n">-Path</span> <span class="s2">"D:\Labs\VMs"</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>-Name</code> is the VM's display name. <code>-MemoryStartupBytes</code> sets initial RAM.
   <code>-Generation 2</code> uses UEFI and Secure Boot (modern OSes, needed for most current ISOs); <code>-Generation 1</code>
   uses legacy BIOS (needed for older OSes or boot media that doesn't support UEFI). <code>-Path</code> is where VM
@@ -1996,7 +2004,9 @@ Private switch here), never bridged to a production network without explicit aut
 <ul>
 <li><strong>What it does:</strong> Creates a new virtual hard disk file.</li>
 <li><strong>Use case:</strong> Provisioning storage for a VM before attaching it.</li>
-<li><strong>Example:</strong> <code>New-VHD -Path "D:\Labs\VMs\Victim-Win10.vhdx" -SizeBytes 60GB -Dynamic</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">New-VHD</span> <span class="n">-Path</span> <span class="s2">"D:\Labs\VMs\Victim-Win10.vhdx"</span> <span class="n">-SizeBytes</span> <span class="n">60GB</span> <span class="n">-Dynamic</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>-Dynamic</code> grows the file on demand (saves disk space, slightly slower) versus <code>-Fixed</code>
   which pre-allocates the full size (faster I/O, predictable for performance testing). Drop <code>-Dynamic</code>
   and add <code>-Fixed</code> for the latter.</li>
@@ -2004,7 +2014,9 @@ Private switch here), never bridged to a production network without explicit aut
 <h3 id="add-vmharddiskdrive"><code>Add-VMHardDiskDrive</code><a class="headerlink" href="#add-vmharddiskdrive" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Attaches an existing VHD/VHDX to a VM.</li>
-<li><strong>Example:</strong> <code>Add-VMHardDiskDrive -VMName "Victim-Win10" -Path "D:\Labs\VMs\Victim-Win10.vhdx"</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Add-VMHardDiskDrive</span> <span class="n">-VMName</span> <span class="s2">"Victim-Win10"</span> <span class="n">-Path</span> <span class="s2">"D:\Labs\VMs\Victim-Win10.vhdx"</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Must be run after both the VM and the disk exist. GUI: VM Settings &gt; SCSI Controller<blockquote>
 <p>Add Hard Drive.</p>
 </blockquote>
@@ -2013,7 +2025,9 @@ Private switch here), never bridged to a production network without explicit aut
 <h3 id="set-vmdvddrive-mounting-an-iso"><code>Set-VMDvdDrive</code> (mounting an ISO)<a class="headerlink" href="#set-vmdvddrive-mounting-an-iso" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Mounts an installer ISO to the VM's virtual DVD drive.</li>
-<li><strong>Example:</strong> <code>Set-VMDvdDrive -VMName "Victim-Win10" -Path "D:\ISOs\Win10_22H2.iso"</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Set-VMDvdDrive</span> <span class="n">-VMName</span> <span class="s2">"Victim-Win10"</span> <span class="n">-Path</span> <span class="s2">"D:\ISOs\Win10_22H2.iso"</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Lets the VM boot the installer on first start. Unmount later by running the same cmdlet
   with <code>-Path $null</code>.</li>
 </ul>
@@ -2023,7 +2037,9 @@ Private switch here), never bridged to a production network without explicit aut
 <ul>
 <li><strong>What it does:</strong> Creates a virtual switch that VMs connect to for networking.</li>
 <li><strong>Use case:</strong> Choosing the right switch type is the single most important decision for lab safety.</li>
-<li><strong>Example:</strong> <code>New-VMSwitch -Name "Lab-Internal" -SwitchType Internal</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">New-VMSwitch</span> <span class="n">-Name</span> <span class="s2">"Lab-Internal"</span> <span class="n">-SwitchType</span> <span class="n">Internal</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Three switch types:</li>
 <li><strong>External</strong> — bridges to a real physical NIC; VMs get real network/internet access. Never use
     this for attacker/victim pairs.</li>
@@ -2035,13 +2051,17 @@ Private switch here), never bridged to a production network without explicit aut
 <h3 id="get-vmswitch"><code>Get-VMSwitch</code><a class="headerlink" href="#get-vmswitch" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Lists existing virtual switches and their types.</li>
-<li><strong>Example:</strong> <code>Get-VMSwitch | Select Name, SwitchType</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-VMSwitch</span> <span class="p">|</span> <span class="nb">Select </span><span class="n">Name</span><span class="p">,</span> <span class="n">SwitchType</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Confirm a switch is the type you expect before connecting a sensitive VM to it.</li>
 </ul>
 <h3 id="connect-vmnetworkadapter"><code>Connect-VMNetworkAdapter</code><a class="headerlink" href="#connect-vmnetworkadapter" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Connects a VM's network adapter to a specific switch.</li>
-<li><strong>Example:</strong> <code>Connect-VMNetworkAdapter -VMName "Victim-Win10" -SwitchName "Lab-Internal"</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Connect-VMNetworkAdapter</span> <span class="n">-VMName</span> <span class="s2">"Victim-Win10"</span> <span class="n">-SwitchName</span> <span class="s2">"Lab-Internal"</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Run this for both the attacker and victim VM, pointing at the same Internal/Private
   switch, so they can reach each other but not the outside world.</li>
 </ul>
@@ -2050,20 +2070,27 @@ Private switch here), never bridged to a production network without explicit aut
 <h3 id="start-vm-stop-vm"><code>Start-VM</code> / <code>Stop-VM</code><a class="headerlink" href="#start-vm-stop-vm" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Powers a VM on or off.</li>
-<li><strong>Example:</strong> <code>Start-VM -Name "Victim-Win10"</code> and <code>Stop-VM -Name "Victim-Win10" -Force</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Start-VM</span> <span class="n">-Name</span> <span class="s2">"Victim-Win10"</span>
+<span class="nb">Stop-VM</span> <span class="n">-Name</span> <span class="s2">"Victim-Win10"</span> <span class="n">-Force</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>-Force</code> on <code>Stop-VM</code> performs a hard power-off (like pulling the plug) instead of a
   graceful OS shutdown; useful when a malware sample has wedged the guest.</li>
 </ul>
 <h3 id="save-vm"><code>Save-VM</code><a class="headerlink" href="#save-vm" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Suspends a running VM to disk (like hibernation), preserving exact memory state.</li>
-<li><strong>Example:</strong> <code>Save-VM -Name "Victim-Win10"</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Save-VM</span> <span class="n">-Name</span> <span class="s2">"Victim-Win10"</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Faster to resume than a full boot; handy for quickly pausing a lab session.</li>
 </ul>
 <h3 id="get-vm"><code>Get-VM</code><a class="headerlink" href="#get-vm" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Lists VMs and their current state.</li>
-<li><strong>Example:</strong> <code>Get-VM | Select Name, State, CPUUsage, MemoryAssigned</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-VM</span> <span class="p">|</span> <span class="nb">Select </span><span class="n">Name</span><span class="p">,</span> <span class="n">State</span><span class="p">,</span> <span class="n">CPUUsage</span><span class="p">,</span> <span class="n">MemoryAssigned</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Quick dashboard of what's running before starting more VMs or tearing down a lab.</li>
 </ul>
 <hr />
@@ -2073,20 +2100,26 @@ Private switch here), never bridged to a production network without explicit aut
 <li><strong>What it does:</strong> Captures a point-in-time snapshot of a VM's disk and memory state.</li>
 <li><strong>Use case:</strong> Take a checkpoint of a clean victim VM <em>before</em> detonating malware or running an
   exploit, so the VM can be instantly reverted afterward instead of rebuilt from scratch.</li>
-<li><strong>Example:</strong> <code>Checkpoint-VM -Name "Victim-Win10" -SnapshotName "Clean-Baseline"</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Checkpoint-VM</span> <span class="n">-Name</span> <span class="s2">"Victim-Win10"</span> <span class="n">-SnapshotName</span> <span class="s2">"Clean-Baseline"</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Checkpoints are the safety net of malware analysis labs — assume the guest is burned
   after any detonation and always revert rather than trusting it to be "clean" again.</li>
 </ul>
 <h3 id="get-vmsnapshot"><code>Get-VMSnapshot</code><a class="headerlink" href="#get-vmsnapshot" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Lists checkpoints for a VM.</li>
-<li><strong>Example:</strong> <code>Get-VMSnapshot -VMName "Victim-Win10"</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-VMSnapshot</span> <span class="n">-VMName</span> <span class="s2">"Victim-Win10"</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Confirm <code>Clean-Baseline</code> exists and note its creation time before relying on it.</li>
 </ul>
 <h3 id="restore-vmsnapshot"><code>Restore-VMSnapshot</code><a class="headerlink" href="#restore-vmsnapshot" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Reverts a VM to a previous checkpoint.</li>
-<li><strong>Example:</strong> <code>Restore-VMSnapshot -VMName "Victim-Win10" -Name "Clean-Baseline" -Confirm:$false</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Restore-VMSnapshot</span> <span class="n">-VMName</span> <span class="s2">"Victim-Win10"</span> <span class="n">-Name</span> <span class="s2">"Clean-Baseline"</span> <span class="n">-Confirm</span><span class="p">:</span><span class="nv">$false</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>-Confirm:$false</code> skips the interactive prompt for use in scripts. The VM's disk and
   memory roll back exactly to that point, discarding anything the malware did.</li>
 </ul>
@@ -2115,7 +2148,9 @@ Private switch here), never bridged to a production network without explicit aut
   itself run a hypervisor.</li>
 <li><strong>Use case:</strong> Running Kali's own VirtualBox/VMware instance, or a second Hyper-V, inside a Hyper-V VM
   — useful for nested lab topologies or testing hypervisor-aware malware.</li>
-<li><strong>Example:</strong> <code>Set-VMProcessor -VMName "Attacker-Kali" -ExposeVirtualizationExtensions $true</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Set-VMProcessor</span> <span class="n">-VMName</span> <span class="s2">"Attacker-Kali"</span> <span class="n">-ExposeVirtualizationExtensions</span> <span class="nv">$true</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> The VM must be stopped before changing this setting. Without it, a hypervisor installed
   inside the guest will fail to start any VMs of its own.</li>
 </ul>
@@ -2126,14 +2161,18 @@ Private switch here), never bridged to a production network without explicit aut
 <li><strong>What it does:</strong> Packages a VM's configuration and disks into a portable export folder.</li>
 <li><strong>Use case:</strong> Sharing a prebuilt lab configuration with a teammate, or snapshotting a known-good
   build before making risky changes.</li>
-<li><strong>Example:</strong> <code>Export-VM -Name "Victim-Win10" -Path "D:\Labs\Exports"</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Export-VM</span> <span class="n">-Name</span> <span class="s2">"Victim-Win10"</span> <span class="n">-Path</span> <span class="s2">"D:\Labs\Exports"</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Creates a self-contained folder under the target path containing everything needed to
   recreate the VM elsewhere.</li>
 </ul>
 <h3 id="import-vm"><code>Import-VM</code><a class="headerlink" href="#import-vm" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Recreates a VM from a previously exported folder.</li>
-<li><strong>Example:</strong> <code>Import-VM -Path "D:\Labs\Exports\Victim-Win10\Virtual Machines\&lt;GUID&gt;.vmcx" -Copy -GenerateNewId</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Import-VM</span> <span class="n">-Path</span> <span class="s2">"D:\Labs\Exports\Victim-Win10\Virtual Machines\&lt;GUID&gt;.vmcx"</span> <span class="n">-Copy</span> <span class="n">-GenerateNewId</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>-Copy</code> duplicates the files instead of referencing the originals in place.
   <code>-GenerateNewId</code> assigns a fresh VM ID, which avoids conflicts when importing the same export twice
   (e.g. to run two disposable copies in parallel).</li>
@@ -2165,7 +2204,9 @@ Private switch here), never bridged to a production network without explicit aut
 <ul>
 <li><strong>What it does:</strong> Configures how much RAM a VM can use, optionally allowing it to grow/shrink based
   on demand.</li>
-<li><strong>Example:</strong> <code>Set-VMMemory -VMName "Victim-Win10" -DynamicMemoryEnabled $true -MinimumBytes 1GB -StartupBytes 2GB -MaximumBytes 4GB</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Set-VMMemory</span> <span class="n">-VMName</span> <span class="s2">"Victim-Win10"</span> <span class="n">-DynamicMemoryEnabled</span> <span class="nv">$true</span> <span class="n">-MinimumBytes</span> <span class="n">1GB</span> <span class="n">-StartupBytes</span> <span class="n">2GB</span> <span class="n">-MaximumBytes</span> <span class="n">4GB</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Dynamic memory lets several lab VMs share a host's RAM efficiently; <code>-MaximumBytes</code> caps
   how much any single VM can consume, which protects the host from a runaway process inside a
   compromised guest.</li>
@@ -2173,7 +2214,9 @@ Private switch here), never bridged to a production network without explicit aut
 <h3 id="set-vmprocessor-count"><code>Set-VMProcessor -Count</code><a class="headerlink" href="#set-vmprocessor-count" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Sets the number of virtual CPUs assigned to a VM.</li>
-<li><strong>Example:</strong> <code>Set-VMProcessor -VMName "Victim-Win10" -Count 2</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Set-VMProcessor</span> <span class="n">-VMName</span> <span class="s2">"Victim-Win10"</span> <span class="n">-Count</span> <span class="n">2</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> More vCPUs speed up the guest but take cores away from the host and other VMs. Keep
   this modest on a laptop-class home lab host running several VMs at once.</li>
 </ul>
@@ -2182,8 +2225,14 @@ Private switch here), never bridged to a production network without explicit aut
 <h3 id="finding-the-vms-ip-and-connecting">Finding the VM's IP and connecting<a class="headerlink" href="#finding-the-vms-ip-and-connecting" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Gets the guest's IP on an Internal/Private switch, then connects to it directly.</li>
-<li><strong>Example:</strong> Inside the guest: <code>ip a</code> (Linux) or <code>ipconfig</code> (Windows), then from the host:
-  <code>ssh user@&lt;ip&gt;</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="c1"># Inside the guest:</span>
+ip<span class="w"> </span>a<span class="w">          </span><span class="c1"># Linux</span>
+ipconfig<span class="w">      </span><span class="c1"># Windows</span>
+
+<span class="c1"># From the host:</span>
+ssh<span class="w"> </span>user@&lt;ip&gt;
+</code></pre></div></li>
 <li><strong>Explain:</strong> See <a href="../ssh-remote-access/">ssh-remote-access.md</a> for installing/enabling an SSH
   server on the guest and the full set of connection, key, and hardening details.</li>
 </ul>

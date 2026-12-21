@@ -1896,7 +1896,9 @@ and <code>kismet</code> installed. Most of this assumes a Linux attack host (Kal
 <ul>
 <li><strong>What it does:</strong> Queries the kernel's <code>nl80211</code> wireless subsystem for every mode and feature the adapter's driver reports supporting.</li>
 <li><strong>Use case:</strong> Confirms monitor mode is listed under "Supported interface modes" before you waste time trying to enable it on hardware that can't do it.</li>
-<li><strong>Example:</strong> <code>iw list | grep -A 10 "Supported interface modes"</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>iw<span class="w"> </span>list<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-A<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="s2">"Supported interface modes"</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>-A 10</code> prints the 10 lines after the match, which is enough to see the full mode list (<code>managed</code>, <code>monitor</code>, <code>AP</code>, etc). No <code>monitor</code> entry means stop here — that adapter cannot do this.</li>
 </ul>
 <h3 id="commonly-recommended-chipsets-generic-lab-use">Commonly recommended chipsets (generic, lab use)<a class="headerlink" href="#commonly-recommended-chipsets-generic-lab-use" title="Permanent link">&para;</a></h3>
@@ -1912,26 +1914,35 @@ and <code>kismet</code> installed. Most of this assumes a Linux attack host (Kal
 <ul>
 <li><strong>What it does:</strong> <code>airmon-ng check kill</code> stops processes (typically <code>NetworkManager</code>, <code>wpa_supplicant</code>) that can interfere with monitor mode by resetting the interface back to managed mode mid-capture.</li>
 <li><strong>Use case:</strong> Run this before every capture session — a half-killed capture caused by NetworkManager silently reclaiming the interface is one of the most common beginner frustrations with this workflow.</li>
-<li><strong>Example:</strong> <code>sudo airmon-ng check kill</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>airmon-ng<span class="w"> </span>check<span class="w"> </span><span class="nb">kill</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> This disables normal Wi-Fi connectivity on the host for the duration of the test (you'll lose any existing Wi-Fi internet connection on that adapter) — expected and reversible with a reboot or by restarting <code>NetworkManager</code> afterward.</li>
 </ul>
 <h3 id="enabling-monitor-mode">Enabling monitor mode<a class="headerlink" href="#enabling-monitor-mode" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>sudo airmon-ng start wlan0</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>airmon-ng<span class="w"> </span>start<span class="w"> </span>wlan0
+</code></pre></div></li>
 <li><strong>Explain:</strong> Creates a new monitor-mode interface, typically named <code>wlan0mon</code> (older driver/airmon-ng versions may instead rename <code>wlan0</code> in place). The exact name is printed in the command's output — use that name in every later step.</li>
 </ul>
 <h3 id="confirming-the-interface-is-in-monitor-mode">Confirming the interface is in monitor mode<a class="headerlink" href="#confirming-the-interface-is-in-monitor-mode" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Checks the operating mode the kernel currently has set for the interface.</li>
 <li><strong>Use case:</strong> A quick sanity check before moving on — if this still reports <code>Mode:Managed</code>, the earlier steps didn't take and nothing downstream will work.</li>
-<li><strong>Example:</strong> <code>iwconfig wlan0mon</code> or <code>iw dev</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>iwconfig<span class="w"> </span>wlan0mon
+iw<span class="w"> </span>dev
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>iwconfig</code> prints <code>Mode:Monitor</code> on success. <code>iw dev</code> (newer, <code>iwconfig</code>-independent) lists all wireless interfaces along with their current type; look for <code>type monitor</code> under the interface you created.</li>
 </ul>
 <hr />
 <h2 id="3-discovering-nearby-networks">3. Discovering nearby networks<a class="headerlink" href="#3-discovering-nearby-networks" title="Permanent link">&para;</a></h2>
 <h3 id="scanning-with-airodump-ng">Scanning with <code>airodump-ng</code><a class="headerlink" href="#scanning-with-airodump-ng" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>sudo airodump-ng wlan0mon</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>airodump-ng<span class="w"> </span>wlan0mon
+</code></pre></div></li>
 <li><strong>Explain:</strong> Puts the adapter in a channel-hopping scan and lists every access point and client it hears, refreshing continuously until you press <code>Ctrl+C</code>.</li>
 </ul>
 <h3 id="reading-the-output-columns">Reading the output columns<a class="headerlink" href="#reading-the-output-columns" title="Permanent link">&para;</a></h3>
@@ -1949,7 +1960,9 @@ and <code>kismet</code> installed. Most of this assumes a Linux attack host (Kal
 <ul>
 <li><strong>What it does:</strong> Matches the <code>BSSID</code> column against the MAC address printed on your own test router's label or admin page.</li>
 <li><strong>Use case:</strong> This is the mandatory checkpoint before any attack command in this document. A busy apartment building or office can show dozens of APs with similar or identical ESSIDs (<code>NETGEAR</code>, <code>TP-Link_XXXX</code>) — ESSID alone is not enough to confirm you have the right, authorized target.</li>
-<li><strong>Example:</strong> <code>sudo airodump-ng --bssid AA:BB:CC:DD:EE:FF wlan0mon</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>airodump-ng<span class="w"> </span>--bssid<span class="w"> </span>AA:BB:CC:DD:EE:FF<span class="w"> </span>wlan0mon
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>--bssid</code> filters the scan to show only the one network you specify, confirming you can see it and what channel it's currently on before you move to targeted capture.</li>
 </ul>
 <hr />
@@ -1961,12 +1974,16 @@ immediately disruptive to whoever is using that network.</p>
 </blockquote>
 <h3 id="targeted-capture-with-airodump-ng">Targeted capture with <code>airodump-ng</code><a class="headerlink" href="#targeted-capture-with-airodump-ng" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>sudo airodump-ng --bssid AA:BB:CC:DD:EE:FF -c 6 -w handshake wlan0mon</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>airodump-ng<span class="w"> </span>--bssid<span class="w"> </span>AA:BB:CC:DD:EE:FF<span class="w"> </span>-c<span class="w"> </span><span class="m">6</span><span class="w"> </span>-w<span class="w"> </span>handshake<span class="w"> </span>wlan0mon
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>--bssid</code> locks the capture to your target AP, <code>-c 6</code> locks it to that AP's channel (no channel-hopping, so you don't miss frames), and <code>-w handshake</code> writes the capture to files prefixed <code>handshake</code> (e.g. <code>handshake-01.cap</code>) in the current directory.</li>
 </ul>
 <h3 id="forcing-a-reconnect-with-aireplay-ng-deauth">Forcing a reconnect with <code>aireplay-ng --deauth</code><a class="headerlink" href="#forcing-a-reconnect-with-aireplay-ng-deauth" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>sudo aireplay-ng --deauth 10 -a AA:BB:CC:DD:EE:FF -c 11:22:33:44:55:66 wlan0mon</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>aireplay-ng<span class="w"> </span>--deauth<span class="w"> </span><span class="m">10</span><span class="w"> </span>-a<span class="w"> </span>AA:BB:CC:DD:EE:FF<span class="w"> </span>-c<span class="w"> </span><span class="m">11</span>:22:33:44:55:66<span class="w"> </span>wlan0mon
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>--deauth 10</code> sends 10 deauthentication frames. <code>-a</code> is the target AP's BSSID. <code>-c</code> is the target client's MAC (omit <code>-c</code> to deauth all clients on that AP, which is noisier and affects every connected device — prefer targeting your own single lab client). The client, following normal Wi-Fi behavior, automatically reconnects and re-performs the WPA 4-way handshake, which the <code>airodump-ng</code> capture running in section 4's first step records.</li>
 </ul>
 <h3 id="what-a-successful-capture-looks-like">What a successful capture looks like<a class="headerlink" href="#what-a-successful-capture-looks-like" title="Permanent link">&para;</a></h3>
@@ -1986,14 +2003,18 @@ fundamentals) this section builds on.</p>
 </blockquote>
 <h3 id="cracking-with-aircrack-ng-and-a-wordlist">Cracking with <code>aircrack-ng</code> and a wordlist<a class="headerlink" href="#cracking-with-aircrack-ng-and-a-wordlist" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>aircrack-ng -w /usr/share/wordlists/rockyou.txt -b AA:BB:CC:DD:EE:FF handshake-01.cap</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>aircrack-ng<span class="w"> </span>-w<span class="w"> </span>/usr/share/wordlists/rockyou.txt<span class="w"> </span>-b<span class="w"> </span>AA:BB:CC:DD:EE:FF<span class="w"> </span>handshake-01.cap
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>-w</code> points to a wordlist, <code>-b</code> filters to the specific BSSID inside the capture file (a <code>.cap</code> may contain data for multiple networks). Each candidate password is hashed and checked against the captured handshake until one matches or the wordlist is exhausted.</li>
 </ul>
 <h3 id="faster-cracking-with-hashcat-gpu-accelerated">Faster cracking with hashcat (GPU-accelerated)<a class="headerlink" href="#faster-cracking-with-hashcat-gpu-accelerated" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> <code>hashcat</code> mode <code>22000</code> is the modern, unified WPA/WPA2 mode that converts a <code>.cap</code>/<code>.pcapng</code> capture directly and cracks it using GPU compute, which is dramatically faster than <code>aircrack-ng</code>'s CPU-only approach for large wordlists.</li>
 <li><strong>Use case:</strong> The practical choice once you have more than a small wordlist to try, or want to add rule-based mutations (<code>-r</code>) on top of a base wordlist.</li>
-<li><strong>Example:</strong> <code>hashcat -m 22000 -a 0 handshake.hc22000 /usr/share/wordlists/rockyou.txt</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>hashcat<span class="w"> </span>-m<span class="w"> </span><span class="m">22000</span><span class="w"> </span>-a<span class="w"> </span><span class="m">0</span><span class="w"> </span>handshake.hc22000<span class="w"> </span>/usr/share/wordlists/rockyou.txt
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>-m 22000</code> selects the WPA-PBKDF2-PMKID+EAPOL mode. <code>-a 0</code> is straight wordlist-attack mode. The capture needs converting first with <code>hcxpcapngtool -o handshake.hc22000 handshake-01.cap</code> (from the <code>hcxtools</code> package) before this command will accept it.</li>
 </ul>
 <h3 id="why-this-only-works-on-weak-passwords">Why this only works on weak passwords<a class="headerlink" href="#why-this-only-works-on-weak-passwords" title="Permanent link">&para;</a></h3>
@@ -2007,7 +2028,9 @@ fundamentals) this section builds on.</p>
 <ul>
 <li><strong>What it does:</strong> Wi-Fi Protected Setup (WPS) offers an 8-digit PIN as an alternative to typing the full WPA2 passphrase. Tools like <strong>reaver</strong> and <strong>bully</strong> exploit the fact that the PIN is effectively validated in two independently-checkable halves, cutting the real search space from 10^8 down to roughly 11,000 combinations.</li>
 <li><strong>Use case:</strong> Conceptually important for understanding why WPS is considered a legacy weakness — it can let an attacker recover the actual WPA2 passphrase without ever cracking it, purely through the flawed PIN exchange.</li>
-<li><strong>Example (generic invocation structure only):</strong> <code>reaver -i wlan0mon -b AA:BB:CC:DD:EE:FF -vv</code></li>
+<li><strong>Example (generic invocation structure only):</strong>
+  <div class="highlight"><pre><span></span><code>reaver<span class="w"> </span>-i<span class="w"> </span>wlan0mon<span class="w"> </span>-b<span class="w"> </span>AA:BB:CC:DD:EE:FF<span class="w"> </span>-vv
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>-i</code> names the monitor-mode interface, <code>-b</code> the target BSSID, <code>-vv</code> verbose output. This is shown for conceptual structure, not as a walkthrough — a real run against your own test AP can take hours and is highly dependent on the AP's lockout behavior described below.</li>
 </ul>
 <h3 id="why-most-modern-routers-have-lockout-protection">Why most modern routers have lockout protection<a class="headerlink" href="#why-most-modern-routers-have-lockout-protection" title="Permanent link">&para;</a></h3>
@@ -2034,7 +2057,9 @@ fundamentals) this section builds on.</p>
 <ul>
 <li><strong>What it does:</strong> <code>kismet</code> is a passive wireless network detector and IDS — it listens on one or more monitor-mode interfaces and logs every AP and client it observes, without transmitting anything itself.</li>
 <li><strong>Use case:</strong> Running Kismet continuously on a dedicated sensor is the standard way to detect <strong>rogue APs</strong> (an unexpected BSSID broadcasting your corporate SSID), <strong>unexpected SSIDs</strong> appearing in an environment that shouldn't have new Wi-Fi networks, and <strong>deauth floods</strong> (Kismet has built-in alerts for abnormal deauth frame rates, which is exactly the attack pattern described in section 4).</li>
-<li><strong>Example:</strong> <code>sudo kismet -c wlan0mon</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>kismet<span class="w"> </span>-c<span class="w"> </span>wlan0mon
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>-c</code> specifies the capture source interface. Kismet's web UI (default <code>http://localhost:2501</code>) then shows live detected devices and any alerts it has triggered.</li>
 </ul>
 <h3 id="what-to-look-for-in-routerap-logs">What to look for in router/AP logs<a class="headerlink" href="#what-to-look-for-in-routerap-logs" title="Permanent link">&para;</a></h3>

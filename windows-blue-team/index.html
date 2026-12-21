@@ -2679,243 +2679,335 @@ Key event IDs to remember:</p>
 <ul>
 <li><strong>What it does:</strong> Pulls failed-logon events (4625).</li>
 <li><strong>Use case:</strong> Detect password guessing or spraying.</li>
-<li><strong>Example:</strong> <code>Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625; StartTime=(Get-Date).AddHours(-24)} | Select-Object TimeCreated, Message -First 20</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-WinEvent</span> <span class="n">-FilterHashtable</span> <span class="p">@{</span><span class="n">LogName</span><span class="p">=</span><span class="s1">'Security'</span><span class="p">;</span> <span class="n">Id</span><span class="p">=</span><span class="n">4625</span><span class="p">;</span> <span class="n">StartTime</span><span class="p">=(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddHours</span><span class="p">(-</span><span class="n">24</span><span class="p">)}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">TimeCreated</span><span class="p">,</span> <span class="n">Message</span> <span class="n">-First</span> <span class="n">20</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>FilterHashtable</code> filters on the server side (fast). <code>StartTime</code> limits to 24 hours. Many failures for
   one account = guessing; one password across many accounts = spraying.</li>
 </ul>
 <h3 id="successful-rdp-logons-type-10">Successful RDP logons (type 10)<a class="headerlink" href="#successful-rdp-logons-type-10" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4624} | Where-Object { $_.Message -match 'Logon Type:\s+10' } | Select-Object -First 20 TimeCreated</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-WinEvent</span> <span class="n">-FilterHashtable</span> <span class="p">@{</span><span class="n">LogName</span><span class="p">=</span><span class="s1">'Security'</span><span class="p">;</span> <span class="n">Id</span><span class="p">=</span><span class="n">4624</span><span class="p">}</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Message</span> <span class="o">-match</span> <span class="s1">'Logon Type:\s+10'</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">20</span> <span class="n">TimeCreated</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Filters 4624 events for <code>Logon Type: 10</code> (RDP). Check the source IP and account for anything unexpected.</li>
 </ul>
 <h3 id="new-accounts-and-group-changes">New accounts and group changes<a class="headerlink" href="#new-accounts-and-group-changes" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4720,4732,4756} | Select-Object TimeCreated, Id, Message -First 30</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-WinEvent</span> <span class="n">-FilterHashtable</span> <span class="p">@{</span><span class="n">LogName</span><span class="p">=</span><span class="s1">'Security'</span><span class="p">;</span> <span class="n">Id</span><span class="p">=</span><span class="n">4720</span><span class="p">,</span><span class="n">4732</span><span class="p">,</span><span class="n">4756</span><span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">TimeCreated</span><span class="p">,</span> <span class="n">Id</span><span class="p">,</span> <span class="n">Message</span> <span class="n">-First</span> <span class="n">30</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>Id=4720,4732,4756</code> = multiple event IDs in one filter. New user or new admin membership is high priority.</li>
 </ul>
 <h3 id="new-services-common-attacker-persistence">New services (common attacker persistence)<a class="headerlink" href="#new-services-common-attacker-persistence" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>Get-WinEvent -FilterHashtable @{LogName='System'; Id=7045} | Select-Object TimeCreated, Message -First 20</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-WinEvent</span> <span class="n">-FilterHashtable</span> <span class="p">@{</span><span class="n">LogName</span><span class="p">=</span><span class="s1">'System'</span><span class="p">;</span> <span class="n">Id</span><span class="p">=</span><span class="n">7045</span><span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">TimeCreated</span><span class="p">,</span> <span class="n">Message</span> <span class="n">-First</span> <span class="n">20</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> A service with a random name or a path in <code>%TEMP%</code> or <code>C:\Users\Public</code> is a strong indicator.</li>
 </ul>
 <h3 id="scheduled-tasks-created">Scheduled tasks created<a class="headerlink" href="#scheduled-tasks-created" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4698} | Select-Object TimeCreated, Message -First 20</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-WinEvent</span> <span class="n">-FilterHashtable</span> <span class="p">@{</span><span class="n">LogName</span><span class="p">=</span><span class="s1">'Security'</span><span class="p">;</span> <span class="n">Id</span><span class="p">=</span><span class="n">4698</span><span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">TimeCreated</span><span class="p">,</span> <span class="n">Message</span> <span class="n">-First</span> <span class="n">20</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Attackers often create tasks for persistence. Compare the task's command against normal software.</li>
 </ul>
 <h3 id="process-creation-with-command-lines">Process creation with command lines<a class="headerlink" href="#process-creation-with-command-lines" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4688} | Select-Object -First 30 TimeCreated, Message</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-WinEvent</span> <span class="n">-FilterHashtable</span> <span class="p">@{</span><span class="n">LogName</span><span class="p">=</span><span class="s1">'Security'</span><span class="p">;</span> <span class="n">Id</span><span class="p">=</span><span class="n">4688</span><span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">30</span> <span class="n">TimeCreated</span><span class="p">,</span> <span class="n">Message</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Only shows command lines if "Include command line in process creation events" is enabled
   (GPO: Computer Config &gt; Admin Templates &gt; System &gt; Audit Process Creation).</li>
 </ul>
 <h3 id="check-whether-the-audit-log-was-cleared">Check whether the audit log was cleared<a class="headerlink" href="#check-whether-the-audit-log-was-cleared" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>Get-WinEvent -FilterHashtable @{LogName='System'; Id=1102} -MaxEvents 5</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-WinEvent</span> <span class="n">-FilterHashtable</span> <span class="p">@{</span><span class="n">LogName</span><span class="p">=</span><span class="s1">'System'</span><span class="p">;</span> <span class="n">Id</span><span class="p">=</span><span class="n">1102</span><span class="p">}</span> <span class="n">-MaxEvents</span> <span class="n">5</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Event 1102 is written when the Security log is cleared. Treat as an incident.</li>
 </ul>
 <h3 id="quick-event-search-with-wevtutil">Quick event search with <code>wevtutil</code><a class="headerlink" href="#quick-event-search-with-wevtutil" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>wevtutil qe Security /c:20 /rd:true /f:text</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="n">wevtutil</span> <span class="n">qe</span> <span class="n">Security</span> <span class="p">/</span><span class="n">c</span><span class="p">:</span><span class="n">20</span> <span class="p">/</span><span class="n">rd</span><span class="p">:</span><span class="n">true</span> <span class="p">/</span><span class="n">f</span><span class="p">:</span><span class="n">text</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>qe</code> query events, <code>/c:20</code> count 20, <code>/rd:true</code> newest first, <code>/f:text</code> readable output.</li>
 </ul>
 <h3 id="powershell-script-block-logging">PowerShell script block logging<a class="headerlink" href="#powershell-script-block-logging" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-PowerShell/Operational'; Id=4104} -MaxEvents 20</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-WinEvent</span> <span class="n">-FilterHashtable</span> <span class="p">@{</span><span class="n">LogName</span><span class="p">=</span><span class="s1">'Microsoft-Windows-PowerShell/Operational'</span><span class="p">;</span> <span class="n">Id</span><span class="p">=</span><span class="n">4104</span><span class="p">}</span> <span class="n">-MaxEvents</span> <span class="n">20</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Shows the actual script content PowerShell ran, including decoded encoded commands.</li>
 </ul>
 <hr />
 <h2 id="2-running-processes-and-connections">2. Running processes and connections<a class="headerlink" href="#2-running-processes-and-connections" title="Permanent link">&para;</a></h2>
 <h3 id="processes-with-their-command-lines">Processes with their command lines<a class="headerlink" href="#processes-with-their-command-lines" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>Get-CimInstance Win32_Process | Select-Object ProcessId, ParentProcessId, Name, CommandLine | Format-Table -AutoSize</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-CimInstance</span> <span class="n">Win32_Process</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">ProcessId</span><span class="p">,</span> <span class="n">ParentProcessId</span><span class="p">,</span> <span class="n">Name</span><span class="p">,</span> <span class="n">CommandLine</span> <span class="p">|</span> <span class="nb">Format-Table</span> <span class="n">-AutoSize</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Look for odd parents: <code>winword.exe</code> starting <code>powershell.exe</code>, or <code>svchost.exe</code> not started by <code>services.exe</code>.</li>
 </ul>
 <h3 id="who-owns-a-suspicious-process">Who owns a suspicious process<a class="headerlink" href="#who-owns-a-suspicious-process" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>Get-Process -Id 4321 | Select-Object Name, Path, Company, StartTime</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-Process</span> <span class="n">-Id</span> <span class="n">4321</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Path</span><span class="p">,</span> <span class="n">Company</span><span class="p">,</span> <span class="n">StartTime</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Check the <code>Path</code>. Real Windows binaries live in <code>C:\Windows\System32</code>. Random paths in <code>AppData</code> or <code>Temp</code> are suspicious.</li>
 </ul>
 <h3 id="established-outbound-connections-with-process-names">Established outbound connections with process names<a class="headerlink" href="#established-outbound-connections-with-process-names" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>Get-NetTCPConnection -State Established | Select-Object LocalPort, RemoteAddress, RemotePort, OwningProcess</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-NetTCPConnection</span> <span class="n">-State</span> <span class="n">Established</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">LocalPort</span><span class="p">,</span> <span class="n">RemoteAddress</span><span class="p">,</span> <span class="n">RemotePort</span><span class="p">,</span> <span class="n">OwningProcess</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Then map <code>OwningProcess</code> to a name: <code>Get-Process -Id &lt;PID&gt;</code>.</li>
 </ul>
 <h3 id="listening-ports-look-for-unexpected-services">Listening ports (look for unexpected services)<a class="headerlink" href="#listening-ports-look-for-unexpected-services" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>Get-NetTCPConnection -State Listen | Select-Object LocalAddress, LocalPort, OwningProcess</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-NetTCPConnection</span> <span class="n">-State</span> <span class="n">Listen</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">LocalAddress</span><span class="p">,</span> <span class="n">LocalPort</span><span class="p">,</span> <span class="n">OwningProcess</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>0.0.0.0</code> or <code>::</code> means listening on all interfaces. Compare against your baseline.</li>
 </ul>
 <h3 id="netstat-ano-cmd"><code>netstat -ano</code> (cmd)<a class="headerlink" href="#netstat-ano-cmd" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>netstat -ano | findstr ESTABLISHED</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="n">netstat</span> <span class="n">-ano</span> <span class="p">|</span> <span class="n">findstr</span> <span class="n">ESTABLISHED</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Same info from the classic tool. PID in the last column.</li>
 </ul>
 <hr />
 <h2 id="3-persistence-hunting-where-attackers-hide">3. Persistence hunting (where attackers hide)<a class="headerlink" href="#3-persistence-hunting-where-attackers-hide" title="Permanent link">&para;</a></h2>
 <h3 id="run-keys-autostart-at-logon">Run keys (autostart at logon)<a class="headerlink" href="#run-keys-autostart-at-logon" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>reg query HKLM\Software\Microsoft\Windows\CurrentVersion\Run</code> and <code>reg query HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="n">reg</span> <span class="n">query</span> <span class="n">HKLM</span><span class="p">\</span><span class="n">Software</span><span class="p">\</span><span class="n">Microsoft</span><span class="p">\</span><span class="n">Windows</span><span class="p">\</span><span class="n">CurrentVersion</span><span class="p">\</span><span class="n">Run</span>
+<span class="n">reg</span> <span class="n">query</span> <span class="n">HKCU</span><span class="p">\</span><span class="n">Software</span><span class="p">\</span><span class="n">Microsoft</span><span class="p">\</span><span class="n">Windows</span><span class="p">\</span><span class="n">CurrentVersion</span><span class="p">\</span><span class="n">Run</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Lists programs that start when a user logs in. Verify each path exists and is signed.</li>
 </ul>
 <h3 id="scheduled-tasks-all-with-actions">Scheduled tasks (all, with actions)<a class="headerlink" href="#scheduled-tasks-all-with-actions" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>Get-ScheduledTask | Where-Object {$_.State -ne 'Disabled'} | Select-Object TaskName, TaskPath, @{n='Action';e={$_.Actions.Execute}}</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-ScheduledTask</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span><span class="nv">$_</span><span class="p">.</span><span class="n">State</span> <span class="o">-ne</span> <span class="s1">'Disabled'</span><span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">TaskName</span><span class="p">,</span> <span class="n">TaskPath</span><span class="p">,</span> <span class="p">@{</span><span class="n">n</span><span class="p">=</span><span class="s1">'Action'</span><span class="p">;</span><span class="n">e</span><span class="p">={</span><span class="nv">$_</span><span class="p">.</span><span class="n">Actions</span><span class="p">.</span><span class="n">Execute</span><span class="p">}}</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Lists enabled tasks and the program each runs. Investigate unknown names or actions in user folders.</li>
 </ul>
 <h3 id="services-installed-running-with-paths">Services (installed, running, with paths)<a class="headerlink" href="#services-installed-running-with-paths" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>Get-CimInstance Win32_Service | Select-Object Name, State, StartMode, PathName</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-CimInstance</span> <span class="n">Win32_Service</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">Name</span><span class="p">,</span> <span class="n">State</span><span class="p">,</span> <span class="n">StartMode</span><span class="p">,</span> <span class="n">PathName</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Services with paths outside <code>System32</code> or <code>Program Files</code> need checking.</li>
 </ul>
 <h3 id="wmi-event-subscriptions-stealthy-persistence">WMI event subscriptions (stealthy persistence)<a class="headerlink" href="#wmi-event-subscriptions-stealthy-persistence" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>Get-WmiObject -Namespace root\subscription -Class __EventFilter; Get-WmiObject -Namespace root\subscription -Class CommandLineEventConsumer</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-WmiObject</span> <span class="n">-Namespace</span> <span class="n">root</span><span class="p">\</span><span class="n">subscription</span> <span class="n">-Class</span> <span class="n">__EventFilter</span><span class="p">;</span> <span class="nb">Get-WmiObject</span> <span class="n">-Namespace</span> <span class="n">root</span><span class="p">\</span><span class="n">subscription</span> <span class="n">-Class</span> <span class="n">CommandLineEventConsumer</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Attackers hide payloads in WMI subscriptions. Legitimate use is rare on workstations; investigate any result.</li>
 </ul>
 <h3 id="autoruns-sysinternals-best-single-view">Autoruns (Sysinternals, best single view)<a class="headerlink" href="#autoruns-sysinternals-best-single-view" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>autorunsc64.exe -accepteula -a * -c -h -s &gt; autoruns.csv</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="n">autorunsc64</span><span class="p">.</span><span class="n">exe</span> <span class="n">-accepteula</span> <span class="n">-a</span> <span class="p">*</span> <span class="n">-c</span> <span class="n">-h</span> <span class="n">-s</span> <span class="p">&gt;</span> <span class="n">autoruns</span><span class="p">.</span><span class="n">csv</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>-a *</code> all locations, <code>-c</code> CSV output, <code>-h</code> file hashes, <code>-s</code> verify digital signatures. Open in Excel
   and filter for "Not verified" or unusual paths.</li>
 </ul>
 <h3 id="startup-folders">Startup folders<a class="headerlink" href="#startup-folders" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>dir "%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup"</code> and <code>dir "%ProgramData%\Microsoft\Windows\Start Menu\Programs\StartUp"</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">dir </span><span class="s2">"%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup"</span>
+<span class="nb">dir </span><span class="s2">"%ProgramData%\Microsoft\Windows\Start Menu\Programs\StartUp"</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Anything dropped here runs at logon. Check file names and creation times.</li>
 </ul>
 <hr />
 <h2 id="4-accounts-and-privilege">4. Accounts and privilege<a class="headerlink" href="#4-accounts-and-privilege" title="Permanent link">&para;</a></h2>
 <h3 id="members-of-local-administrators">Members of local Administrators<a class="headerlink" href="#members-of-local-administrators" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>Get-LocalGroupMember -Group "Administrators"</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-LocalGroupMember</span> <span class="n">-Group</span> <span class="s2">"Administrators"</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Unexpected names here are a top priority. Compare to your approved list.</li>
 </ul>
 <h3 id="domain-admins">Domain Admins<a class="headerlink" href="#domain-admins" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>Get-ADGroupMember -Identity "Domain Admins" | Select-Object Name, SamAccountName</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-ADGroupMember</span> <span class="n">-Identity</span> <span class="s2">"Domain Admins"</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">Name</span><span class="p">,</span> <span class="n">SamAccountName</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Requires the RSAT AD tools. Keep this group small; every member is a high-value target.</li>
 </ul>
 <h3 id="accounts-with-passwords-that-never-expire">Accounts with passwords that never expire<a class="headerlink" href="#accounts-with-passwords-that-never-expire" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>Search-ADAccount -PasswordNeverExpires | Select-Object Name, SamAccountName</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Search-ADAccount</span> <span class="n">-PasswordNeverExpires</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">Name</span><span class="p">,</span> <span class="n">SamAccountName</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Often service accounts. Review and rotate to a managed/gMSA account where possible.</li>
 </ul>
 <h3 id="recent-logons-by-account">Recent logons by account<a class="headerlink" href="#recent-logons-by-account" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>Get-LocalUser | Select-Object Name, Enabled, LastLogon</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-LocalUser</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Enabled</span><span class="p">,</span> <span class="n">LastLogon</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Accounts that have never logged on but are enabled are candidates for disabling.</li>
 </ul>
 <h3 id="group-policy-result-what-settings-this-machine-applies">Group Policy result (what settings this machine applies)<a class="headerlink" href="#group-policy-result-what-settings-this-machine-applies" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>gpresult /r</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="n">gpresult</span> <span class="p">/</span><span class="nb">r</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Shows applied GPOs and group memberships for the current user/computer.</li>
 </ul>
 <hr />
 <h2 id="5-malware-and-threat-checks">5. Malware and threat checks<a class="headerlink" href="#5-malware-and-threat-checks" title="Permanent link">&para;</a></h2>
 <h3 id="microsoft-defender-status">Microsoft Defender status<a class="headerlink" href="#microsoft-defender-status" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>Get-MpComputerStatus | Select-Object AMServiceEnabled, AntivirusEnabled, RealTimeProtectionEnabled, AntivirusSignatureLastUpdated</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-MpComputerStatus</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">AMServiceEnabled</span><span class="p">,</span> <span class="n">AntivirusEnabled</span><span class="p">,</span> <span class="n">RealTimeProtectionEnabled</span><span class="p">,</span> <span class="n">AntivirusSignatureLastUpdated</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Confirms Defender is on and signatures are current. Disabled real-time protection is a major alert.</li>
 </ul>
 <h3 id="threat-detection-history">Threat detection history<a class="headerlink" href="#threat-detection-history" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>Get-MpThreatDetection | Select-Object InitialDetectionTime, ThreatName, Resources</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-MpThreatDetection</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">InitialDetectionTime</span><span class="p">,</span> <span class="n">ThreatName</span><span class="p">,</span> <span class="n">Resources</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Lists past detections with the affected file path.</li>
 </ul>
 <h3 id="quick-scan-safe-read-only-on-results">Quick scan (safe, read-only on results)<a class="headerlink" href="#quick-scan-safe-read-only-on-results" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>Start-MpScan -ScanType QuickScan</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Start-MpScan</span> <span class="n">-ScanType</span> <span class="n">QuickScan</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Starts a quick scan. Full scans can take hours and slow the machine; run during quiet time.</li>
 </ul>
 <h3 id="file-hash-check-virustotal-style-lookup">File hash check (VirusTotal-style lookup)<a class="headerlink" href="#file-hash-check-virustotal-style-lookup" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>Get-FileHash -Algorithm SHA256 "C:\Users\Public\suspect.exe"</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-FileHash</span> <span class="n">-Algorithm</span> <span class="n">SHA256</span> <span class="s2">"C:\Users\Public\suspect.exe"</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Produces a SHA-256 fingerprint. Search the hash in your threat intel tool (for example VirusTotal)
   or your SIEM. Hashing does not run the file.</li>
 </ul>
 <h3 id="check-digital-signature">Check digital signature<a class="headerlink" href="#check-digital-signature" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>Get-AuthenticodeSignature "C:\Windows\System32\svchost.exe"</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-AuthenticodeSignature</span> <span class="s2">"C:\Windows\System32\svchost.exe"</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>Status: Valid</code> and a Microsoft publisher means the signature is good. <code>NotSigned</code> or
   <code>HashMismatch</code> on a system file is a serious finding.</li>
 </ul>
 <h3 id="defender-exclusion-review">Defender exclusion review<a class="headerlink" href="#defender-exclusion-review" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Lists paths, processes, and extensions excluded from Defender scanning.</li>
-<li><strong>Example:</strong> <code>Get-MpPreference | Select-Object -ExpandProperty ExclusionPath</code> and <code>Get-MpPreference | Select-Object -ExpandProperty ExclusionProcess</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-MpPreference</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-ExpandProperty</span> <span class="n">ExclusionPath</span>
+<span class="nb">Get-MpPreference</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-ExpandProperty</span> <span class="n">ExclusionProcess</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Attackers who gain admin sometimes add an exclusion for their own tooling's folder so Defender never scans it again. Any exclusion you can't tie to a known, approved application (backup agent, EDR, dev tooling) is a finding — check who added it and when via Event ID 5007 (Defender configuration change) if available.</li>
 </ul>
 <hr />
 <h2 id="6-network-triage-and-firewall">6. Network triage and firewall<a class="headerlink" href="#6-network-triage-and-firewall" title="Permanent link">&para;</a></h2>
 <h3 id="firewall-profiles">Firewall profiles<a class="headerlink" href="#firewall-profiles" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>Get-NetFirewallProfile | Select-Object Name, Enabled, DefaultInboundAction</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-NetFirewallProfile</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Enabled</span><span class="p">,</span> <span class="n">DefaultInboundAction</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> All three profiles (Domain, Private, Public) should be <code>Enabled: True</code>.</li>
 </ul>
 <h3 id="inbound-allow-rules-what-is-opened">Inbound allow rules (what is opened)<a class="headerlink" href="#inbound-allow-rules-what-is-opened" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>Get-NetFirewallRule -Direction Inbound -Action Allow -Enabled True | Select-Object DisplayName, Profile</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-NetFirewallRule</span> <span class="n">-Direction</span> <span class="n">Inbound</span> <span class="n">-Action</span> <span class="n">Allow</span> <span class="n">-Enabled</span> <span class="n">True</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">DisplayName</span><span class="p">,</span> <span class="n">Profile</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Review rules that look broad or unknown. Rules named after tools you do not use are suspicious.</li>
 </ul>
 <h3 id="smb-shares-and-sessions">SMB shares and sessions<a class="headerlink" href="#smb-shares-and-sessions" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>Get-SmbShare</code> and <code>Get-SmbSession</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-SmbShare</span>
+<span class="nb">Get-SmbSession</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Shares other than the defaults, and sessions from unknown IPs, deserve investigation.</li>
 </ul>
 <h3 id="who-is-connected-via-smb-to-this-machine">Who is connected via SMB to this machine<a class="headerlink" href="#who-is-connected-via-smb-to-this-machine" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>Get-SmbOpenFile | Select-Object ClientUserName, ClientComputerName, Path</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-SmbOpenFile</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">ClientUserName</span><span class="p">,</span> <span class="n">ClientComputerName</span><span class="p">,</span> <span class="n">Path</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Shows which remote users have files open right now.</li>
 </ul>
 <h3 id="dns-cache-recent-lookups">DNS cache (recent lookups)<a class="headerlink" href="#dns-cache-recent-lookups" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>Get-DnsClientCache | Select-Object Entry, Data | Select-Object -First 50</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-DnsClientCache</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">Entry</span><span class="p">,</span> <span class="n">Data</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">50</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Shows recently resolved domains. Look for random-looking domains (DGA-style) or known-bad names.</li>
 </ul>
 <h3 id="outbound-rules-and-default-deny-posture">Outbound rules and default-deny posture<a class="headerlink" href="#outbound-rules-and-default-deny-posture" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> <code>Get-NetFirewallRule -Direction Outbound -Action Allow -Enabled True | Select-Object DisplayName, Profile</code> lists what is explicitly allowed out; the opposite query counts how much outbound blocking actually exists.</li>
-<li><strong>Example:</strong> <code>Get-NetFirewallRule -Direction Outbound -Action Block -Enabled True | Measure-Object | Select-Object Count</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-NetFirewallRule</span> <span class="n">-Direction</span> <span class="n">Outbound</span> <span class="n">-Action</span> <span class="n">Block</span> <span class="n">-Enabled</span> <span class="n">True</span> <span class="p">|</span> <span class="nb">Measure-Object</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">Count</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Windows Firewall defaults to <strong>allow all outbound</strong> unless changed — most malware command-and-control traffic leaves a host unimpeded by default. A low or zero count of outbound block rules means there is no outbound filtering at all; recommend moving toward default-deny outbound with explicit allow rules for known-good destinations, especially on servers.</li>
 </ul>
 <hr />
 <h2 id="7-integrity-and-hardening-checks">7. Integrity and hardening checks<a class="headerlink" href="#7-integrity-and-hardening-checks" title="Permanent link">&para;</a></h2>
 <h3 id="system-file-integrity">System file integrity<a class="headerlink" href="#system-file-integrity" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>sfc /scannow</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="n">sfc</span> <span class="p">/</span><span class="n">scannow</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Checks protected system files and repairs them from cache. Run in an elevated shell.</li>
 </ul>
 <h3 id="component-store-repair">Component store repair<a class="headerlink" href="#component-store-repair" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>DISM /Online /Cleanup-Image /RestoreHealth</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="n">DISM</span> <span class="p">/</span><span class="n">Online</span> <span class="p">/</span><span class="n">Cleanup-Image</span> <span class="p">/</span><span class="n">RestoreHealth</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Repairs the Windows component store that <code>sfc</code> uses. Run this before <code>sfc</code> if <code>sfc</code> cannot repair files.</li>
 </ul>
 <h3 id="audit-policy-what-events-are-being-logged">Audit policy (what events are being logged)<a class="headerlink" href="#audit-policy-what-events-are-being-logged" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>auditpol /get /category:*</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="n">auditpol</span> <span class="p">/</span><span class="n">get</span> <span class="p">/</span><span class="n">category</span><span class="p">:*</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Shows which success and failure events are enabled. Missing "Logon" or "Process Creation"
   auditing means you will have blind spots.</li>
 </ul>
 <h3 id="which-audit-subcategories-matter-most">Which audit subcategories matter most<a class="headerlink" href="#which-audit-subcategories-matter-most" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> <code>auditpol /get /category:*</code> dumps every category; this narrows to the handful that catch most attacker activity.</li>
-<li><strong>Example:</strong> <code>auditpol /get /subcategory:"Logon","Process Creation","Security System Extension","Other Object Access Events"</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="n">auditpol</span> <span class="p">/</span><span class="n">get</span> <span class="p">/</span><span class="n">subcategory</span><span class="p">:</span><span class="s2">"Logon"</span><span class="p">,</span><span class="s2">"Process Creation"</span><span class="p">,</span><span class="s2">"Security System Extension"</span><span class="p">,</span><span class="s2">"Other Object Access Events"</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> If you only have budget to fix a few, prioritize <strong>Logon/Logoff</strong> (4624/4625/4634), <strong>Account Logon</strong> (Kerberos, 4768/4769), <strong>Process Creation</strong> (4688, pair with command-line auditing below), <strong>Account Management</strong> (4720/4732), and <strong>Security System Extension</strong> (new SSP/authentication package registration — rare and usually malicious). These five cover most attacker activity.</li>
 </ul>
 <h3 id="enable-command-line-process-auditing-change-needs-admin">Enable command-line process auditing (change, needs admin)<a class="headerlink" href="#enable-command-line-process-auditing-change-needs-admin" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>reg add "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System\Audit" /v ProcessCreationIncludeCmdLine_Enabled /t REG_DWORD /d 1 /f</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="n">reg</span> <span class="n">add</span> <span class="s2">"HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System\Audit"</span> <span class="p">/</span><span class="n">v</span> <span class="n">ProcessCreationIncludeCmdLine_Enabled</span> <span class="p">/</span><span class="n">t</span> <span class="n">REG_DWORD</span> <span class="p">/</span><span class="n">d</span> <span class="n">1</span> <span class="p">/</span><span class="n">f</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Makes event 4688 include command lines. Changes registry; test in a lab first and use Group Policy in production.</li>
 </ul>
 <h3 id="check-smbv1-is-disabled">Check SMBv1 is disabled<a class="headerlink" href="#check-smbv1-is-disabled" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>Get-SmbServerConfiguration | Select-Object EnableSMB1Protocol</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-SmbServerConfiguration</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">EnableSMB1Protocol</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>False</code> is the safe value. SMBv1 is the protocol used by WannaCry-style worms.</li>
 </ul>
 <h3 id="check-rdp-network-level-authentication">Check RDP Network Level Authentication<a class="headerlink" href="#check-rdp-network-level-authentication" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>(Get-ItemProperty 'HKLM:\System\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp').UserAuthentication</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nb">Get-ItemProperty</span> <span class="s1">'HKLM:\System\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp'</span><span class="p">).</span><span class="n">UserAuthentication</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>1</code> = NLA required (safer). <code>0</code> = RDP accepts connections without pre-authentication.</li>
 </ul>
 <h3 id="local-admin-password-uniqueness-concept">Local admin password uniqueness (concept)<a class="headerlink" href="#local-admin-password-uniqueness-concept" title="Permanent link">&para;</a></h3>
@@ -2934,12 +3026,16 @@ Key event IDs to remember:</p>
 <li><strong>Document</strong>: timeline, IOCs, and lessons learned.</li>
 </ol>
 <p>Export a log for evidence:
-- <strong>Example:</strong> <code>wevtutil epl Security C:\IR\Security-2026-12-21.evtx</code>
+- <strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="n">wevtutil</span> <span class="n">epl</span> <span class="n">Security</span> <span class="n">C</span><span class="p">:\</span><span class="n">IR</span><span class="p">\</span><span class="n">Security</span><span class="p">-</span><span class="n">2026</span><span class="p">-</span><span class="n">12</span><span class="p">-</span><span class="n">21</span><span class="p">.</span><span class="n">evtx</span>
+</code></pre></div>
 - <strong>Explain:</strong> <code>epl</code> exports the log to an <code>.evtx</code> file you can open later with Event Viewer. Keep an original copy untouched.</p>
 <h3 id="isolating-a-host-without-losing-evidence">Isolating a host without losing evidence<a class="headerlink" href="#isolating-a-host-without-losing-evidence" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Cuts network access while keeping the machine running, so memory and running-process evidence survive.</li>
-<li><strong>Example:</strong> <code>Get-NetAdapter | Where-Object {$_.Status -eq 'Up'} | Disable-NetAdapter -Confirm:$false</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-NetAdapter</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span><span class="nv">$_</span><span class="p">.</span><span class="n">Status</span> <span class="o">-eq</span> <span class="s1">'Up'</span><span class="p">}</span> <span class="p">|</span> <span class="nb">Disable-NetAdapter</span> <span class="n">-Confirm</span><span class="p">:</span><span class="nv">$false</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>Disable-NetAdapter</code> drops the host off the network at the OS level without a reboot. Prefer EDR-based network containment if it's available — it's faster and reversible from a console — and fall back to this only when EDR isolation isn't an option. <strong>Never power off or reboot</strong> a potentially compromised host before volatile data is collected; that discards memory contents and any in-flight attacker activity.</li>
 </ul>
 <h3 id="preserving-volatile-data-before-anything-else">Preserving volatile data before anything else<a class="headerlink" href="#preserving-volatile-data-before-anything-else" title="Permanent link">&para;</a></h3>
@@ -3012,12 +3108,16 @@ Key event IDs to remember:</p>
 </table>
 <h3 id="querying-sysmon-process-creation-events">Querying Sysmon process-creation events<a class="headerlink" href="#querying-sysmon-process-creation-events" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>Get-WinEvent -LogName "Microsoft-Windows-Sysmon/Operational" -FilterXPath "*[System[EventID=1]]" -MaxEvents 20 | Select-Object TimeCreated, Message</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-WinEvent</span> <span class="n">-LogName</span> <span class="s2">"Microsoft-Windows-Sysmon/Operational"</span> <span class="n">-FilterXPath</span> <span class="s2">"*[System[EventID=1]]"</span> <span class="n">-MaxEvents</span> <span class="n">20</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">TimeCreated</span><span class="p">,</span> <span class="n">Message</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>-FilterXPath</code> is faster than <code>Where-Object</code> on large Sysmon logs. Event ID 1 includes a <code>Hashes</code> field — pivot a suspicious hash straight into threat intel.</li>
 </ul>
 <h3 id="querying-sysmon-for-credential-access-indicators">Querying Sysmon for credential-access indicators<a class="headerlink" href="#querying-sysmon-for-credential-access-indicators" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>Get-WinEvent -LogName "Microsoft-Windows-Sysmon/Operational" -FilterXPath "*[System[EventID=10]] and *[EventData[Data[@Name='TargetImage']='C:\Windows\system32\lsass.exe']]" -MaxEvents 20</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-WinEvent</span> <span class="n">-LogName</span> <span class="s2">"Microsoft-Windows-Sysmon/Operational"</span> <span class="n">-FilterXPath</span> <span class="s2">"*[System[EventID=10]] and *[EventData[Data[@Name='TargetImage']='C:\Windows\system32\lsass.exe']]"</span> <span class="n">-MaxEvents</span> <span class="n">20</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Filters Event ID 10 (<code>ProcessAccess</code>) down to handles opened specifically against <code>lsass.exe</code> — the single highest-value Sysmon query for catching credential-dumping attempts (see <a href="../windows-red-team/">Windows Red Team - Section 9</a> for why this matters from the attacker's side).</li>
 </ul>
 <hr />
@@ -3032,13 +3132,17 @@ Key event IDs to remember:</p>
 <h3 id="script-block-logging">Script block logging<a class="headerlink" href="#script-block-logging" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Logs the full text of PowerShell script blocks as they execute, as Event ID 4104 — including content reconstructed from obfuscated or encoded commands.</li>
-<li><strong>Example (GPO path):</strong> <code>Administrative Templates &gt; Windows Components &gt; Windows PowerShell &gt; Turn on PowerShell Script Block Logging</code></li>
+<li><strong>Example (GPO path):</strong>
+  <div class="highlight"><pre><span></span><code><span class="n">Administrative</span> <span class="n">Templates</span> <span class="p">&gt;</span> <span class="n">Windows</span> <span class="n">Components</span> <span class="p">&gt;</span> <span class="n">Windows</span> <span class="n">PowerShell</span> <span class="p">&gt;</span> <span class="n">Turn</span> <span class="n">on</span> <span class="n">PowerShell</span> <span class="n">Script</span> <span class="n">Block</span> <span class="n">Logging</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> This is the single most valuable PowerShell logging setting — it defeats most "just base64-encode it" evasion attempts, because PowerShell logs the de-obfuscated content right before it runs.</li>
 </ul>
 <h3 id="where-the-logs-land-and-how-to-search-them">Where the logs land and how to search them<a class="headerlink" href="#where-the-logs-land-and-how-to-search-them" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Both log types write to <code>Microsoft-Windows-PowerShell/Operational</code> — script block logging as Event ID 4104, module logging as Event ID 4103.</li>
-<li><strong>Example:</strong> <code>Get-WinEvent -LogName "Microsoft-Windows-PowerShell/Operational" -FilterXPath "*[System[(EventID=4104)]]" -MaxEvents 50 | Select-Object TimeCreated, Message</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-WinEvent</span> <span class="n">-LogName</span> <span class="s2">"Microsoft-Windows-PowerShell/Operational"</span> <span class="n">-FilterXPath</span> <span class="s2">"*[System[(EventID=4104)]]"</span> <span class="n">-MaxEvents</span> <span class="n">50</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">TimeCreated</span><span class="p">,</span> <span class="n">Message</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Search <code>Message</code> for suspicious cmdlets (<code>Invoke-Expression</code>, <code>DownloadString</code>, <code>FromBase64String</code>, <code>-EncodedCommand</code>) — these appear in plain text in the logged script block even when the original command line looked obfuscated.</li>
 </ul>
 <hr />
@@ -3046,18 +3150,24 @@ Key event IDs to remember:</p>
 <h3 id="get-hotfix-quick-local-check"><code>Get-HotFix</code> (quick local check)<a class="headerlink" href="#get-hotfix-quick-local-check" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Lists installed updates on the local machine.</li>
-<li><strong>Example:</strong> <code>Get-HotFix | Sort-Object InstalledOn -Descending | Select-Object -First 10</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-HotFix</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">InstalledOn</span> <span class="n">-Descending</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">10</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> A fleet-wide version of this check (via your patch management tool or a scripted sweep) is how you confirm patch compliance after a push, not just on one box.</li>
 </ul>
 <h3 id="wsus-patch-status-check">WSUS / patch status check<a class="headerlink" href="#wsus-patch-status-check" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Reconstructs the readable Windows Update log from ETW traces, showing the Update Agent's detection and installation state.</li>
-<li><strong>Example:</strong> <code>Get-WindowsUpdateLog -LogPath C:\IR\WindowsUpdate.log</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-WindowsUpdateLog</span> <span class="n">-LogPath</span> <span class="n">C</span><span class="p">:\</span><span class="n">IR</span><span class="p">\</span><span class="n">WindowsUpdate</span><span class="p">.</span><span class="n">log</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Use this when a host seems stuck not receiving patches — look for repeated failures or a stale "last successful scan" time, which often indicates a broken WSUS client registration rather than a genuinely missing patch.</li>
 </ul>
 <h3 id="checking-for-pending-reboots-patches-installed-but-not-active">Checking for pending reboots (patches installed but not active)<a class="headerlink" href="#checking-for-pending-reboots-patches-installed-but-not-active" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Example:</strong> <code>Test-Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending"</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Test-Path</span> <span class="s2">"HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending"</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>True</code> means updates are installed but waiting on a restart to take effect — a host can look "patched" in reporting while still running the old, vulnerable binaries in memory.</li>
 </ul>
 <hr />
@@ -3065,13 +3175,17 @@ Key event IDs to remember:</p>
 <h3 id="get-bitlockervolume"><code>Get-BitLockerVolume</code><a class="headerlink" href="#get-bitlockervolume" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> PowerShell-native view of BitLocker protection status for all volumes.</li>
-<li><strong>Example:</strong> <code>Get-BitLockerVolume | Select-Object MountPoint, VolumeStatus, EncryptionPercentage, ProtectionStatus</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-BitLockerVolume</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">MountPoint</span><span class="p">,</span> <span class="n">VolumeStatus</span><span class="p">,</span> <span class="n">EncryptionPercentage</span><span class="p">,</span> <span class="n">ProtectionStatus</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>ProtectionStatus: Off</code> on a volume that should be encrypted (especially laptops) is a reportable gap — it is a direct data-exposure risk if the device is lost or stolen.</li>
 </ul>
 <h3 id="manage-bde-status"><code>manage-bde -status</code><a class="headerlink" href="#manage-bde-status" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Legacy command-line equivalent, useful on servers or when the BitLocker PowerShell module isn't loaded.</li>
-<li><strong>Example:</strong> <code>manage-bde -status C:</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="n">manage-bde</span> <span class="n">-status</span> <span class="n">C</span><span class="p">:</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Shows the same protection status plus the key protector types in use (TPM, TPM+PIN, recovery password). Confirm a recovery key is escrowed (AD or Azure AD) before relying on BitLocker in an incident — without an escrowed key, a locked drive can become unrecoverable.</li>
 </ul>
 <hr />
@@ -3080,21 +3194,28 @@ Key event IDs to remember:</p>
 <ul>
 <li><strong>What it does:</strong> Checks and sets whether RDP requires Network Level Authentication before a session is established.</li>
 <li><strong>Use case:</strong> NLA is the single highest-value RDP hardening setting — check it on every host that accepts RDP, and fix any that don't enforce it.</li>
-<li><strong>Example:</strong> <code>Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp' -Name UserAuthentication -Value 1</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Set-ItemProperty</span> <span class="n">-Path</span> <span class="s1">'HKLM:\System\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp'</span> <span class="n">-Name</span> <span class="n">UserAuthentication</span> <span class="n">-Value</span> <span class="n">1</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Setting <code>UserAuthentication</code> to <code>1</code> requires NLA (see the read-only check for this same value in Section 7). Changing this registry value directly works but doesn't survive a GPO refresh if Group Policy manages RDP settings elsewhere — prefer <code>Computer Configuration &gt; Administrative Templates &gt; Windows Components &gt; Remote Desktop Services &gt; Remote Desktop Session Host &gt; Security &gt; Require user authentication for remote connections</code> in production, and use the direct edit only for a one-off lab/test box.</li>
 </ul>
 <h3 id="restricting-winrm-to-specific-hosts">Restricting WinRM to specific hosts<a class="headerlink" href="#restricting-winrm-to-specific-hosts" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> <code>TrustedHosts</code> controls which remote hosts a <em>client</em> machine is allowed to connect to over WinRM without Kerberos mutual authentication (relevant mainly in workgroup/non-domain scenarios).</li>
 <li><strong>Use case:</strong> Understanding the caveat here matters because <code>TrustedHosts</code> is a client-side setting, not a server-side access control — it does not restrict who can connect <em>to</em> this machine's WinRM listener.</li>
-<li><strong>Example:</strong> <code>Set-Item WSMan:\localhost\Client\TrustedHosts -Value "WS01,WS02" -Force</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Set-Item</span> <span class="n">WSMan</span><span class="p">:\</span><span class="n">localhost</span><span class="p">\</span><span class="n">Client</span><span class="p">\</span><span class="n">TrustedHosts</span> <span class="n">-Value</span> <span class="s2">"WS01,WS02"</span> <span class="n">-Force</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> On a domain, Kerberos already provides mutual authentication for WinRM and <code>TrustedHosts</code> is rarely needed there. Restricting <em>inbound</em> WinRM access instead means Windows Firewall rules scoped to specific source IPs, and/or <code>Set-Item WSMan:\localhost\Service\IPv4Filter</code> to limit which addresses the listener accepts connections from.</li>
 </ul>
 <h3 id="disabling-winrm-if-unused">Disabling WinRM if unused<a class="headerlink" href="#disabling-winrm-if-unused" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Stops the WinRM service and removes its listener, closing ports 5985/5986.</li>
 <li><strong>Use case:</strong> If a host has no legitimate need for PowerShell remoting (common on workstations, less so on servers), disabling it removes an entire lateral-movement avenue (see the <a href="../windows-red-team/">red team guide's WinRM section</a>).</li>
-<li><strong>Example:</strong> <code>Disable-PSRemoting -Force</code> then <code>Stop-Service WinRM; Set-Service WinRM -StartupType Disabled</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Disable-PSRemoting</span> <span class="n">-Force</span>
+<span class="nb">Stop-Service</span> <span class="n">WinRM</span><span class="p">;</span> <span class="nb">Set-Service</span> <span class="n">WinRM</span> <span class="n">-StartupType</span> <span class="n">Disabled</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>Disable-PSRemoting -Force</code> removes the listener and tightens remote-access permissions; stopping and disabling the service closes it fully. Confirm nothing in your environment (management tooling, monitoring agents) depends on WinRM before disabling it fleet-wide.</li>
 </ul>
 <hr />
@@ -3109,7 +3230,10 @@ Key event IDs to remember:</p>
 <ul>
 <li><strong>What it does (concept):</strong> <code>Get-AdmPwdPassword</code> (legacy LAPS cmdlet, from the LAPS PowerShell module) reads the current LAPS-managed local admin password for a computer object — but only for accounts explicitly delegated read access to that attribute.</li>
 <li><strong>Use case:</strong> Confirming LAPS coverage is a hardening check: run it, if you hold legitimate delegated rights, against a sample of machines to confirm passwords are actually rotating, not just that the module is installed.</li>
-<li><strong>Example:</strong> <code>Get-AdmPwdPassword -ComputerName WS01</code> (legacy) or <code>Get-LapsADPassword -Identity WS01 -AsPlainText</code> (Windows LAPS)</li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-AdmPwdPassword</span> <span class="n">-ComputerName</span> <span class="n">WS01</span>
+<span class="nb">Get-LapsADPassword</span> <span class="n">-Identity</span> <span class="n">WS01</span> <span class="n">-AsPlainText</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> A successful result with a recent <code>ExpirationTimestamp</code> confirms LAPS is actively managing that machine. Treat the returned password itself as sensitive — don't paste it into notes or tickets in plaintext.</li>
 </ul>
 <hr />
@@ -3138,7 +3262,9 @@ Key event IDs to remember:</p>
 <h3 id="get-computerinfo-deviceguard-fields"><code>Get-ComputerInfo</code> (DeviceGuard fields)<a class="headerlink" href="#get-computerinfo-deviceguard-fields" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Returns a large object of system information, including the <code>DeviceGuard*</code> fields that report Credential Guard and Virtualization-Based Security (VBS) status.</li>
-<li><strong>Example:</strong> <code>Get-ComputerInfo | Select-Object DeviceGuardSmartStatus, DeviceGuardSecurityServicesConfigured, DeviceGuardSecurityServicesRunning</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-ComputerInfo</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">DeviceGuardSmartStatus</span><span class="p">,</span> <span class="n">DeviceGuardSecurityServicesConfigured</span><span class="p">,</span> <span class="n">DeviceGuardSecurityServicesRunning</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>DeviceGuardSecurityServicesRunning</code> containing <code>CredentialGuard</code> confirms it is actually active, not just configured. A mismatch between <code>...Configured</code> and <code>...Running</code> (configured but not running) usually means a hardware/firmware requirement (e.g. virtualization not enabled in UEFI) is blocking it.</li>
 </ul>
 <h3 id="what-credential-guard-protects-against">What Credential Guard protects against<a class="headerlink" href="#what-credential-guard-protects-against" title="Permanent link">&para;</a></h3>
@@ -3159,13 +3285,17 @@ Key event IDs to remember:</p>
 <ul>
 <li><strong>What it does:</strong> Event 4769 logs every Kerberos service ticket request. Kerberoasting tools typically request tickets using RC4 encryption (<code>0x17</code>) even when the domain supports AES, because RC4 hashes crack dramatically faster offline.</li>
 <li><strong>Use case:</strong> A spike of 4769 events for many different SPN accounts from a single source, especially with RC4 encryption, is a strong Kerberoasting indicator (see the <a href="../windows-red-team/">red team guide's conceptual Kerberoasting entry</a> for the attacker-side explanation).</li>
-<li><strong>Example:</strong> <code>Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4769; StartTime=(Get-Date).AddHours(-24)} | Where-Object { $_.Message -match 'Ticket Encryption Type:\s+0x17' } | Select-Object TimeCreated, Message -First 30</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-WinEvent</span> <span class="n">-FilterHashtable</span> <span class="p">@{</span><span class="n">LogName</span><span class="p">=</span><span class="s1">'Security'</span><span class="p">;</span> <span class="n">Id</span><span class="p">=</span><span class="n">4769</span><span class="p">;</span> <span class="n">StartTime</span><span class="p">=(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddHours</span><span class="p">(-</span><span class="n">24</span><span class="p">)}</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Message</span> <span class="o">-match</span> <span class="s1">'Ticket Encryption Type:\s+0x17'</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">TimeCreated</span><span class="p">,</span> <span class="n">Message</span> <span class="n">-First</span> <span class="n">30</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>0x17</code> is RC4-HMAC; <code>0x12</code> is AES256 (the expected modern default). A legitimate service occasionally using RC4 for compatibility is normal in small numbers — many distinct SPNs roasted in a short window from one account is the actual signal, not a single RC4 ticket.</li>
 </ul>
 <h3 id="detecting-as-rep-roasting-via-event-id-4768">Detecting AS-REP Roasting via Event ID 4768<a class="headerlink" href="#detecting-as-rep-roasting-via-event-id-4768" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Event 4768 logs TGT requests (the initial authentication). AS-REP Roasting shows up here because the request succeeds without the usual preauthentication data.</li>
-<li><strong>Example:</strong> <code>Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4768; StartTime=(Get-Date).AddHours(-24)} | Where-Object { $_.Message -match 'Pre-Authentication Type:\s+0' -or $_.Message -match 'Ticket Encryption Type:\s+0x17' } | Select-Object TimeCreated, Message -First 30</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-WinEvent</span> <span class="n">-FilterHashtable</span> <span class="p">@{</span><span class="n">LogName</span><span class="p">=</span><span class="s1">'Security'</span><span class="p">;</span> <span class="n">Id</span><span class="p">=</span><span class="n">4768</span><span class="p">;</span> <span class="n">StartTime</span><span class="p">=(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddHours</span><span class="p">(-</span><span class="n">24</span><span class="p">)}</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Message</span> <span class="o">-match</span> <span class="s1">'Pre-Authentication Type:\s+0'</span> <span class="o">-or</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Message</span> <span class="o">-match</span> <span class="s1">'Ticket Encryption Type:\s+0x17'</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">TimeCreated</span><span class="p">,</span> <span class="n">Message</span> <span class="n">-First</span> <span class="n">30</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Combine this detection with the preventive check from the <a href="../windows-red-team/">red team guide</a> (finding accounts with preauth disabled) — if your "do not require preauth" account list is empty or tightly controlled, 4768 events matching this pattern should be rare enough to investigate every time.</li>
 </ul>
 <h3 id="baselining-spn-accounts-to-cut-false-positives">Baselining SPN accounts to cut false positives<a class="headerlink" href="#baselining-spn-accounts-to-cut-false-positives" title="Permanent link">&para;</a></h3>
@@ -3179,7 +3309,10 @@ Key event IDs to remember:</p>
 <h3 id="get-mppreference-asr-rule-status"><code>Get-MpPreference</code> (ASR rule status)<a class="headerlink" href="#get-mppreference-asr-rule-status" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Returns Defender's configuration, including which ASR rules are configured and in what mode (block, audit, warn, or disabled).</li>
-<li><strong>Example:</strong> <code>Get-MpPreference | Select-Object -ExpandProperty AttackSurfaceReductionRules_Ids</code> and <code>Get-MpPreference | Select-Object -ExpandProperty AttackSurfaceReductionRules_Actions</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">Get-MpPreference</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-ExpandProperty</span> <span class="n">AttackSurfaceReductionRules_Ids</span>
+<span class="nb">Get-MpPreference</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-ExpandProperty</span> <span class="n">AttackSurfaceReductionRules_Actions</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> The two arrays line up by index — a rule GUID in <code>_Ids</code> at position N corresponds to the action in <code>_Actions</code> at position N (<code>0</code>=Disabled, <code>1</code>=Block, <code>2</code>=Audit, <code>6</code>=Warn). Cross-reference GUIDs against Microsoft's published ASR rule list to know which rule is which.</li>
 </ul>
 <h3 id="why-asr-rules-block-common-lolbin-abuse-patterns">Why ASR rules block common LOLBin abuse patterns<a class="headerlink" href="#why-asr-rules-block-common-lolbin-abuse-patterns" title="Permanent link">&para;</a></h3>

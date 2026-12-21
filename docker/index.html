@@ -1902,7 +1902,9 @@ network, never exposed to a production LAN, without explicit authorization.</p>
 <h3 id="docker-version"><code>docker version</code><a class="headerlink" href="#docker-version" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Shows the installed client and server (daemon) versions.</li>
-<li><strong>Example:</strong> <code>docker version</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>version
+</code></pre></div></li>
 <li><strong>Explain:</strong> Confirms the Docker daemon is actually running and reachable, not just that the CLI
   is installed.</li>
 </ul>
@@ -1910,7 +1912,9 @@ network, never exposed to a production LAN, without explicit authorization.</p>
 <ul>
 <li><strong>What it does:</strong> Shows daemon-level details: number of containers/images, storage driver,
   resource limits.</li>
-<li><strong>Example:</strong> <code>docker info</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>info
+</code></pre></div></li>
 <li><strong>Explain:</strong> Useful for a quick sanity check before starting a lab session, especially on a
   resource-constrained laptop.</li>
 </ul>
@@ -1920,7 +1924,9 @@ network, never exposed to a production LAN, without explicit authorization.</p>
 <ul>
 <li><strong>What it does:</strong> Creates and starts a container from an image.</li>
 <li><strong>Use case:</strong> Launching a tool or a vulnerable app for a lab session.</li>
-<li><strong>Example:</strong> <code>docker run -d -it -p 8080:80 -v $(pwd)/data:/data --name labapp nginx</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>-it<span class="w"> </span>-p<span class="w"> </span><span class="m">8080</span>:80<span class="w"> </span>-v<span class="w"> </span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span>/data:/data<span class="w"> </span>--name<span class="w"> </span>labapp<span class="w"> </span>nginx
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>-d</code> runs detached (background). <code>-it</code> allocates an interactive TTY (for a shell).
   <code>-p 8080:80</code> maps host port 8080 to container port 80. <code>-v $(pwd)/data:/data</code> mounts a host
   folder into the container. <code>--name</code> gives it a friendly name instead of a random one.</li>
@@ -1928,14 +1934,18 @@ network, never exposed to a production LAN, without explicit authorization.</p>
 <h3 id="docker-ps"><code>docker ps</code><a class="headerlink" href="#docker-ps" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Lists running containers.</li>
-<li><strong>Example:</strong> <code>docker ps -a</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>ps<span class="w"> </span>-a
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>-a</code> includes stopped containers too, useful for finding a container you forgot to
   clean up.</li>
 </ul>
 <h3 id="docker-stop-docker-rm"><code>docker stop</code> / <code>docker rm</code><a class="headerlink" href="#docker-stop-docker-rm" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Stops a running container, or removes a stopped one.</li>
-<li><strong>Example:</strong> <code>docker stop labapp &amp;&amp; docker rm labapp</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>stop<span class="w"> </span>labapp<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>docker<span class="w"> </span>rm<span class="w"> </span>labapp
+</code></pre></div></li>
 <li><strong>Explain:</strong> A container isn't fully gone until <code>rm</code>'d — <code>stop</code> just halts its process.</li>
 </ul>
 <hr />
@@ -1943,7 +1953,10 @@ network, never exposed to a production LAN, without explicit authorization.</p>
 <h3 id="docker-pull-docker-images"><code>docker pull</code> / <code>docker images</code><a class="headerlink" href="#docker-pull-docker-images" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Downloads an image from a registry, or lists images already on disk.</li>
-<li><strong>Example:</strong> <code>docker pull bkimminich/juice-shop</code> then <code>docker images</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>pull<span class="w"> </span>bkimminich/juice-shop
+docker<span class="w"> </span>images
+</code></pre></div></li>
 <li><strong>Explain:</strong> Pulling in advance avoids delays during a timed lab exercise or CTF.</li>
 </ul>
 <h3 id="docker-build-a-minimal-dockerfile"><code>docker build</code> — a minimal Dockerfile<a class="headerlink" href="#docker-build-a-minimal-dockerfile" title="Permanent link">&para;</a></h3>
@@ -1964,7 +1977,9 @@ network, never exposed to a production LAN, without explicit authorization.</p>
 <h3 id="docker-rmi"><code>docker rmi</code><a class="headerlink" href="#docker-rmi" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Removes an image from local disk.</li>
-<li><strong>Example:</strong> <code>docker rmi mini-kali</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>rmi<span class="w"> </span>mini-kali
+</code></pre></div></li>
 <li><strong>Explain:</strong> Fails if a container still references the image — remove the container first.</li>
 </ul>
 <hr />
@@ -1974,7 +1989,9 @@ network, never exposed to a production LAN, without explicit authorization.</p>
 <li><strong>What it does:</strong> Runs OWASP Juice Shop, a deliberately vulnerable web app, in one command.</li>
 <li><strong>Use case:</strong> Practicing web app testing techniques (XSS, IDOR, SQLi) without installing anything
   on the host.</li>
-<li><strong>Example:</strong> <code>docker run -d -p 3000:3000 bkimminich/juice-shop</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>-p<span class="w"> </span><span class="m">3000</span>:3000<span class="w"> </span>bkimminich/juice-shop
+</code></pre></div></li>
 <li><strong>Explain:</strong> Browse to <code>http://localhost:3000</code> once it's running. Tear it down and re-run for a
   clean state between attempts.</li>
 </ul>
@@ -1983,7 +2000,9 @@ network, never exposed to a production LAN, without explicit authorization.</p>
 <li><strong>What it does:</strong> Runs a scanning tool from a container instead of installing it locally.</li>
 <li><strong>Use case:</strong> Quick, disposable tooling for a one-off engagement without polluting the host with
   dependencies.</li>
-<li><strong>Example:</strong> <code>docker run --rm instrumentisto/nmap -sV 10.0.0.0/24</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>instrumentisto/nmap<span class="w"> </span>-sV<span class="w"> </span><span class="m">10</span>.0.0.0/24
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>--rm</code> automatically deletes the container once it exits, since you only need the
   output. This pattern is convenient for engagements where you want the tool available instantly
   and gone afterward.</li>
@@ -1994,8 +2013,10 @@ network, never exposed to a production LAN, without explicit authorization.</p>
 <ul>
 <li><strong>What it does:</strong> Lists, creates, and inspects Docker networks.</li>
 <li><strong>Use case:</strong> Isolating a lab's attacker/victim containers from the host's real LAN.</li>
-<li><strong>Example:</strong> <code>docker network create --driver bridge lab-net</code> then
-  <code>docker run -d --network lab-net --name victim bkimminich/juice-shop</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>network<span class="w"> </span>create<span class="w"> </span>--driver<span class="w"> </span>bridge<span class="w"> </span>lab-net
+docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--network<span class="w"> </span>lab-net<span class="w"> </span>--name<span class="w"> </span>victim<span class="w"> </span>bkimminich/juice-shop
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>docker network inspect lab-net</code> shows which containers are attached and their IPs.</li>
 </ul>
 <h3 id="bridge-vs-host-vs-none-drivers">Bridge vs host vs none drivers<a class="headerlink" href="#bridge-vs-host-vs-none-drivers" title="Permanent link">&para;</a></h3>
@@ -2004,7 +2025,9 @@ network, never exposed to a production LAN, without explicit authorization.</p>
   via NAT; <code>host</code> shares the host's network stack directly; <code>none</code> disables networking entirely.</li>
 <li><strong>Use case:</strong> For containers running untrusted or exploit code, <code>none</code> or a dedicated isolated
   <code>bridge</code> network keeps traffic from reaching the host's real network.</li>
-<li><strong>Example:</strong> <code>docker run --network none --rm suspicious-tool</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--network<span class="w"> </span>none<span class="w"> </span>--rm<span class="w"> </span>suspicious-tool
+</code></pre></div></li>
 <li><strong>Explain:</strong> Avoid <code>--network host</code> for anything untrusted — it removes Docker's network
   isolation entirely, putting the container directly on the host's interfaces.</li>
 </ul>
@@ -2039,7 +2062,10 @@ network, never exposed to a production LAN, without explicit authorization.</p>
 <h3 id="docker-compose-up-down"><code>docker compose up</code> / <code>down</code><a class="headerlink" href="#docker-compose-up-down" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Starts (or stops and removes) every service defined in the compose file.</li>
-<li><strong>Example:</strong> <code>docker compose up -d</code> and <code>docker compose down</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
+docker<span class="w"> </span>compose<span class="w"> </span>down
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>-d</code> runs detached, matching <code>docker run -d</code>. <code>down</code> also removes the networks
   Compose created, leaving a clean slate for the next session.</li>
 </ul>
@@ -2089,14 +2115,18 @@ network, never exposed to a production LAN, without explicit authorization.</p>
 <ul>
 <li><strong>What it does:</strong> Removes stopped containers, unused networks, dangling images, and build cache.</li>
 <li><strong>Use case:</strong> Reclaiming disk space after a lab session or CTF.</li>
-<li><strong>Example:</strong> <code>docker system prune -a</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>system<span class="w"> </span>prune<span class="w"> </span>-a
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>-a</code> also removes unused images, not just dangling ones — use without <code>-a</code> first if
   unsure what you'll need again.</li>
 </ul>
 <h3 id="docker-volume-prune"><code>docker volume prune</code><a class="headerlink" href="#docker-volume-prune" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Removes volumes not currently used by any container.</li>
-<li><strong>Example:</strong> <code>docker volume prune</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>volume<span class="w"> </span>prune
+</code></pre></div></li>
 <li><strong>Explain:</strong> Run this after <code>docker system prune</code> if a lab database or app stored data in a named
   volume you no longer need.</li>
 </ul>

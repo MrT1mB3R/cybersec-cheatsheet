@@ -1980,7 +1980,9 @@ noted where useful.</p>
 <li><strong>What it does:</strong> Confirms VirtualBox and its version are installed and working.</li>
 <li><strong>Use case:</strong> First check after install, and when troubleshooting a feature that depends on a
   specific version.</li>
-<li><strong>Example:</strong> <code>VBoxManage --version</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>VBoxManage<span class="w"> </span>--version
+</code></pre></div></li>
 <li><strong>Explain:</strong> Returns the installed VirtualBox version string (e.g. <code>7.0.18r162988</code>). Mismatches
   between this and an installed Extension Pack version are a common source of errors.</li>
 </ul>
@@ -1988,7 +1990,9 @@ noted where useful.</p>
 <ul>
 <li><strong>What it does:</strong> Adds USB 2.0/3.0 support, RDP, PXE boot for Intel NICs, and disk encryption.</li>
 <li><strong>Use case:</strong> Needed if a lab VM requires USB passthrough or you want to RDP into a headless VM.</li>
-<li><strong>Example:</strong> <code>VBoxManage list extpacks</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>VBoxManage<span class="w"> </span>list<span class="w"> </span>extpacks
+</code></pre></div></li>
 <li><strong>Explain:</strong> Lists installed extension packs and their versions. Install with
   <code>VBoxManage extpack install &lt;file&gt;.vbox-extpack</code>; the version must match your VirtualBox version
   exactly.</li>
@@ -1998,14 +2002,18 @@ noted where useful.</p>
 <h3 id="vboxmanage-createvm"><code>VBoxManage createvm</code><a class="headerlink" href="#vboxmanage-createvm" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Creates a new VM definition and registers it.</li>
-<li><strong>Example:</strong> <code>VBoxManage createvm --name "Victim-Win10" --ostype "Windows10_64" --register</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>VBoxManage<span class="w"> </span>createvm<span class="w"> </span>--name<span class="w"> </span><span class="s2">"Victim-Win10"</span><span class="w"> </span>--ostype<span class="w"> </span><span class="s2">"Windows10_64"</span><span class="w"> </span>--register
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>--ostype</code> picks sane defaults for the guest OS (run <code>VBoxManage list ostypes</code> to see
   valid values). <code>--register</code> makes the VM visible in VirtualBox Manager immediately.</li>
 </ul>
 <h3 id="vboxmanage-modifyvm"><code>VBoxManage modifyvm</code><a class="headerlink" href="#vboxmanage-modifyvm" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Changes VM settings such as memory and CPU count.</li>
-<li><strong>Example:</strong> <code>VBoxManage modifyvm "Victim-Win10" --memory 4096 --cpus 2 --ioapic on</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>VBoxManage<span class="w"> </span>modifyvm<span class="w"> </span><span class="s2">"Victim-Win10"</span><span class="w"> </span>--memory<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--cpus<span class="w"> </span><span class="m">2</span><span class="w"> </span>--ioapic<span class="w"> </span>on
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>--memory</code> is in MB. <code>--cpus</code> sets virtual CPU count. <code>--ioapic on</code> is required for
   multi-core guests and most 64-bit OSes to boot correctly.</li>
 </ul>
@@ -2014,7 +2022,9 @@ noted where useful.</p>
 <h3 id="vboxmanage-createhd-createmedium"><code>VBoxManage createhd</code> / <code>createmedium</code><a class="headerlink" href="#vboxmanage-createhd-createmedium" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Creates a new virtual disk image.</li>
-<li><strong>Example:</strong> <code>VBoxManage createmedium disk --filename "D:\Labs\Victim-Win10.vdi" --size 61440 --format VDI</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>VBoxManage<span class="w"> </span>createmedium<span class="w"> </span>disk<span class="w"> </span>--filename<span class="w"> </span><span class="s2">"D:\Labs\Victim-Win10.vdi"</span><span class="w"> </span>--size<span class="w"> </span><span class="m">61440</span><span class="w"> </span>--format<span class="w"> </span>VDI
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>--size</code> is in MB (61440 MB = 60 GB). <code>createhd</code> is the older alias for the same
   operation; <code>createmedium</code> is the current, more general command.</li>
 </ul>
@@ -2032,7 +2042,9 @@ VBoxManage storageattach "Victim-Win10" --storagectl "SATA Controller" --port 0 
 <h3 id="attaching-an-iso">Attaching an ISO<a class="headerlink" href="#attaching-an-iso" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Mounts an installer ISO to a virtual optical drive.</li>
-<li><strong>Example:</strong> <code>VBoxManage storageattach "Victim-Win10" --storagectl "SATA Controller" --port 1 --device 0 --type dvddrive --medium "D:\ISOs\Win10_22H2.iso"</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>VBoxManage<span class="w"> </span>storageattach<span class="w"> </span><span class="s2">"Victim-Win10"</span><span class="w"> </span>--storagectl<span class="w"> </span><span class="s2">"SATA Controller"</span><span class="w"> </span>--port<span class="w"> </span><span class="m">1</span><span class="w"> </span>--device<span class="w"> </span><span class="m">0</span><span class="w"> </span>--type<span class="w"> </span>dvddrive<span class="w"> </span>--medium<span class="w"> </span><span class="s2">"D:\ISOs\Win10_22H2.iso"</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Use a separate port from the hard disk. Unmount later with <code>--medium emptydrive</code>.</li>
 </ul>
 <hr />
@@ -2045,7 +2057,9 @@ exploit traffic reach your real network.</p>
   and no visibility to other devices on your LAN.</li>
 <li><strong>Use case:</strong> A VM that needs to download tools or updates but should not be directly reachable, and
   does not need to talk to another lab VM.</li>
-<li><strong>Example:</strong> <code>VBoxManage modifyvm "Attacker-Kali" --nic1 nat</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>VBoxManage<span class="w"> </span>modifyvm<span class="w"> </span><span class="s2">"Attacker-Kali"</span><span class="w"> </span>--nic1<span class="w"> </span>nat
+</code></pre></div></li>
 <li><strong>Explain:</strong> Simple and safe for single-VM internet access, but two VMs each on their own NAT cannot
   see each other — not suitable for an attacker/victim pair that needs to interact.</li>
 </ul>
@@ -2055,7 +2069,9 @@ exploit traffic reach your real network.</p>
   with its own IP.</li>
 <li><strong>Use case:</strong> Rarely appropriate for offensive testing labs. Avoid for anything running malware or
   exploit code.</li>
-<li><strong>Example:</strong> <code>VBoxManage modifyvm "Victim-Win10" --nic1 bridged --bridgeadapter1 "Ethernet"</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>VBoxManage<span class="w"> </span>modifyvm<span class="w"> </span><span class="s2">"Victim-Win10"</span><span class="w"> </span>--nic1<span class="w"> </span>bridged<span class="w"> </span>--bridgeadapter1<span class="w"> </span><span class="s2">"Ethernet"</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Traffic from the VM is indistinguishable from traffic from your real machine on the
   LAN — this is the mode most likely to cause real-world harm if a lab VM is compromised or hostile.</li>
 </ul>
@@ -2064,8 +2080,10 @@ exploit traffic reach your real network.</p>
 <li><strong>What it does:</strong> Connects VMs to each other on a private virtual network with no path to the host
   or the internet.</li>
 <li><strong>Use case:</strong> The standard choice for an attacker/victim pair in a malware or exploit lab.</li>
-<li><strong>Example:</strong> <code>VBoxManage modifyvm "Attacker-Kali" --nic1 intnet --intnet1 "lab-net"</code> and
-  <code>VBoxManage modifyvm "Victim-Win10" --nic1 intnet --intnet1 "lab-net"</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>VBoxManage<span class="w"> </span>modifyvm<span class="w"> </span><span class="s2">"Attacker-Kali"</span><span class="w"> </span>--nic1<span class="w"> </span>intnet<span class="w"> </span>--intnet1<span class="w"> </span><span class="s2">"lab-net"</span>
+VBoxManage<span class="w"> </span>modifyvm<span class="w"> </span><span class="s2">"Victim-Win10"</span><span class="w"> </span>--nic1<span class="w"> </span>intnet<span class="w"> </span>--intnet1<span class="w"> </span><span class="s2">"lab-net"</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Both VMs must use the same <code>--intnet1</code> name to see each other. Nothing outside the
   named internal network — not the host, not the internet — can reach either VM.</li>
 </ul>
@@ -2075,7 +2093,9 @@ exploit traffic reach your real network.</p>
   LAN.</li>
 <li><strong>Use case:</strong> Similar isolation to Internal Network, but useful when you need the host to reach the
   lab (e.g. to serve files, run a listener, or manage VMs via SSH/WinRM from the host).</li>
-<li><strong>Example:</strong> <code>VBoxManage modifyvm "Victim-Win10" --nic1 hostonly --hostonlyadapter1 vboxnet0</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>VBoxManage<span class="w"> </span>modifyvm<span class="w"> </span><span class="s2">"Victim-Win10"</span><span class="w"> </span>--nic1<span class="w"> </span>hostonly<span class="w"> </span>--hostonlyadapter1<span class="w"> </span>vboxnet0
+</code></pre></div></li>
 <li><strong>Explain:</strong> Create the host-only adapter first with <code>VBoxManage hostonlyif create</code>. Remember the
   host now has a path into the lab network, which is a small trade-off against pure isolation.</li>
 </ul>
@@ -2085,8 +2105,10 @@ exploit traffic reach your real network.</p>
   still sharing one outbound internet path.</li>
 <li><strong>Use case:</strong> A multi-VM lab that needs both internet access and inter-VM communication — accept
   that this gives every VM an outbound path, which is undesirable for live malware.</li>
-<li><strong>Example:</strong> <code>VBoxManage natnetwork add --netname "LabNatNet" --network "10.10.10.0/24" --enable</code> then
-  <code>VBoxManage modifyvm "Victim-Win10" --nic1 natnetwork --nat-network1 "LabNatNet"</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>VBoxManage<span class="w"> </span>natnetwork<span class="w"> </span>add<span class="w"> </span>--netname<span class="w"> </span><span class="s2">"LabNatNet"</span><span class="w"> </span>--network<span class="w"> </span><span class="s2">"10.10.10.0/24"</span><span class="w"> </span>--enable
+VBoxManage<span class="w"> </span>modifyvm<span class="w"> </span><span class="s2">"Victim-Win10"</span><span class="w"> </span>--nic1<span class="w"> </span>natnetwork<span class="w"> </span>--nat-network1<span class="w"> </span><span class="s2">"LabNatNet"</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> For a safe attacker/victim pair, prefer <strong>Internal Network</strong> or <strong>Host-only</strong> — only
   reach for NAT or NAT Network when the lab genuinely needs internet access, and understand that
   choice removes the air gap.</li>
@@ -2098,21 +2120,27 @@ exploit traffic reach your real network.</p>
 <li><strong>What it does:</strong> Captures a point-in-time snapshot of a VM's disk and state.</li>
 <li><strong>Use case:</strong> Take a snapshot of a clean victim VM before detonating malware so it can be reverted
   instantly instead of rebuilt.</li>
-<li><strong>Example:</strong> <code>VBoxManage snapshot "Victim-Win10" take "Clean-Baseline"</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>VBoxManage<span class="w"> </span>snapshot<span class="w"> </span><span class="s2">"Victim-Win10"</span><span class="w"> </span>take<span class="w"> </span><span class="s2">"Clean-Baseline"</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Essential for malware analysis — never trust a VM to be clean after running a sample;
   always revert to a known-good snapshot instead.</li>
 </ul>
 <h3 id="vboxmanage-snapshot-restore"><code>VBoxManage snapshot restore</code><a class="headerlink" href="#vboxmanage-snapshot-restore" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Reverts the VM to a named snapshot.</li>
-<li><strong>Example:</strong> <code>VBoxManage snapshot "Victim-Win10" restore "Clean-Baseline"</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>VBoxManage<span class="w"> </span>snapshot<span class="w"> </span><span class="s2">"Victim-Win10"</span><span class="w"> </span>restore<span class="w"> </span><span class="s2">"Clean-Baseline"</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> The VM must be powered off first. Everything that happened since the snapshot is
   discarded.</li>
 </ul>
 <h3 id="vboxmanage-snapshot-delete"><code>VBoxManage snapshot delete</code><a class="headerlink" href="#vboxmanage-snapshot-delete" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Removes a snapshot (merging its disk changes into the parent).</li>
-<li><strong>Example:</strong> <code>VBoxManage snapshot "Victim-Win10" delete "Old-Snapshot"</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>VBoxManage<span class="w"> </span>snapshot<span class="w"> </span><span class="s2">"Victim-Win10"</span><span class="w"> </span>delete<span class="w"> </span><span class="s2">"Old-Snapshot"</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Use to clean up old snapshots and reclaim disk space once they're no longer needed.</li>
 </ul>
 <hr />
@@ -2122,14 +2150,19 @@ exploit traffic reach your real network.</p>
 <li><strong>What it does:</strong> Starts a VM without opening a GUI window.</li>
 <li><strong>Use case:</strong> Running lab VMs on a server or in the background without the VirtualBox display
   console, useful for scripted or automated labs.</li>
-<li><strong>Example:</strong> <code>VBoxManage startvm "Victim-Win10" --type headless</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>VBoxManage<span class="w"> </span>startvm<span class="w"> </span><span class="s2">"Victim-Win10"</span><span class="w"> </span>--type<span class="w"> </span>headless
+</code></pre></div></li>
 <li><strong>Explain:</strong> Connect later with the VirtualBox Remote Display Protocol (VRDP) if you need a console,
   or manage the VM purely through <code>VBoxManage</code> and SSH/RDP into the guest.</li>
 </ul>
 <h3 id="vboxmanage-controlvm-poweroff-acpipowerbutton"><code>VBoxManage controlvm poweroff</code> / <code>acpipowerbutton</code><a class="headerlink" href="#vboxmanage-controlvm-poweroff-acpipowerbutton" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Stops a running VM.</li>
-<li><strong>Example:</strong> <code>VBoxManage controlvm "Victim-Win10" poweroff</code> or <code>VBoxManage controlvm "Victim-Win10" acpipowerbutton</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>VBoxManage<span class="w"> </span>controlvm<span class="w"> </span><span class="s2">"Victim-Win10"</span><span class="w"> </span>poweroff
+VBoxManage<span class="w"> </span>controlvm<span class="w"> </span><span class="s2">"Victim-Win10"</span><span class="w"> </span>acpipowerbutton
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>poweroff</code> is a hard cut (like pulling the plug) — use when malware has hung the guest.
   <code>acpipowerbutton</code> sends a graceful shutdown signal the guest OS can respond to, preferable for a
   clean state before taking a snapshot.</li>
@@ -2140,7 +2173,9 @@ exploit traffic reach your real network.</p>
 <ul>
 <li><strong>What it does:</strong> Exposes a folder on the host as a mounted drive inside the guest.</li>
 <li><strong>Use case:</strong> Convenient for moving tools or samples in and out of a VM during normal lab setup.</li>
-<li><strong>Example:</strong> <code>VBoxManage sharedfolder add "Victim-Win10" --name "LabTools" --hostpath "D:\Labs\Tools" --readonly</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>VBoxManage<span class="w"> </span>sharedfolder<span class="w"> </span>add<span class="w"> </span><span class="s2">"Victim-Win10"</span><span class="w"> </span>--name<span class="w"> </span><span class="s2">"LabTools"</span><span class="w"> </span>--hostpath<span class="w"> </span><span class="s2">"D:\Labs\Tools"</span><span class="w"> </span>--readonly
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>--readonly</code> prevents the guest from writing back to the host folder, which matters when
   the guest may be compromised.</li>
 </ul>
@@ -2164,7 +2199,9 @@ VBoxManage modifyvm "Victim-Win10" --clipboard-mode disabled --draganddrop disab
 <ul>
 <li><strong>What it does:</strong> Duplicates an existing VM.</li>
 <li><strong>Use case:</strong> Fast way to spin up disposable lab machines from a known-good base image.</li>
-<li><strong>Example:</strong> <code>VBoxManage clonevm "Victim-Win10-Base" --name "Victim-Win10-Disposable1" --register</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>VBoxManage<span class="w"> </span>clonevm<span class="w"> </span><span class="s2">"Victim-Win10-Base"</span><span class="w"> </span>--name<span class="w"> </span><span class="s2">"Victim-Win10-Disposable1"</span><span class="w"> </span>--register
+</code></pre></div></li>
 <li><strong>Explain:</strong> By default this is a <strong>full clone</strong> (independent copy of all disks). Add <code>--options link</code>
   for a <strong>linked clone</strong>, which reuses the base image's disk and stores only the differences — much
   faster to create and uses far less disk space, ideal for throwaway malware detonation VMs you'll
@@ -2176,7 +2213,9 @@ VBoxManage modifyvm "Victim-Win10" --clipboard-mode disabled --draganddrop disab
 <ul>
 <li><strong>What it does:</strong> Packages a VM into a portable OVA/OVF appliance file.</li>
 <li><strong>Use case:</strong> Distributing a prebuilt lab VM to teammates or the community.</li>
-<li><strong>Example:</strong> <code>VBoxManage export "Victim-Win10" --output "D:\Labs\Victim-Win10.ova"</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>VBoxManage<span class="w"> </span><span class="nb">export</span><span class="w"> </span><span class="s2">"Victim-Win10"</span><span class="w"> </span>--output<span class="w"> </span><span class="s2">"D:\Labs\Victim-Win10.ova"</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> The resulting <code>.ova</code> file bundles the disk and configuration into one archive that any
   VirtualBox (or compatible hypervisor) install can import.</li>
 </ul>
@@ -2185,7 +2224,9 @@ VBoxManage modifyvm "Victim-Win10" --clipboard-mode disabled --draganddrop disab
 <li><strong>What it does:</strong> Imports a VM from an OVA/OVF appliance file.</li>
 <li><strong>Use case:</strong> Standing up a prebuilt vulnerable VM, such as one downloaded from VulnHub, for
   practice.</li>
-<li><strong>Example:</strong> <code>VBoxManage import "D:\Downloads\VulnVM.ova"</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>VBoxManage<span class="w"> </span>import<span class="w"> </span><span class="s2">"D:\Downloads\VulnVM.ova"</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Always verify the download source and checksum before importing an appliance from the
   internet, and keep it on an Internal or Host-only network until you've assessed it — a vulnerable VM
   from an untrusted source should be treated with the same caution as unknown malware.</li>
@@ -2218,7 +2259,9 @@ VBoxManage modifyvm "Victim-Win10" --clipboard-mode disabled --draganddrop disab
 <h3 id="vboxmanage-modifyvm-memory-cpus"><code>VBoxManage modifyvm --memory</code> / <code>--cpus</code><a class="headerlink" href="#vboxmanage-modifyvm-memory-cpus" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Sets RAM (MB) and virtual CPU count for a VM.</li>
-<li><strong>Example:</strong> <code>VBoxManage modifyvm "Victim-Win10" --memory 4096 --cpus 2</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>VBoxManage<span class="w"> </span>modifyvm<span class="w"> </span><span class="s2">"Victim-Win10"</span><span class="w"> </span>--memory<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--cpus<span class="w"> </span><span class="m">2</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Balance against how many VMs you intend to run simultaneously on the host — a laptop
   running an attacker and victim VM at once should keep both modest.</li>
 </ul>
@@ -2227,7 +2270,9 @@ VBoxManage modifyvm "Victim-Win10" --clipboard-mode disabled --draganddrop disab
 <li><strong>What it does:</strong> Enables nested virtualization, letting the guest run its own hypervisor.</li>
 <li><strong>Use case:</strong> Running a nested Kali/VirtualBox instance inside a VirtualBox VM, or testing
   hypervisor-aware malware.</li>
-<li><strong>Example:</strong> <code>VBoxManage modifyvm "Attacker-Kali" --nested-hw-virt on</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>VBoxManage<span class="w"> </span>modifyvm<span class="w"> </span><span class="s2">"Attacker-Kali"</span><span class="w"> </span>--nested-hw-virt<span class="w"> </span>on
+</code></pre></div></li>
 <li><strong>Explain:</strong> Requires a host CPU that supports nested virtualization extensions (most modern Intel
   VT-x/AMD-V CPUs do) and the VM must be powered off to change this setting.</li>
 </ul>
@@ -2237,9 +2282,14 @@ VBoxManage modifyvm "Victim-Win10" --clipboard-mode disabled --draganddrop disab
 <ul>
 <li><strong>What it does:</strong> Reaches the guest directly on a Host-only network, or via a forwarded port when
   the VM is on NAT instead.</li>
-<li><strong>Example:</strong> Host-only: <code>ssh user@192.168.56.10</code>. NAT with a forwarded port:
-  <code>VBoxManage modifyvm "Victim" --natpf1 "ssh,tcp,127.0.0.1,2222,,22"</code> then
-  <code>ssh -p 2222 user@127.0.0.1</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="c1"># Host-only:</span>
+ssh<span class="w"> </span>user@192.168.56.10
+
+<span class="c1"># NAT with a forwarded port:</span>
+VBoxManage<span class="w"> </span>modifyvm<span class="w"> </span><span class="s2">"Victim"</span><span class="w"> </span>--natpf1<span class="w"> </span><span class="s2">"ssh,tcp,127.0.0.1,2222,,22"</span>
+ssh<span class="w"> </span>-p<span class="w"> </span><span class="m">2222</span><span class="w"> </span>user@127.0.0.1
+</code></pre></div></li>
 <li><strong>Explain:</strong> See <a href="../ssh-remote-access/">ssh-remote-access.md</a> for the full setup, including
   installing an SSH server on the guest and key-based login.</li>
 </ul>

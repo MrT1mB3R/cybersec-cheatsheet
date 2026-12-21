@@ -2056,21 +2056,28 @@ internet with password authentication enabled - it will be found and brute-force
 <li><strong>What it does:</strong> Installs the OpenSSH server package on Debian/Ubuntu-based distributions.</li>
 <li><strong>Use case:</strong> First step to make a fresh Linux lab VM reachable over SSH instead of only through
   the hypervisor's console window.</li>
-<li><strong>Example:</strong> <code>sudo apt update &amp;&amp; sudo apt install -y openssh-server</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>openssh-server
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>apt update</code> refreshes the package index first. <code>-y</code> auto-confirms the install so it
   can run unattended in a script.</li>
 </ul>
 <h3 id="dnf-install-openssh-server"><code>dnf install openssh-server</code><a class="headerlink" href="#dnf-install-openssh-server" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Installs the OpenSSH server package on RHEL/Fedora/CentOS-based distributions.</li>
-<li><strong>Example:</strong> <code>sudo dnf install -y openssh-server</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>openssh-server
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>dnf</code> is the modern package manager on RHEL-family distros (replacing <code>yum</code>); the
   package name is the same as on Debian-based systems.</li>
 </ul>
 <h3 id="systemctl-enable-now-ssh-sshd"><code>systemctl enable --now ssh</code> / <code>sshd</code><a class="headerlink" href="#systemctl-enable-now-ssh-sshd" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Enables the SSH service to start on boot and starts it immediately.</li>
-<li><strong>Example:</strong> <code>sudo systemctl enable --now ssh</code> (Debian/Ubuntu; the service is named <code>ssh</code>) or
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>ssh
+ssh
+</code></pre></div>
   <code>sudo systemctl enable --now sshd</code> (RHEL/Fedora; named <code>sshd</code>)</li>
 <li><strong>Explain:</strong> <code>--now</code> combines "enable at boot" and "start right now" into one command. Service
   naming differs by distro family - check with <code>systemctl status ssh</code> or <code>systemctl status sshd</code>
@@ -2081,7 +2088,9 @@ internet with password authentication enabled - it will be found and brute-force
 <li><strong>What it does:</strong> Confirms the SSH daemon is actually listening on its port.</li>
 <li><strong>Use case:</strong> The quick sanity check after installing/enabling the service, before trying to
   connect from another machine.</li>
-<li><strong>Example:</strong> <code>ss -tulpn | grep :22</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-tulpn<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>:22
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>-t</code> TCP, <code>-u</code> UDP, <code>-l</code> listening sockets only, <code>-p</code> show the owning process, <code>-n</code>
   show numeric ports instead of names. A line showing <code>sshd</code> bound to <code>0.0.0.0:22</code> (or <code>:::22</code>)
   confirms it's listening on all interfaces.</li>
@@ -2093,7 +2102,9 @@ internet with password authentication enabled - it will be found and brute-force
 <li><strong>What it does:</strong> Installs the optional Windows OpenSSH Server feature.</li>
 <li><strong>Use case:</strong> Making a Windows lab VM reachable over SSH, which is often more convenient than
   RDP for quick command-line work or scripted access.</li>
-<li><strong>Example:</strong> <code>Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>Add-WindowsCapability<span class="w"> </span>-Online<span class="w"> </span>-Name<span class="w"> </span>OpenSSH.Server~~~~0.0.1.0
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>-Online</code> targets the running OS. The odd-looking <code>~~~~0.0.1.0</code> suffix is how
   Windows names optional-feature capability packages - list the exact current name first with
   <code>Get-WindowsCapability -Online | Where-Object Name -like 'OpenSSH*'</code> if this fails.</li>
@@ -2101,14 +2112,18 @@ internet with password authentication enabled - it will be found and brute-force
 <h3 id="start-service-sshd"><code>Start-Service sshd</code><a class="headerlink" href="#start-service-sshd" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Starts the SSH daemon service.</li>
-<li><strong>Example:</strong> <code>Start-Service sshd</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>Start-Service<span class="w"> </span>sshd
+</code></pre></div></li>
 <li><strong>Explain:</strong> Run this once installation finishes. Pair with <code>Get-Service sshd</code> to confirm the
   <code>Status</code> shows <code>Running</code>.</li>
 </ul>
 <h3 id="set-service-name-sshd-startuptype-automatic"><code>Set-Service -Name sshd -StartupType Automatic</code><a class="headerlink" href="#set-service-name-sshd-startuptype-automatic" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>What it does:</strong> Configures the SSH service to start automatically on every boot.</li>
-<li><strong>Example:</strong> <code>Set-Service -Name sshd -StartupType Automatic</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>Set-Service<span class="w"> </span>-Name<span class="w"> </span>sshd<span class="w"> </span>-StartupType<span class="w"> </span>Automatic
+</code></pre></div></li>
 <li><strong>Explain:</strong> Without this, <code>sshd</code> stays <code>Manual</code> start type and won't be listening after the VM
   reboots - a common "it worked yesterday" troubleshooting trap.</li>
 </ul>
@@ -2116,7 +2131,9 @@ internet with password authentication enabled - it will be found and brute-force
 <ul>
 <li><strong>What it does:</strong> Confirms the inbound firewall rule the OpenSSH feature creates is present and
   enabled.</li>
-<li><strong>Example:</strong> <code>Get-NetFirewallRule -Name *ssh* | Select-Object Name, DisplayName, Enabled, Direction</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>Get-NetFirewallRule<span class="w"> </span>-Name<span class="w"> </span>*ssh*<span class="w"> </span><span class="p">|</span><span class="w"> </span>Select-Object<span class="w"> </span>Name,<span class="w"> </span>DisplayName,<span class="w"> </span>Enabled,<span class="w"> </span>Direction
+</code></pre></div></li>
 <li><strong>Explain:</strong> Installing the OpenSSH Server capability normally creates and enables a rule named
   <code>OpenSSH-Server-In-TCP</code> automatically. If it's missing or <code>Enabled: False</code>, connections will time
   out even though the service itself is running.</li>
@@ -2127,7 +2144,9 @@ internet with password authentication enabled - it will be found and brute-force
 <ul>
 <li><strong>What it does:</strong> Generates a new public/private key pair for authentication.</li>
 <li><strong>Use case:</strong> Setting up key-based login so you stop typing passwords into every lab VM.</li>
-<li><strong>Example:</strong> <code>ssh-keygen -t ed25519 -C "kali-lab-key"</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>ssh-keygen<span class="w"> </span>-t<span class="w"> </span>ed25519<span class="w"> </span>-C<span class="w"> </span><span class="s2">"kali-lab-key"</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>-t ed25519</code> picks the modern Ed25519 algorithm - shorter keys, faster, and
   considered at least as secure as RSA at a fraction of the key size. Use <code>-t rsa -b 4096</code> instead
   only when a target system is old enough to lack Ed25519 support. <code>-C</code> sets a comment (shown when
@@ -2137,7 +2156,10 @@ internet with password authentication enabled - it will be found and brute-force
 <ul>
 <li><strong>What it does:</strong> By default, keys are written to <code>~/.ssh/id_ed25519</code> (private) and
   <code>~/.ssh/id_ed25519.pub</code> (public).</li>
-<li><strong>Example:</strong> <code>chmod 600 ~/.ssh/id_ed25519</code> and <code>chmod 644 ~/.ssh/id_ed25519.pub</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>~/.ssh/id_ed25519
+chmod<span class="w"> </span><span class="m">644</span><span class="w"> </span>~/.ssh/id_ed25519.pub
+</code></pre></div></li>
 <li><strong>Explain:</strong> OpenSSH refuses to use a private key with permissions looser than <code>600</code> (owner
   read/write only) and will error out with "UNPROTECTED PRIVATE KEY FILE" instead of silently
   failing. The public key's permissions don't matter for security but <code>644</code> is conventional.</li>
@@ -2158,7 +2180,10 @@ internet with password authentication enabled - it will be found and brute-force
 <li><strong>What it does:</strong> <code>ssh-agent</code> holds decrypted private keys in memory for the life of a session;
   <code>ssh-add</code> loads a key into it.</li>
 <li><strong>Use case:</strong> Avoids re-typing a key's passphrase on every single connection.</li>
-<li><strong>Example:</strong> <code>eval "$(ssh-agent -s)"</code> then <code>ssh-add ~/.ssh/id_ed25519</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">eval</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>ssh-agent<span class="w"> </span>-s<span class="k">)</span><span class="s2">"</span>
+ssh-add<span class="w"> </span>~/.ssh/id_ed25519
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>eval "$(ssh-agent -s)"</code> starts the agent and exports the environment variables
   (<code>SSH_AUTH_SOCK</code>, <code>SSH_AGENT_PID</code>) your shell needs to talk to it. <code>ssh-add -l</code> lists currently
   loaded keys.</li>
@@ -2170,7 +2195,9 @@ internet with password authentication enabled - it will be found and brute-force
 <li><strong>What it does:</strong> Appends your public key to a remote user's <code>~/.ssh/authorized_keys</code> file over
   an existing password-based SSH connection.</li>
 <li><strong>Use case:</strong> The fastest way to switch a Linux lab VM from password login to key-based login.</li>
-<li><strong>Example:</strong> <code>ssh-copy-id user@192.168.56.10</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>ssh-copy-id<span class="w"> </span>user@192.168.56.10
+</code></pre></div></li>
 <li><strong>Explain:</strong> It prompts once for the account's current password, then handles creating <code>~/.ssh</code>
   with correct permissions and appending the key - that's the whole point of the tool versus doing
   it by hand.</li>
@@ -2179,7 +2206,9 @@ internet with password authentication enabled - it will be found and brute-force
 <ul>
 <li><strong>What it does:</strong> Achieves the same result without <code>ssh-copy-id</code>, useful when it isn't installed
   or the target is Windows (which has no <code>ssh-copy-id</code> by default).</li>
-<li><strong>Example:</strong> <code>cat ~/.ssh/id_ed25519.pub | ssh user@192.168.56.10 "mkdir -p ~/.ssh &amp;&amp; chmod 700 ~/.ssh &amp;&amp; cat &gt;&gt; ~/.ssh/authorized_keys &amp;&amp; chmod 600 ~/.ssh/authorized_keys"</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>cat<span class="w"> </span>~/.ssh/id_ed25519.pub<span class="w"> </span><span class="p">|</span><span class="w"> </span>ssh<span class="w"> </span>user@192.168.56.10<span class="w"> </span><span class="s2">"mkdir -p ~/.ssh &amp;&amp; chmod 700 ~/.ssh &amp;&amp; cat &gt;&gt; ~/.ssh/authorized_keys &amp;&amp; chmod 600 ~/.ssh/authorized_keys"</span>
+</code></pre></div></li>
 <li><strong>Explain:</strong> Pipes your public key over an existing SSH session and appends it server-side.
   <code>mkdir -p ~/.ssh</code> creates the directory if it doesn't exist yet; the <code>chmod</code> calls set the
   permissions OpenSSH requires (<code>700</code> on the directory, <code>600</code> on the file) or it will ignore the
@@ -2190,7 +2219,9 @@ internet with password authentication enabled - it will be found and brute-force
 <li><strong>What it does:</strong> On Windows OpenSSH Server, a non-administrator user's key goes in
   <code>C:\Users\&lt;user&gt;\.ssh\authorized_keys</code>; an administrator's key goes in the special, shared
   <code>C:\ProgramData\ssh\administrators_authorized_keys</code> file instead.</li>
-<li><strong>Example:</strong> <code>type $env:USERPROFILE\.ssh\id_ed25519.pub &gt;&gt; C:\ProgramData\ssh\administrators_authorized_keys</code>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code><span class="nb">type</span><span class="w"> </span><span class="nv">$env</span>:USERPROFILE<span class="se">\.</span>ssh<span class="se">\i</span>d_ed25519.pub<span class="w"> </span>&gt;&gt;<span class="w"> </span>C:<span class="se">\P</span>rogramData<span class="se">\s</span>sh<span class="se">\a</span>dministrators_authorized_keys
+</code></pre></div>
   (run elevated, on the Windows target itself or via an existing session)</li>
 <li><strong>Explain:</strong> Windows OpenSSH Server treats admin accounts specially for security reasons - it
   will not honor a per-user <code>authorized_keys</code> file for an account in the Administrators group.
@@ -2218,8 +2249,10 @@ internet with password authentication enabled - it will be found and brute-force
 <li><strong>Use case:</strong> When a lab VM is intentionally left on NAT for simplicity and you've set up a
   forwarding rule rather than switching it to Host-only - see the networking modes section of
   <a href="../virtualbox/">virtualbox.md</a>.</li>
-<li><strong>Example:</strong> <code>VBoxManage modifyvm "Victim-Win10" --natpf1 "ssh,tcp,127.0.0.1,2222,,22"</code> then
-  <code>ssh -p 2222 user@127.0.0.1</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>VBoxManage<span class="w"> </span>modifyvm<span class="w"> </span><span class="s2">"Victim-Win10"</span><span class="w"> </span>--natpf1<span class="w"> </span><span class="s2">"ssh,tcp,127.0.0.1,2222,,22"</span>
+ssh<span class="w"> </span>-p<span class="w"> </span><span class="m">2222</span><span class="w"> </span>user@127.0.0.1
+</code></pre></div></li>
 <li><strong>Explain:</strong> The forwarding rule maps host port <code>2222</code> to guest port <code>22</code>. <code>-p 2222</code> tells the
   SSH client to use that port instead of the default <code>22</code> when connecting to <code>127.0.0.1</code> (the
   host, which VirtualBox transparently forwards from).</li>
@@ -2308,7 +2341,9 @@ Host victim-ubuntu
   changed.</li>
 <li><strong>Use case:</strong> The more robust choice for repeated transfers of large directories - resumable,
   and far faster than <code>scp</code> on a second run against mostly-unchanged data.</li>
-<li><strong>Example:</strong> <code>rsync -avz -e ssh ./loot/ user@victim-ubuntu:/tmp/loot/</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>rsync<span class="w"> </span>-avz<span class="w"> </span>-e<span class="w"> </span>ssh<span class="w"> </span>./loot/<span class="w"> </span>user@victim-ubuntu:/tmp/loot/
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>-a</code> archive mode (preserves permissions, timestamps, symlinks). <code>-v</code> verbose. <code>-z</code>
   compresses data in transit. <code>-e ssh</code> tells <code>rsync</code> to tunnel over SSH rather than its own
   unencrypted daemon protocol - almost always what you want.</li>
@@ -2322,7 +2357,9 @@ Host victim-ubuntu
 <li><strong>Use case:</strong> Reaching an internal service that's only visible from the remote host - for
   example, a database or admin panel on a victim's internal network that isn't directly routable
   from your attack box.</li>
-<li><strong>Example:</strong> <code>ssh -L 8080:10.10.10.5:3306 user@pivot-host</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>ssh<span class="w"> </span>-L<span class="w"> </span><span class="m">8080</span>:10.10.10.5:3306<span class="w"> </span>user@pivot-host
+</code></pre></div></li>
 <li><strong>Explain:</strong> Connections to <code>localhost:8080</code> on your machine get forwarded, through the SSH
   connection to <code>pivot-host</code>, out to <code>10.10.10.5:3306</code> as seen <em>from that pivot host</em> - not from
   you. The target never sees your real IP, only the pivot's.</li>
@@ -2334,7 +2371,9 @@ Host victim-ubuntu
 <li><strong>Use case:</strong> Giving a remote host access to a listener running on your attack machine, such as
   exposing a local web server or callback listener to a host that can't otherwise reach you
   directly.</li>
-<li><strong>Example:</strong> <code>ssh -R 9001:127.0.0.1:9001 user@pivot-host</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>ssh<span class="w"> </span>-R<span class="w"> </span><span class="m">9001</span>:127.0.0.1:9001<span class="w"> </span>user@pivot-host
+</code></pre></div></li>
 <li><strong>Explain:</strong> Connections made to <code>pivot-host:9001</code> get forwarded back through the tunnel to
   <code>127.0.0.1:9001</code> on your own machine. Requires <code>GatewayPorts</code> considerations server-side if you
   need the forwarded port reachable from other hosts, not just from the pivot host itself.</li>
@@ -2360,7 +2399,9 @@ Host victim-ubuntu
 <li><strong>Use case:</strong> Multi-hop access where you can only reach a target through a bastion/jump host -
   common in both legitimate bastion-host network designs and in a pentest where a pivot host is
   the only path to a deeper network segment.</li>
-<li><strong>Example:</strong> <code>ssh -J user@bastion-host user@10.10.10.5</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>ssh<span class="w"> </span>-J<span class="w"> </span>user@bastion-host<span class="w"> </span>user@10.10.10.5
+</code></pre></div></li>
 <li><strong>Explain:</strong> This connects to <code>bastion-host</code> first, then tunnels a second SSH connection through
   it to <code>10.10.10.5</code> - equivalent to, but far cleaner than, manually running <code>-L</code> to forward a port
   and then SSHing into <code>localhost</code> on that port. Chain multiple jumps with commas:
@@ -2443,7 +2484,9 @@ MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com
   detail.</li>
 <li><strong>Use case:</strong> First step for almost any connection failure - the verbose log usually states
   exactly where the handshake stopped.</li>
-<li><strong>Example:</strong> <code>ssh -vvv user@victim-ubuntu</code></li>
+<li><strong>Example:</strong>
+  <div class="highlight"><pre><span></span><code>ssh<span class="w"> </span>-vvv<span class="w"> </span>user@victim-ubuntu
+</code></pre></div></li>
 <li><strong>Explain:</strong> <code>-v</code> gives basic phase information; stacking it to <code>-vvv</code> adds full detail on key
   offers, algorithm negotiation, and authentication attempts - look near the end of the output for
   the actual failure reason.</li>
