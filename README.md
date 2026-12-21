@@ -60,11 +60,14 @@ Also:
 
 | File | What is inside |
 |------|----------------|
-| [network-tools.md](docs/network-tools.md) | Cross-platform networking: nmap, masscan, netcat, socat, tcpdump, tshark, DNS, curl/TLS, Responder concept, bandwidth testing |
-| [windows-red-team.md](docs/windows-red-team.md) | Windows enumeration, AD recon, credential hygiene checks, PowerShell offense, LOLBins, WMI (authorized use) |
-| [windows-blue-team.md](docs/windows-blue-team.md) | Windows event logs, Sysmon, PowerShell logging, persistence hunting, BitLocker, audit policy, patch compliance |
-| [linux-red-team.md](docs/linux-red-team.md) | Linux enumeration, SUID/SGID/capabilities, sudo -l, web recon, file transfer, shells, password cracking |
-| [linux-blue-team.md](docs/linux-blue-team.md) | Linux logs, auditd, SELinux/AppArmor, fail2ban, persistence hunting, integrity checks, incident first response |
+| [network-tools.md](docs/network-tools.md) | Cross-platform networking: nmap, masscan, netcat, socat, tcpdump, tshark, DNS, VPN, TLS, fuzzing, Responder concept |
+| [ssh-remote-access.md](docs/ssh-remote-access.md) | SSH server setup, keys, connecting to every lab VM type, tunneling/pivoting, hardening |
+| [windows-red-team.md](docs/windows-red-team.md) | Windows enumeration, AD recon, Kerberos concepts, credential hygiene, PowerShell offense, LOLBins, WMI (authorized use) |
+| [windows-blue-team.md](docs/windows-blue-team.md) | Windows event logs, Sysmon, PowerShell logging, persistence hunting, BitLocker, WEF, Credential Guard, ASR |
+| [linux-red-team.md](docs/linux-red-team.md) | Linux enumeration, SUID/SGID/capabilities, sudo -l, SMB/LDAP/SNMP enum, web recon, shells, password cracking |
+| [linux-blue-team.md](docs/linux-blue-team.md) | Linux logs, auditd, SELinux/AppArmor, fail2ban, IDS basics, osquery, YARA, incident first response |
+| [exploitation-frameworks.md](docs/exploitation-frameworks.md) | Metasploit, msfvenom, Impacket, CrackMapExec, Hydra, BloodHound - authorized engagement tooling |
+| [mitre-attack-mapping.md](docs/mitre-attack-mapping.md) | Every command above mapped to its real, verified MITRE ATT&CK tactic/technique ID |
 | [hyper-v.md](docs/hyper-v.md) | Microsoft Hyper-V: VM creation, virtual switches, checkpoints, nested virtualization, lab isolation |
 | [virtualbox.md](docs/virtualbox.md) | Oracle VirtualBox: VBoxManage CLI, networking modes, snapshots, cloning, OVA import/export |
 | [vmware.md](docs/vmware.md) | VMware Workstation/Player and ESXi basics: vmrun, networking modes, snapshots, nested virtualization |

@@ -584,3 +584,212 @@ These are GUI tools, not single commands, so this is a conceptual pointer rather
 | Do I need to poke at a web app interactively? | Burp Suite / OWASP ZAP |
 | How do I forward/relay a port? | `socat` |
 | Is the network itself the bottleneck? | `iperf3` |
+| How do I reach an engagement's internal network? | OpenVPN/WireGuard client, or SSH tunneling |
+| How do I craft custom test packets for a firewall/IDS rule? | `hping3` |
+| How do I find hidden directories/parameters on a web app? | `ffuf`, `wfuzz` |
+| How do I read every field of a certificate, or check its expiry? | `openssl x509 -text`, `openssl x509 -enddate` |
+
+---
+
+## 17. VPN basics for remote lab/engagement access
+
+Many engagements (internal pentests, CTF labs, red team ranges) hand out a VPN profile instead of direct
+network access, since it puts you on the internal segment without exposing it to the wider internet.
+
+### `openvpn --config file.ovpn`
+- **What it does:** Connects to an OpenVPN server using a single `.ovpn` profile file that bundles the
+  server address, port, protocol, and certificates/keys needed to authenticate.
+- **Use case:** The most common way engagements and CTF platforms (HTB, THM, custom ranges) distribute
+  lab access - download one file, run one command, and you're routed onto the internal test network.
+- **Example:** `sudo openvpn --config lab-access.ovpn`
+- **Explain:** `--config` points at the profile. Leave the terminal running in the foreground (or use
+  `--daemon` to background it); a new `tun0` interface appears with an internal IP once the handshake
+  completes - verify with `ip a` (section 1).
+
+### WireGuard client basics
+- **What it does:** A modern, much simpler VPN protocol than OpenVPN - a single config file defines both
+  the tunnel and routing, and the kernel module (or a small userspace daemon) handles the rest.
+- **Use case:** Increasingly common for engagement VPN access because setup is faster and the config is
+  easy to audit by eye; also widely used for home-lab and site-to-site links.
+- **Example:** `sudo wg-quick up wg0`
+- **Explain:** `wg-quick` reads `/etc/wireguard/wg0.conf` and brings the tunnel interface up in one step
+  (equivalent teardown: `wg-quick down wg0`). Check tunnel status/handshake time with `sudo wg show`.
+
+#### Minimal `wg0.conf` example, field by field
+
+```ini
+[Interface]
+PrivateKey = <your private key>
+Address = 10.8.0.2/24
+DNS = 10.8.0.1
+
+[Peer]
+PublicKey = <server's public key>
+Endpoint = vpn.example.com:51820
+AllowedIPs = 10.8.0.0/24
+PersistentKeepalive = 25
+```
+
+- **`[Interface] PrivateKey`:** your client's private key - keep this secret; the engagement provides it
+  or you generate a keypair and send them only the public half.
+- **`Address`:** the IP this client uses *inside* the tunnel (not your real LAN IP).
+- **`DNS`:** optional - a DNS server to use while the tunnel is up, often an internal resolver so internal
+  hostnames resolve correctly.
+- **`[Peer] PublicKey`:** the VPN server's public key, used to verify you're talking to the real endpoint.
+- **`Endpoint`:** the server's real-world reachable address and port.
+- **`AllowedIPs`:** which destination networks get routed through the tunnel - `10.8.0.0/24` sends only
+  that subnet's traffic over the VPN, while `0.0.0.0/0` would route *everything* through it.
+- **`PersistentKeepalive`:** sends a keepalive packet every 25 seconds, needed when the client is behind
+  NAT so the server can still reach it.
+
+> **Lighter-weight alternative:** if an engagement only needs you to reach a handful of specific internal
+> services rather than the whole segment, SSH local/remote port forwarding is often simpler than standing
+> up a full VPN client - see `docs/ssh-remote-access.md` for SSH-based tunneling.
+
+---
+
+## 18. Additional Nmap NSE and discovery techniques
+
+Section 5 already covers scan types, timing, and running NSE script categories (`--script=default,safe`,
+`--script vuln`). This section adds a few specific techniques worth calling out on their own.
+
+### `nmap -sn` revisited - host discovery without touching ports
+- **What it does:** As in section 5, this skips port scanning entirely and only asks "is this host up?"
+- **Use case:** The fastest possible first pass on a large, unfamiliar range before committing time to a
+  full port scan on every live host.
+- **Example:** `nmap -sn 10.0.0.0/24 -oG - | grep Up`
+- **Explain:** Combine with `-oG -` (grepable output to stdout) and `grep Up` to get a bare list of live
+  IPs with no extra noise - handy for piping straight into another tool.
+
+### Useful NSE scripts beyond the defaults
+
+| Script | What it checks |
+|--------|-----------------|
+| `smb-enum-shares` | Lists SMB shares visible to the scanning account (anonymous or supplied creds) |
+| `http-title` | Grabs the `<title>` of a web page on every HTTP(S) port found - fast way to triage many hosts |
+| `ssl-cert` | Pulls the TLS certificate's subject, issuer, and validity dates without a separate `openssl` call |
+
+- **Example:** `nmap -p 445 --script smb-enum-shares -T4 10.0.0.0/24`
+- **Example:** `nmap -p 80,443 --script http-title,ssl-cert 10.0.0.0/24`
+- **Explain:** Running `http-title` and `ssl-cert` together across a subnet quickly produces a readable
+  inventory ("which hosts run what, with which cert") without opening a browser on each one.
+
+### Parsing Nmap output for other tools
+- **Grepable output:** `nmap -sV -oG scan.gnmap 10.0.0.0/24` then `grep open scan.gnmap` - one line per
+  host, easy to `cut`/`awk` in a shell pipeline.
+- **XML output:** `nmap -sV -oX scan.xml 10.0.0.0/24` then parse with a proper XML parser (e.g. Python's
+  `xml.etree.ElementTree`, or tools like `xsltproc` with Nmap's bundled stylesheet) when you need
+  structured fields rather than text-munging - XML survives format changes better than grepping text.
+- **Explain:** `-oA basename` (section 5) writes all three formats (`.nmap`, `.gnmap`, `.xml`) at once, so
+  you rarely need to choose only one up front.
+
+---
+
+## 19. hping3
+
+### `hping3`
+- **What it does:** Crafts and sends custom TCP/UDP/ICMP packets with fine control over flags, sequence
+  numbers, payload, and timing - useful for testing exactly how a firewall or IDS reacts to specific
+  traffic patterns, not just whether a port is open.
+- **Use case:** Verifying your **own** firewall/IDS rule behavior in a lab - for example, confirming that
+  a SYN-flood protection rule actually triggers, or that a specific crafted packet is dropped as expected.
+  Never point this at a system you don't own or aren't explicitly authorized to load-test; the examples
+  below assume a lab target under your control.
+- **Example (single crafted SYN packet to a port):** `hping3 -S -p 80 -c 1 10.0.0.15`
+- **Explain:** `-S` sets the SYN flag, `-p 80` targets port 80, `-c 1` sends exactly one packet - useful
+  for watching a single crafted probe appear in `tcpdump` or an IDS alert log.
+- **Example (SYN flood TEST against your own lab host/firewall):** `sudo hping3 -S -p 80 --flood --rand-source 10.0.0.15`
+- **Explain:** `--flood` sends as fast as possible (no reply waiting), `--rand-source` spoofs a random
+  source IP per packet. This is explicitly a **test of your own firewall/IDS rate-limiting response in a
+  lab** - it is the same primitive technique used in real SYN-flood DoS attacks, so run it only against
+  infrastructure you own, and stop the moment the test has told you what you needed to know.
+
+---
+
+## 20. Web fuzzing deep dive
+
+The directory brute-forcing covered elsewhere on this site checks a fixed wordlist of *known* paths one at
+a time against a single position in the URL. Fuzzing generalizes that: any part of a request (a path
+segment, a query parameter name or value, a header, a POST body field) can be replaced with wordlist
+entries, and the tool is built to filter/sort results by response size, status code, or word count so the
+one interesting response stands out from thousands of uniform ones.
+
+### `ffuf` - directory fuzzing
+- **What it does:** A fast Go-based fuzzer that substitutes a `FUZZ` keyword anywhere in a request with
+  each line of a wordlist.
+- **Use case:** Discover hidden directories/files on a web app, filtering out the noise of a custom 404
+  page that returns HTTP 200.
+- **Example:** `ffuf -w /usr/share/wordlists/dirb/common.txt -u https://10.0.0.15/FUZZ -fc 404`
+- **Explain:** `-w` wordlist, `-u` target URL with `FUZZ` marking the substitution point, `-fc 404` filters
+  out (hides) responses with status code 404 so only real hits are shown.
+
+### `ffuf` - parameter fuzzing
+- **What it does:** Same engine, pointed at a query parameter's name or value instead of a path.
+- **Use case:** Find hidden/undocumented GET parameters a backend quietly honors (debug flags, admin
+  toggles, IDOR-prone IDs) that aren't visible anywhere in the app's normal UI.
+- **Example:** `ffuf -w /usr/share/wordlists/seclists/Discovery/Web-Content/burp-parameter-names.txt -u 'https://10.0.0.15/profile?FUZZ=1' -fs 4120`
+- **Explain:** `-fs 4120` filters out responses of exactly 4120 bytes (the app's normal/baseline response
+  size), so only requests that change the page in some way are left - a parameter that the app actually
+  reads usually changes the output size even slightly.
+
+### `wfuzz` (mention)
+- **What it does:** An older, Python-based fuzzer with the same core idea as `ffuf` (a `FUZZ` placeholder
+  plus filtering), somewhat slower but still common in older write-ups and some CTF solutions.
+- **Example:** `wfuzz -w common.txt --hc 404 https://10.0.0.15/FUZZ`
+- **Explain:** `--hc 404` ("hide code") is `wfuzz`'s equivalent of `ffuf`'s `-fc` - most practitioners now
+  default to `ffuf` for speed, but `wfuzz`'s syntax is worth recognizing when you see it in someone else's
+  notes.
+
+---
+
+## 21. Certificate and TLS deep inspection
+
+Section 12 already covers checking a live server's certificate with `openssl s_client` and a deeper
+automated audit with `testssl.sh` - this section adds reading a certificate's fields directly and a quick
+expiry check.
+
+### `openssl x509 -text` - read every field of a certificate
+- **What it does:** Pretty-prints the full contents of a certificate (subject, issuer, validity dates,
+  Subject Alternative Names, public key, extensions) in human-readable form.
+- **Use case:** You already have a cert file (exported from a browser, pulled by `openssl s_client`, or
+  found on disk) and need to see every field, not just the summary `-subject -issuer -dates` give.
+- **Example:** `openssl x509 -in cert.pem -noout -text`
+- **Explain:** `-in cert.pem` the certificate file, `-noout` suppresses printing the raw base64 block,
+  `-text` prints the decoded fields. Look under `X509v3 Subject Alternative Name` for every hostname the
+  cert actually covers - a mismatch between the SAN list and the hostname in use is a common finding.
+
+### Checking certificate expiry from the command line
+- **Example (from a file):** `openssl x509 -in cert.pem -noout -enddate`
+- **Example (directly from a live server, no file needed):** `echo | openssl s_client -connect example.com:443 -servername example.com 2>/dev/null | openssl x509 -noout -enddate`
+- **Explain:** `-enddate` prints only the `notAfter` field (e.g. `notAfter=Mar 1 12:00:00 2027 GMT`). The
+  live-server version pipes `s_client`'s output straight into `x509`, so you never have to manually save
+  the certificate to disk just to check when it expires.
+
+### More automated alternatives
+- **sslyze / testssl.sh:** both run a full protocol/cipher/vulnerability sweep in one command instead of
+  checking fields one at a time by hand - `testssl.sh` is already covered in section 12; `sslyze` is a
+  faster, Python-based alternative with similar coverage (`sslyze example.com:443`). Reach for one of
+  these once a finding needs to cite every supported protocol/cipher, not just a single certificate's
+  fields.
+
+---
+
+## 22. SNMP/LDAP/SMB protocol-specific scanning
+
+From network-tools' cross-platform, "what's reachable" angle, Nmap's protocol-specific NSE scripts are a
+fast first check on these three protocols before reaching for the deeper Linux-side enumeration tools
+(`enum4linux-ng`, `ldapsearch`, `snmpwalk`) covered in depth elsewhere on this site.
+
+### Quick first checks with Nmap
+
+| Command | What it checks |
+|---------|-----------------|
+| `nmap -p 445 --script smb-enum-shares,smb-os-discovery 10.0.0.15` | SMB shares and OS/version info, no separate SMB client needed |
+| `nmap -p 389 --script ldap-search 10.0.0.15` | Performs an LDAP search (anonymous bind if allowed) and dumps results |
+| `nmap -p 161 --script snmp-info -sU 10.0.0.15` | Pulls basic SNMP system info if a community string (often `public`) works |
+
+- **Explain:** These are deliberately quick triage checks - "is this worth a deeper look?" - not a
+  replacement for the protocol-specific tools. If `smb-enum-shares` shows shares, follow up with
+  `enum4linux-ng` for a full enumeration; if `ldap-search` succeeds, move to `ldapsearch` for structured
+  queries; if `snmp-info` responds, `snmpwalk` walks the full MIB tree. The Nmap scripts tell you *where*
+  to spend enumeration time; the dedicated tools do the actual deep dive.

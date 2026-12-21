@@ -267,3 +267,16 @@ exploit traffic reach your real network.
 - **Example:** `VBoxManage modifyvm "Attacker-Kali" --nested-hw-virt on`
 - **Explain:** Requires a host CPU that supports nested virtualization extensions (most modern Intel
   VT-x/AMD-V CPUs do) and the VM must be powered off to change this setting.
+
+---
+
+## 12. Accessing a VirtualBox VM over SSH
+
+### Host-only IP, or NAT port forwarding
+- **What it does:** Reaches the guest directly on a Host-only network, or via a forwarded port when
+  the VM is on NAT instead.
+- **Example:** Host-only: `ssh user@192.168.56.10`. NAT with a forwarded port:
+  `VBoxManage modifyvm "Victim" --natpf1 "ssh,tcp,127.0.0.1,2222,,22"` then
+  `ssh -p 2222 user@127.0.0.1`
+- **Explain:** See [ssh-remote-access.md](ssh-remote-access.md) for the full setup, including
+  installing an SSH server on the guest and key-based login.

@@ -233,3 +233,14 @@ Interface used below: **PowerShell** (`powershell.exe`, run as Administrator). H
 - **Example:** `Set-VMProcessor -VMName "Victim-Win10" -Count 2`
 - **Explain:** More vCPUs speed up the guest but take cores away from the host and other VMs. Keep
   this modest on a laptop-class home lab host running several VMs at once.
+
+---
+
+## 12. Accessing a Hyper-V VM over SSH
+
+### Finding the VM's IP and connecting
+- **What it does:** Gets the guest's IP on an Internal/Private switch, then connects to it directly.
+- **Example:** Inside the guest: `ip a` (Linux) or `ipconfig` (Windows), then from the host:
+  `ssh user@<ip>`
+- **Explain:** See [ssh-remote-access.md](ssh-remote-access.md) for installing/enabling an SSH
+  server on the guest and the full set of connection, key, and hardening details.

@@ -198,3 +198,13 @@ Tools used below: **VMware Workstation Pro/Player** (GUI + `vmrun` CLI), **VMwar
   `vhv.enable = "TRUE"`
 - **Explain:** The VM's own CPU must also expose virtualization extensions to its guest, which this
   setting enables; the physical host CPU still needs VT-x/AMD-V support regardless.
+
+---
+
+## 10. Accessing a VMware VM over SSH
+
+### Host-only / Custom network IP
+- **What it does:** Reaches the guest directly over a Host-only or isolated Custom `vmnet`.
+- **Example:** Inside the guest: `ip a` or `ipconfig`, then from the host: `ssh user@192.168.x.x`
+- **Explain:** See [ssh-remote-access.md](ssh-remote-access.md) for installing/enabling an SSH
+  server on the guest and the full set of connection, key, and hardening details.

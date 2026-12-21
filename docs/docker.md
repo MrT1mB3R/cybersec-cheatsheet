@@ -225,3 +225,15 @@ Commands below assume Docker Desktop or Docker Engine is already installed.
 - **Example:** `docker volume prune`
 - **Explain:** Run this after `docker system prune` if a lab database or app stored data in a named
   volume you no longer need.
+
+---
+
+## 10. Accessing a container over SSH (or why you usually shouldn't)
+
+### Prefer `docker exec`, but here's the pattern if a lab needs SSH
+- **What it does:** `docker exec -it <container> bash` gets you a shell with no SSH server, keys,
+  or exposed port needed - the right tool for almost every case.
+- **Example:** `docker exec -it labapp bash`, or if a lab specifically requires SSH-to-container:
+  install `openssh-server` in the image, expose the port, then `ssh -p 2222 user@127.0.0.1`
+- **Explain:** See [ssh-remote-access.md](ssh-remote-access.md) for the full SSH-to-container
+  pattern and when it's actually warranted.

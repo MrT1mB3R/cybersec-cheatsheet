@@ -433,3 +433,102 @@ WMI (Windows Management Instrumentation) is the management/query layer behind ma
 - Map each finding to a fix: *"Remove the unquoted service path, quote the path, and restrict folder
   write permissions."*
 - Rate severity with a standard (CVSS) and say how you confirmed it.
+
+---
+
+## 15. RDP and WinRM reconnaissance and abuse awareness
+
+### Checking both RDP and WinRM in one pass
+- **What it does:** Tests whether the two most common remote-administration protocols are reachable on a target, in a single script.
+- **Use case:** Early in lateral-movement planning, before deciding whether to pursue RDP (interactive) or WinRM (scriptable) access.
+- **Example:** `'3389','5985','5986' | ForEach-Object { Test-NetConnection -ComputerName 10.0.0.20 -Port $_ } | Select-Object ComputerName, RemotePort, TcpTestSucceeded`
+- **Explain:** Looping over ports in one command gives a quick side-by-side view of what's open, instead of three separate manual checks (see also the individual port checks in Section 7 and Section 11).
+
+### `mstsc` (Remote Desktop Connection client) - basics
+- **What it does:** Launches the built-in graphical RDP client to open an interactive desktop session.
+- **Use case:** Once RDP is confirmed reachable (and you have valid credentials in scope), use it to validate access and see what it grants.
+- **Example:** `mstsc /v:10.0.0.20`
+- **Explain:** `/v:` specifies the target. Add `/admin` to request the console session, or `/multimon` for multi-monitor. RDP logons are logged on the target as Event ID 4624 with Logon Type 10 - see the [blue team guide](windows-blue-team.md).
+
+### `Enter-PSSession` with valid credentials (WinRM abuse awareness)
+- **What it does:** Opens an interactive PowerShell session on a remote host over WinRM, authenticating with a supplied credential.
+- **Use case:** Demonstrating that captured or discovered credentials grant remote code execution, once WinRM reachability is confirmed.
+- **Example:** `Enter-PSSession -ComputerName WS01 -Credential (Get-Credential lab\labadmin)`
+- **Explain:** Requires the account to be a local admin (or explicitly granted WinRM access) on the target by default. Every session is logged - see Section 7 and the blue team guide's event-ID table.
+
+### Network Level Authentication (NLA) - concept
+- **What it does:** NLA requires a user to authenticate *before* a full RDP session is established, rather than presenting the login screen to anyone who connects first.
+- **Use case:** Understanding NLA matters when assessing RDP exposure - a host without NLA lets an unauthenticated connection reach the logon screen (and any pre-auth vulnerabilities in it), while NLA cuts that off earlier.
+- **Explain:** This is a defensive control, not an attacker tool - check its state the same way the [blue team guide](windows-blue-team.md) does, and report RDP endpoints where it's disabled.
+
+---
+
+## 16. Kerberos attack awareness (CONCEPTUAL ONLY)
+
+### Kerberoasting - concept
+- **What it does (concept):** Any authenticated domain user can request a Kerberos service ticket for any account with a Service Principal Name (SPN) - that's normal Kerberos behavior. The ticket is encrypted with the service account's password hash. An attacker requests tickets for every SPN account, takes them offline, and tries to crack the password hash without ever touching the domain controller again.
+- **Use case:** Service accounts are a favorite target because they're often created once, given a long/complex-looking name, and then forgotten - with a password that's never rotated and sometimes weaker than it looks.
+- **Explain:** This cheat sheet does not include a ticket-request/crack command - see [exploitation-frameworks.md](exploitation-frameworks.md) for the actual tool invocations under an authorized engagement. The read-only SPN listing in Section 6 (`Get-ADUser -Filter {ServicePrincipalName -ne "$null"}`) is as far as this guide goes without a dedicated Kerberos-attack tool.
+
+### AS-REP Roasting - concept
+- **What it does (concept):** Targets accounts that have "Do not require Kerberos preauthentication" enabled. For those accounts, anyone can request an authentication response without proving they know the password first, and that response is encrypted with the account's password hash - crackable offline, just like Kerberoasting.
+- **Use case:** Rare but highly effective when found, because the account itself doesn't need to be compromised first - just discovered.
+- **Explain:** Report any account with preauthentication disabled (`Get-ADUser -Filter {DoesNotRequirePreAuth -eq $true} -Properties DoesNotRequirePreAuth` is a safe, read-only way to find them) as a finding on its own, even before attempting to roast it. Actual ticket capture belongs in [exploitation-frameworks.md](exploitation-frameworks.md), under scope.
+
+### `klist` - listing cached Kerberos tickets (read-only diagnostic)
+- **What it does:** Lists the Kerberos tickets currently cached in your own logon session.
+- **Use case:** A legitimate, everyday diagnostic - confirming which service tickets you already hold, or troubleshooting a Kerberos authentication failure. Not an attack tool by itself.
+- **Example:** `klist`
+- **Explain:** Shows ticket-granting tickets (TGTs) and service tickets with their encryption type and expiry. Attackers and admins both run this; it's the *requesting* of new tickets for cracking (Kerberoasting/AS-REP Roasting above) that is the actual technique, not viewing what you already have.
+
+---
+
+## 17. DCSync concept (CONCEPTUAL ONLY)
+
+### DCSync - concept
+- **What it does (concept):** DCSync abuses the legitimate Active Directory replication protocol. An account holding specific replication rights (`Replicating Directory Changes` and `Replicating Directory Changes All`) can ask a domain controller to "replicate" - i.e. hand over - any account's password hash, including `krbtgt`, without ever touching the DC's disk or running code on it.
+- **Use case:** It is one of the most critical findings in an AD assessment because it requires no malware, no code execution on the DC, and is very hard to distinguish from normal domain-controller-to-domain-controller replication traffic.
+- **Explain:** Obtaining the `krbtgt` hash via DCSync enables a Golden Ticket, meaning near-total, long-lived domain compromise. This cheat sheet does not include a run command for this - DCSync rights are exercised through dedicated, explicitly authorized tooling under its own rules of engagement (see [exploitation-frameworks.md](exploitation-frameworks.md), in scope). For detection, see the [blue team guide](windows-blue-team.md) and watch for Event ID 4662 (an operation performed on an object) carrying the replication-right GUIDs, alongside DC-to-DC traffic outside normal replication schedules.
+
+---
+
+## 18. Group Policy and LAPS enumeration
+
+### `gpresult /r`
+- **What it does:** Shows a summary of Group Policy Objects (GPOs) applied to the current computer and user, plus the security groups used to evaluate them.
+- **Use case:** Fast way to see what policy restrictions (or gaps) apply without needing RSAT or domain admin rights.
+- **Example:** `gpresult /r`
+- **Explain:** Compare the applied GPOs against what you'd expect for this machine's OU - a workstation missing expected hardening GPOs, or unexpectedly receiving a privileged GPO, is worth noting.
+
+### `Get-GPResultantSetOfPolicy` (detailed RSoP report)
+- **What it does:** Generates a full Resultant Set of Policy (RSoP) report as an HTML file, covering every policy setting applied, not just the summary `gpresult /r` gives.
+- **Use case:** Digging into *which* specific GPO set a setting you care about (e.g. a password policy or a Restricted Groups rule) when `gpresult /r` isn't detailed enough.
+- **Example:** `Get-GPResultantSetOfPolicy -ReportType Html -Path C:\Users\Public\rsop.html`
+- **Explain:** Requires the GroupPolicy module (part of RSAT). Open the HTML report in a browser; it's organized by policy category and shows the winning GPO for each setting - useful for explaining *why* a setting is what it is.
+
+### LAPS concept - what it is and why it matters for recon
+- **What it does (concept):** Local Administrator Password Solution (LAPS) randomizes and rotates each domain-joined machine's local Administrator password, storing it as a confidential attribute on the computer object in AD, readable only by accounts explicitly delegated that right.
+- **Use case:** Checking whether LAPS is deployed - and whether it's deployed *everywhere* - is standard AD recon, because its absence (or partial rollout) means a shared local admin password is likely reused across many machines, turning one compromised workstation into a fleet-wide pivot.
+- **Explain:** A simple presence check is read-only: `Get-ADComputer -Filter * -Properties ms-Mcs-AdmPwdExpirationTime | Where-Object { $_.'ms-Mcs-AdmPwdExpirationTime' -eq $null }` lists computers with no legacy-LAPS password attribute set (Windows LAPS uses `msLAPS-PasswordExpirationTime` instead - check both in mixed estates). Report machines missing LAPS coverage; do not attempt to read anyone else's LAPS passwords outside your own authorized access.
+
+---
+
+## 19. SMB/share deep enumeration
+
+### `Get-SmbShare -Special $false`
+- **What it does:** Lists only the non-default (non-administrative) SMB shares on a host - filtering out `C$`, `ADMIN$`, `IPC$` and similar built-ins.
+- **Use case:** Cuts straight to the shares someone actually created on purpose, which is where interesting or misconfigured data tends to live.
+- **Example:** `Get-SmbShare -Special $false | Select-Object Name, Path, Description`
+- **Explain:** `-Special $false` excludes shares Windows creates automatically. Follow up with `Get-SmbShareAccess -Name <share>` to see which security principals have what access on each one.
+
+### `net view \\target` (classic share listing)
+- **What it does:** Lists the shares a remote host is advertising, using the older `net` command - works even on very old systems or when PowerShell remoting cmdlets aren't available.
+- **Use case:** Quick first look at a newly discovered host before deciding whether it's worth deeper enumeration.
+- **Example:** `net view \\10.0.0.15`
+- **Explain:** Only shows shares the target allows to be enumerated anonymously or with your current credentials - a host can still have hidden (`$`-suffixed) or access-restricted shares that won't appear here.
+
+### Hunting for interesting shares across many hosts
+- **What it does:** Combines share listing with a permission-aware filter, to find shares worth manually reviewing instead of checking every host one by one.
+- **Use case:** On a network with dozens or hundreds of hosts, manually browsing every share doesn't scale - look for permissions that stand out first.
+- **Example:** `Get-SmbShare -Special $false | Where-Object { (Get-SmbShareAccess -Name $_.Name) | Where-Object { $_.AccountName -match 'Everyone|Authenticated Users' -and $_.AccessRight -eq 'Full' } }`
+- **Explain:** Flags shares where `Everyone` or `Authenticated Users` has `Full` control - a common and serious misconfiguration. Once you find a promising share, use `findstr /si password` (Section 5) or manual browsing to look for credentials or sensitive data; don't exfiltrate anything outside your approved scope.

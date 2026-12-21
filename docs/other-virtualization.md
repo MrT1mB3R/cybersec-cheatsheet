@@ -136,3 +136,14 @@ understanding before you rely on it.
   (no physical uplink) to create an internal-only `vmbr1`, then attach lab VMs to it.
 - **Explain:** A bridge with no physical NIC attached behaves like VMware's Host-only network or
   an isolated vSwitch on ESXi — traffic stays contained among VMs/containers on that bridge.
+
+---
+
+## 4. SSH into WSL2 / QEMU-KVM / Proxmox guests
+
+### One line per platform
+- **What it does:** WSL2: `ssh user@localhost` from the Windows host, given its NAT'd networking
+  quirks. QEMU/KVM: `ssh user@<guest-ip>` on an isolated libvirt network. Proxmox: `ssh user@<guest-ip>`
+  on a guest attached to an internal-only bridge like `vmbr1`.
+- **Explain:** See [ssh-remote-access.md](ssh-remote-access.md) for the full setup and the WSL2
+  networking caveat in detail.

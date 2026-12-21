@@ -402,3 +402,110 @@ RHEL/Fedora differences (`/var/log/secure`, journald).
    ```
    - `mkdir -p` makes the folder; `$(date +%F)` puts today's date in the file name.
    - Copy the `.tgz` off the box and hash it with `sha256sum`.
+
+---
+
+## 13. Intrusion detection basics
+
+> This section is conceptual, to let a beginner recognize and read these tools when they encounter
+> them — not a full deployment or rule-writing guide.
+
+### What a network IDS does, conceptually (Suricata / Snort)
+- **What it does:** A network intrusion detection system (NIDS) like Suricata or Snort sits somewhere it can see network traffic — typically on a SPAN/mirror port on a switch, a network tap, or inline on a gateway — and compares that traffic against a set of rules (signatures) describing known-bad patterns. When traffic matches a rule, it generates an alert (IDS mode) or, if deployed inline, can drop the packet (IPS mode).
+- **Use case:** Catching known attack patterns — exploit payloads, scanning behavior, malware command-and-control traffic, policy violations (e.g. plaintext Telnet) — as they cross the wire, independent of what any single host's own logs show.
+- **Example (checking Suricata is running and alerting):** `sudo systemctl status suricata` and `sudo tail -f /var/log/suricata/fast.log`
+- **Explain:** `fast.log` is Suricata's simple one-line-per-alert log; `eve.json` (in the same directory) holds the same alerts as structured JSON, which is what you'd feed into a SIEM.
+
+### Reading a sample rule format (not a full ruleset)
+- **What it does:** Both Suricata and Snort use the same core rule syntax. A single rule describes one pattern to match and what to do about it.
+- **Use case:** Being able to read one rule line by line is enough to understand what any given alert actually detected, even without writing your own rules.
+- **Example:**
+  ```
+  alert tcp any any -> $HOME_NET 22 (msg:"SSH brute force attempt"; flow:to_server; threshold:type threshold, track by_src, count 5, seconds 60; sid:1000001; rev:1;)
+  ```
+- **Explain, piece by piece:**
+  - `alert` — the action: generate an alert (an IPS rule might use `drop` instead).
+  - `tcp any any -> $HOME_NET 22` — the traffic to match: TCP, from any address/port, to the protected network (`$HOME_NET`, defined elsewhere in the config) on port 22 (SSH).
+  - `msg:"..."` — the human-readable description shown in the alert.
+  - `threshold:...` — fires only after 5 matches from the same source within 60 seconds, so a single connection attempt doesn't trigger noise.
+  - `sid:1000001; rev:1;` — a unique rule ID and revision number, required on every rule.
+
+---
+
+## 14. osquery concept
+
+### What osquery is, and one example query
+- **What it does:** osquery exposes a running system's state — processes, open sockets, installed packages, scheduled tasks, logged-in users, and much more — as queryable SQL tables, instead of you having to remember a different command and output format for each kind of state.
+- **Use case:** Especially valuable for fleet-wide triage: the same SQL query can run against one laptop or against thousands of enrolled hosts through a fleet manager (e.g. Fleet, osquery's own `osqueryd` with a TLS/remote config), giving a consistent, structured answer across the whole estate instead of SSHing into each box individually.
+- **Example:** `osqueryi "SELECT pid, port, address, protocol FROM listening_ports;"`
+- **Explain:** `osqueryi` is the interactive shell (good for ad hoc checks on one box); `osqueryd` is the long-running daemon used for fleet deployment and scheduled queries. The `listening_ports` table answers the same question as `ss -tulpn`, but as structured rows you can filter, join against other tables (like `processes`), or ship off-box for aggregation.
+
+---
+
+## 15. PAM hardening
+
+### `pam_faillock` lockout concept
+- **What it does:** `pam_faillock` is a PAM module that tracks consecutive failed authentication attempts per user and temporarily locks the account out after a configured threshold, independent of any network-level tool.
+- **Use case:** A complement to `fail2ban`: `fail2ban` blocks an **IP address** after too many failures (useful against a remote brute-forcer), while `pam_faillock` locks the **account** itself regardless of source IP or which service (SSH, console login, `su`) the attempt came through — covering local and distributed brute-force attempts that `fail2ban`'s IP-based view would miss.
+- **Example (checking current config):** `sudo grep -r "pam_faillock" /etc/pam.d/`
+- **Explain:** PAM (Pluggable Authentication Modules) configuration files live in `/etc/pam.d/`, one file per service (e.g. `/etc/pam.d/sshd`, `/etc/pam.d/system-auth` or `/etc/pam.d/common-auth` depending on distro). A typical hardening change adds `pam_faillock` lines with `deny=5 unlock_time=900` (lock after 5 failures, auto-unlock after 900 seconds) to the relevant file — review distro-specific documentation before editing, since getting PAM config wrong can lock out all logins, including your own.
+
+---
+
+## 16. Centralized logging
+
+### rsyslog forwarding basics
+- **What it does:** `rsyslog` (the syslog daemon on most Linux distros) can be configured to forward log messages to a remote syslog server in addition to, or instead of, writing them only locally.
+- **Use case:** Local logs can be tampered with or deleted outright by an attacker who gains root — once that happens, the local copy of `/var/log/auth.log` or the journal is no longer trustworthy evidence. Forwarding a copy to a remote, access-controlled log server as events happen means an attacker would need to compromise that second system too in order to erase the trail.
+- **Example (minimal forwarding rule):** `echo "*.* @@logserver.internal:514" | sudo tee -a /etc/rsyslog.d/50-forward.conf && sudo systemctl restart rsyslog`
+- **Explain:** `*.*` matches all facilities and severities. A single `@` prefix sends over UDP; `@@` (as used here) sends over TCP, which is more reliable for a security-relevant log stream. `514` is the conventional syslog port — confirm the actual port and whether TLS is expected on your receiving log server before using this in production.
+
+---
+
+## 17. YARA basics
+
+### What YARA is
+- **What it does:** YARA is a pattern-matching tool built specifically for identifying and classifying files — most often malware — by writing rules that describe characteristics of a file (text strings, byte sequences, file size, combinations of conditions) rather than relying on a single hash.
+- **Use case:** A hash match only catches a file you've seen byte-for-byte before; a YARA rule can catch an entire malware family or a reused technique even across variants with different hashes, which is why threat-intel feeds and EDR products ship YARA rules alongside IOC hash lists.
+
+### A tiny example rule, explained line by line
+- **Example:**
+  ```
+  rule Suspicious_Base64_Shell
+  {
+      strings:
+          $a = "bash -i >& /dev/tcp"
+          $b = { 2F 62 69 6E 2F 73 68 }
+      condition:
+          any of them
+  }
+  ```
+- **Explain, piece by piece:**
+  - `rule Suspicious_Base64_Shell` — names the rule; this name is what shows up when it matches.
+  - `strings:` — begins the list of patterns to look for.
+  - `$a = "..."` — a plain text string pattern (here, the reverse-shell one-liner from the red-team reference's shells section).
+  - `$b = { 2F 62 69 6E 2F 73 68 }` — a raw hex byte pattern (this particular sequence decodes to the ASCII text `/bin/sh`), useful for matching binary content that isn't a clean text string.
+  - `condition:` — the logic that decides whether the rule matches.
+  - `any of them` — matches if either `$a` or `$b` is found anywhere in the scanned file; conditions can be far more elaborate (counts, offsets, boolean combinations, file size checks).
+
+### Running YARA from the command line
+- **Example:** `yara suspicious.yar /tmp/suspect.bin`
+- **Explain:** The first argument is the rule file, the second is the file (or directory, with `-r` for recursive) to scan. YARA prints the matching rule name followed by the file path for each hit; no output means no rule matched.
+
+---
+
+## 18. Kubernetes and container blue-team awareness (brief)
+
+> This is a short pointer for when an in-scope environment includes containers or a Kubernetes
+> cluster — it complements the equivalent brief red-team Kubernetes awareness notes in
+> `linux-red-team.md`, not a full container security guide.
+
+### Checking for privileged pods
+- **What it does:** Queries the Kubernetes API for pods running with `privileged: true` in their security context — a setting that gives the container most of the same access to the host as a process running directly on it.
+- **Use case:** A privileged pod (or one with a sensitive `hostPath` mount) is one of the most common ways a single compromised container turns into full node or cluster compromise. Auditing for these should be a routine part of hardening any cluster you are responsible for defending.
+- **Example:** `kubectl get pods -A -o jsonpath='{range .items[*]}{.metadata.name}{"\t"}{.spec.containers[*].securityContext.privileged}{"\n"}{end}'`
+- **Explain:** `-A` checks every namespace. The `jsonpath` expression walks each pod's containers and prints the pod name alongside each container's `privileged` flag, so you can scan the output for `true` without reading full pod specs one at a time.
+
+### Why `--privileged` and `hostPath` mounts are risks to audit
+- **What it does (conceptually):** `--privileged` (or the equivalent `securityContext.privileged: true`) disables most of the container isolation a container runtime normally provides, including most capability restrictions and device access controls. A `hostPath` volume mount gives a container direct read/write access to a path on the underlying node's filesystem.
+- **Use case:** Either setting, on its own, can let a compromised container escape to the host — a privileged container can typically access host devices and kernel interfaces directly, while a writable `hostPath` mount of something like `/` or `/etc` lets a container modify the host filesystem it's supposed to be isolated from. Neither should be present without a specific, documented operational reason, and both are standard checks in a cluster hardening review.

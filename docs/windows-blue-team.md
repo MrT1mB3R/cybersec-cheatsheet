@@ -366,3 +366,113 @@ Native PowerShell can log far more than the default — enabling these two setti
 - **What it does:** Legacy command-line equivalent, useful on servers or when the BitLocker PowerShell module isn't loaded.
 - **Example:** `manage-bde -status C:`
 - **Explain:** Shows the same protection status plus the key protector types in use (TPM, TPM+PIN, recovery password). Confirm a recovery key is escrowed (AD or Azure AD) before relying on BitLocker in an incident — without an escrowed key, a locked drive can become unrecoverable.
+
+---
+
+## 13. RDP and WinRM hardening
+
+### Enforcing NLA
+- **What it does:** Checks and sets whether RDP requires Network Level Authentication before a session is established.
+- **Use case:** NLA is the single highest-value RDP hardening setting — check it on every host that accepts RDP, and fix any that don't enforce it.
+- **Example:** `Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp' -Name UserAuthentication -Value 1`
+- **Explain:** Setting `UserAuthentication` to `1` requires NLA (see the read-only check for this same value in Section 7). Changing this registry value directly works but doesn't survive a GPO refresh if Group Policy manages RDP settings elsewhere — prefer `Computer Configuration > Administrative Templates > Windows Components > Remote Desktop Services > Remote Desktop Session Host > Security > Require user authentication for remote connections` in production, and use the direct edit only for a one-off lab/test box.
+
+### Restricting WinRM to specific hosts
+- **What it does:** `TrustedHosts` controls which remote hosts a *client* machine is allowed to connect to over WinRM without Kerberos mutual authentication (relevant mainly in workgroup/non-domain scenarios).
+- **Use case:** Understanding the caveat here matters because `TrustedHosts` is a client-side setting, not a server-side access control — it does not restrict who can connect *to* this machine's WinRM listener.
+- **Example:** `Set-Item WSMan:\localhost\Client\TrustedHosts -Value "WS01,WS02" -Force`
+- **Explain:** On a domain, Kerberos already provides mutual authentication for WinRM and `TrustedHosts` is rarely needed there. Restricting *inbound* WinRM access instead means Windows Firewall rules scoped to specific source IPs, and/or `Set-Item WSMan:\localhost\Service\IPv4Filter` to limit which addresses the listener accepts connections from.
+
+### Disabling WinRM if unused
+- **What it does:** Stops the WinRM service and removes its listener, closing ports 5985/5986.
+- **Use case:** If a host has no legitimate need for PowerShell remoting (common on workstations, less so on servers), disabling it removes an entire lateral-movement avenue (see the [red team guide's WinRM section](windows-red-team.md)).
+- **Example:** `Disable-PSRemoting -Force` then `Stop-Service WinRM; Set-Service WinRM -StartupType Disabled`
+- **Explain:** `Disable-PSRemoting -Force` removes the listener and tightens remote-access permissions; stopping and disabling the service closes it fully. Confirm nothing in your environment (management tooling, monitoring agents) depends on WinRM before disabling it fleet-wide.
+
+---
+
+## 14. LAPS deployment awareness
+
+### What LAPS fixes
+- **What it does (concept):** LAPS (Local Administrator Password Solution) gives every domain-joined machine its own randomized, automatically rotated local Administrator password, stored confidentially in Active Directory.
+- **Use case:** Without it, organizations commonly image every machine with the same local admin password — meaning one compromised workstation's local admin credential works everywhere, a classic lateral-movement enabler (see the [red team guide](windows-red-team.md)'s LAPS recon section).
+- **Explain:** Both the original "legacy" LAPS and the newer Windows LAPS (built into Windows 11/Server 2022+) work this way; Windows LAPS additionally supports Azure AD-joined devices and can also rotate a managed account's password.
+
+### Checking if LAPS is deployed (concept)
+- **What it does (concept):** `Get-AdmPwdPassword` (legacy LAPS cmdlet, from the LAPS PowerShell module) reads the current LAPS-managed local admin password for a computer object — but only for accounts explicitly delegated read access to that attribute.
+- **Use case:** Confirming LAPS coverage is a hardening check: run it, if you hold legitimate delegated rights, against a sample of machines to confirm passwords are actually rotating, not just that the module is installed.
+- **Example:** `Get-AdmPwdPassword -ComputerName WS01` (legacy) or `Get-LapsADPassword -Identity WS01 -AsPlainText` (Windows LAPS)
+- **Explain:** A successful result with a recent `ExpirationTimestamp` confirms LAPS is actively managing that machine. Treat the returned password itself as sensitive — don't paste it into notes or tickets in plaintext.
+
+---
+
+## 15. Windows Event Forwarding (WEF) basics
+
+### What WEF is and why it matters at scale
+- **What it does:** WEF lets Windows hosts (sources) forward selected event log entries to a central collector host, using the built-in Windows Event Collector service — no third-party agent required.
+- **Use case:** Gives small teams or budget-constrained environments a way to centralize logs (failed logons, process creation, PowerShell script blocks) from many machines into one place to search, without buying a full SIEM or installing an agent on every endpoint.
+- **Explain:** WEF is not a SIEM replacement — it centralizes raw events, but you still need something (even just `Get-WinEvent` against the collector, or a lightweight log tool) to search and alert on them. It's a strong first step before investing in a full agent-based solution.
+
+### `wecutil` basics
+- **What it does:** Command-line management of Windows Event Collector subscriptions — the configuration that tells source machines what to forward and where.
+- **Use case:** Setting up or troubleshooting a WEF deployment from the collector side.
+- **Example:** `wecutil es` (list existing subscriptions) and `wecutil gs "Security-Events"` (show a subscription's full configuration and status)
+- **Explain:** `es` enumerates subscriptions by name; `gs` (get subscription) shows its query, delivery mode, and the list of source computers along with their last-forward status — useful for spotting a host that's stopped forwarding.
+
+### Source-side setup and where forwarded events land
+- **What it does:** On each source machine, the Windows Event Collector (`wecsvc`) and Windows Remote Management services must be running, and the machine must be a member of the collector's configured subscription (typically pushed via GPO).
+- **Example:** `winrm quickconfig` (source-side, enables the WinRM listener WEF needs) and, on the collector, `Get-WinEvent -LogName "ForwardedEvents"` to check for arrived events.
+- **Explain:** Forwarded events land in a dedicated `ForwardedEvents` log on the collector, not mixed into its own `Security` log — query that log specifically when hunting across the fleet.
+
+---
+
+## 16. Credential Guard and Defender Application Control awareness
+
+### `Get-ComputerInfo` (DeviceGuard fields)
+- **What it does:** Returns a large object of system information, including the `DeviceGuard*` fields that report Credential Guard and Virtualization-Based Security (VBS) status.
+- **Example:** `Get-ComputerInfo | Select-Object DeviceGuardSmartStatus, DeviceGuardSecurityServicesConfigured, DeviceGuardSecurityServicesRunning`
+- **Explain:** `DeviceGuardSecurityServicesRunning` containing `CredentialGuard` confirms it is actually active, not just configured. A mismatch between `...Configured` and `...Running` (configured but not running) usually means a hardware/firmware requirement (e.g. virtualization not enabled in UEFI) is blocking it.
+
+### What Credential Guard protects against
+- **What it does (concept):** Credential Guard uses Virtualization-Based Security to isolate LSASS secrets (NTLM hashes, Kerberos tickets) in a protected, hypervisor-enforced memory region that even an admin-level process on the host can't read directly.
+- **Use case:** This is why checking it's enabled is a meaningful hardening win — it directly blocks the LSASS-memory credential-dumping technique described conceptually in the [red team guide](windows-red-team.md) (Section 9), rather than just adding another detection rule for it.
+- **Explain:** Credential Guard isn't a silver bullet — it doesn't stop keylogging, phishing, or attacks that don't touch LSASS memory — but on hosts where it's genuinely running, classic LSASS-dumping tooling fails even with local admin rights, which is a strong, verifiable control to confirm during a hardening review.
+
+### Defender Application Control (WDAC) — awareness
+- **What it does (concept):** WDAC (formerly Device Guard's code-integrity policy) is an allow-list-based control that blocks any binary, script, or driver not explicitly trusted by policy from running at all — a stronger model than AppLocker's deny-list-friendly defaults.
+- **Use case:** Knowing WDAC exists matters when an unusual process-execution failure turns up during testing — it may be policy blocking the binary rather than a bug, and it explains why some LOLBin abuse (Section 8 of the [red team guide](windows-red-team.md)) fails outright on well-hardened estates.
+- **Explain:** Checking WDAC policy state: `Get-CimInstance -Namespace root\Microsoft\Windows\DeviceGuard -ClassName Win32_DeviceGuard | Select-Object CodeIntegrityPolicyEnforcementStatus`. A status of `0` means no policy is enforced; `2` means enforced (vs. `1`, audit-only — logs violations without blocking, the same enforced/audit distinction ASR rules use below).
+
+---
+
+## 17. Detecting Kerberoasting and AS-REP Roasting
+
+### Event ID 4769 with RC4 encryption as a red flag
+- **What it does:** Event 4769 logs every Kerberos service ticket request. Kerberoasting tools typically request tickets using RC4 encryption (`0x17`) even when the domain supports AES, because RC4 hashes crack dramatically faster offline.
+- **Use case:** A spike of 4769 events for many different SPN accounts from a single source, especially with RC4 encryption, is a strong Kerberoasting indicator (see the [red team guide's conceptual Kerberoasting entry](windows-red-team.md) for the attacker-side explanation).
+- **Example:** `Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4769; StartTime=(Get-Date).AddHours(-24)} | Where-Object { $_.Message -match 'Ticket Encryption Type:\s+0x17' } | Select-Object TimeCreated, Message -First 30`
+- **Explain:** `0x17` is RC4-HMAC; `0x12` is AES256 (the expected modern default). A legitimate service occasionally using RC4 for compatibility is normal in small numbers — many distinct SPNs roasted in a short window from one account is the actual signal, not a single RC4 ticket.
+
+### Detecting AS-REP Roasting via Event ID 4768
+- **What it does:** Event 4768 logs TGT requests (the initial authentication). AS-REP Roasting shows up here because the request succeeds without the usual preauthentication data.
+- **Example:** `Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4768; StartTime=(Get-Date).AddHours(-24)} | Where-Object { $_.Message -match 'Pre-Authentication Type:\s+0' -or $_.Message -match 'Ticket Encryption Type:\s+0x17' } | Select-Object TimeCreated, Message -First 30`
+- **Explain:** Combine this detection with the preventive check from the [red team guide](windows-red-team.md) (finding accounts with preauth disabled) — if your "do not require preauth" account list is empty or tightly controlled, 4768 events matching this pattern should be rare enough to investigate every time.
+
+### Baselining SPN accounts to cut false positives
+- **What it does:** Keeps a known-good list of service accounts and their expected ticket-request volume, so alerts fire only on deviation.
+- **Example:** Cross-reference `Get-ADUser -Filter {ServicePrincipalName -ne "$null"}` (also used for recon in the red team guide) against your 4769 event volume per account.
+- **Explain:** Legitimate services request tickets constantly as part of normal operation — without a baseline, 4769-based detection drowns in noise. Focus tuning effort on *new* SPN accounts or ones suddenly roasted from an unusual source host.
+
+---
+
+## 18. Attack Surface Reduction (ASR) rules
+
+### `Get-MpPreference` (ASR rule status)
+- **What it does:** Returns Defender's configuration, including which ASR rules are configured and in what mode (block, audit, warn, or disabled).
+- **Example:** `Get-MpPreference | Select-Object -ExpandProperty AttackSurfaceReductionRules_Ids` and `Get-MpPreference | Select-Object -ExpandProperty AttackSurfaceReductionRules_Actions`
+- **Explain:** The two arrays line up by index — a rule GUID in `_Ids` at position N corresponds to the action in `_Actions` at position N (`0`=Disabled, `1`=Block, `2`=Audit, `6`=Warn). Cross-reference GUIDs against Microsoft's published ASR rule list to know which rule is which.
+
+### Why ASR rules block common LOLBin abuse patterns
+- **What it does (concept):** ASR rules are pre-built behavioral blocks for specific high-risk patterns — e.g. "Block Office applications from creating child processes," "Block execution of potentially obfuscated scripts," or "Block process creations from PSExec and WMI commands."
+- **Use case:** Several ASR rules directly target the living-off-the-land abuse patterns described in the [red team guide](windows-red-team.md) (Section 8) — they don't block `certutil.exe` or `mshta.exe` from existing, but they block the specific *behaviors* attackers use them for (e.g. a child process spawned from a script host, or a signed binary making an outbound connection it doesn't normally make).
+- **Explain:** Start new rules in Audit mode (`2`) and review `Microsoft-Windows-Windows Defender/Operational` Event ID 1121 (blocked) / 1122 (audited) for a baseline period before moving to Block mode — turning on every rule in Block mode without auditing first is a common cause of break-fix tickets for legitimate admin scripts.

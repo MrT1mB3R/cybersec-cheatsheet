@@ -237,8 +237,10 @@ Shell used: **bash**. Most commands work the same on Debian/Ubuntu, RHEL/Fedora,
 ## 7. Exploit research
 
 ### Search the local Exploit-DB copy
+- **What it does:** `searchsploit` is the command-line search tool for a local, offline mirror of Exploit-DB (bundled on Kali, installable elsewhere), so you can look up known exploits without touching the internet mid-engagement.
+- **Use case:** Correlate it with version info you already gathered — an `nmap -sV` banner (e.g. `Apache httpd 2.4.49`), a Windows `systeminfo`/`wmic qfe` patch level, or a service version from `dpkg -l`/`rpm -qa` — to find a matching public exploit or PoC for that exact build.
 - **Example:** `searchsploit apache 2.4.49`
-- **Explain:** Searches exploit-db for a software name and version (Kali). Always read the exploit before running it.
+- **Explain:** Searches titles (and with `-t`, descriptions) in the local copy for the given terms. `searchsploit -m <id>` copies a matching exploit's source to the current directory, and `searchsploit -x <id>` prints it without copying. Always read the code before running it — a surprising number of entries are proof-of-concept only, and some require editing offsets or paths to match your target.
 
 ### Automated local privilege escalation enumeration (LAB)
 - **What it does:** Tools like **linPEAS** and **LinEnum** are shell scripts that automate the dozens of manual enumeration checks above (SUID, capabilities, cron, sudo rights, kernel version, writable files, credentials in config files, etc.) and colour-code the output by how likely each finding is to lead to privilege escalation.
@@ -338,6 +340,18 @@ Shell used: **bash**. Most commands work the same on Debian/Ubuntu, RHEL/Fedora,
 - **Example:** `ls -la /var/run/docker.sock 2>/dev/null && groups | grep -w docker`
 - **Explain:** The first check sees if the socket file exists and who owns/can access it; the second checks if your user is already in the `docker` group (which is equivalent to root on the host, since the Docker daemon runs as root). See `docker.md` for the actual escape commands and privileged-container checks.
 
+### Checking for an exposed Kubernetes API (if the engagement scope includes a cluster)
+- **What it does:** `kubectl get pods` lists running pods using whatever credentials are currently configured (a `kubeconfig` file, or a service-account token mounted inside a pod at `/var/run/secrets/kubernetes.io/serviceaccount/`).
+- **Use case:** If an authorized engagement's scope explicitly includes a Kubernetes cluster and you land on a host (or inside a pod) that already has a usable `kubeconfig` or mounted service-account token, this is the fastest way to confirm you have live API access before going further. Full Kubernetes attack-surface coverage belongs in a dedicated Kubernetes-focused reference, not here — this is only a pointer for what to check while enumerating a Linux host that happens to sit near a cluster.
+- **Example:** `kubectl get pods -A`
+- **Explain:** `-A` (all-namespaces) shows pods across every namespace instead of just the current context's default — useful for a first look at what the cluster is running.
+
+### Checking your own permissions with `kubectl auth can-i`
+- **What it does:** Asks the API server directly whether the credentials you are currently using are allowed to perform a given verb on a given resource.
+- **Use case:** Rather than guessing or triggering noisy "Forbidden" errors by trying actions one at a time, this tells you exactly what your current token can and cannot do — for example, whether you can create pods (which, combined with a permissive service account, is often an escalation path to node or cluster compromise).
+- **Example:** `kubectl auth can-i create pods --all-namespaces`
+- **Explain:** `can-i <verb> <resource>` returns a plain `yes` or `no`. `--all-namespaces` checks across the whole cluster rather than just the current namespace. Run `kubectl auth can-i --list` for a full table of what your identity is permitted to do.
+
 ---
 
 ## 11. Cleanup and reporting (red team ethics)
@@ -346,3 +360,56 @@ Shell used: **bash**. Most commands work the same on Debian/Ubuntu, RHEL/Fedora,
 - Note every change you made (for example a test file you created) and remove it at the end, then record that you did.
 - Record: **command, timestamp, host, output snippet, impact, fix**.
 - Example fix text: *"Remove `NOPASSWD` for `/usr/bin/vim` in sudoers; use `visudo` to edit."*
+
+---
+
+## 12. SMB and Active Directory enumeration from Linux
+
+> This section covers quick, built-in enumeration commands only. For full-featured attack tooling
+> (crackmapexec/netexec, Impacket's full suite, BloodHound collection, Kerberos abuse, etc.), see
+> `docs/exploitation-frameworks.md` — that is where the complete tool coverage lives.
+
+### enum4linux-ng basics
+- **What it does:** `enum4linux-ng` is an actively maintained rewrite of the classic `enum4linux` script. It talks SMB/RPC to a Windows or Samba host and pulls together shares, users, groups, OS version, and password policy in one run.
+- **Use case:** The standard first pass against any Windows host or domain controller discovered during network enumeration, before diving into individual tools like `smbclient` or `rpcclient` by hand.
+- **Example:** `enum4linux-ng -A 10.0.0.15`
+- **Explain:** `-A` runs all of the basic enumeration checks at once (shares, users, groups, policy, OS info). Add `-oY results.yaml` to also save machine-readable output for later correlation.
+
+### `smbclient -L` for listing shares
+- **What it does:** Lists the SMB shares a server advertises, without actually mounting or authenticating to any of them.
+- **Use case:** A fast, low-noise way to see what's exposed before deciding which shares are worth connecting to — and whether anonymous (null-session) access is even allowed.
+- **Example:** `smbclient -L //10.0.0.15/ -N`
+- **Explain:** `-L` lists shares instead of connecting to one. `-N` suppresses the password prompt and attempts a null (anonymous) session — if that succeeds and returns real share names, note it: anonymous SMB access is itself a finding.
+
+### `rpcclient` basics (`enumdomusers`)
+- **What it does:** Opens an MS-RPC session to a Windows/Samba host and lets you run interactive or scripted queries against it.
+- **Use case:** `enumdomusers` pulls the full list of domain user accounts from a domain controller — useful for building a username list for later password-spraying or brute-force testing (where that activity is explicitly in scope).
+- **Example:** `rpcclient -U "" -N 10.0.0.15 -c enumdomusers`
+- **Explain:** `-U ""` supplies an empty username, `-N` skips the password prompt (together attempting a null session), and `-c` runs the one named command non-interactively instead of dropping into the `rpcclient>` prompt.
+
+### crackmapexec / netexec (pointer only)
+- **What it does:** crackmapexec (and its actively maintained successor, netexec/`nxc`) is a swiss-army-knife tool for SMB/WinRM/LDAP enumeration, credential spraying, and command execution across many hosts at once.
+- **Use case:** Once you have even one credential (or a null session) and multiple Windows hosts in scope, it is usually faster than running `smbclient`/`rpcclient` host-by-host.
+- **Cross-reference:** Full usage, modules, and examples are covered in `docs/exploitation-frameworks.md` — this entry is only a pointer so you know the tool exists while doing basic SMB/AD enumeration from a shell.
+
+---
+
+## 13. LDAP enumeration
+
+### `ldapsearch` anonymous bind
+- **What it does:** `ldapsearch` queries an LDAP directory (Active Directory's LDAP interface included) for entries under a given search base.
+- **Use case:** Before trying to authenticate, always test whether the server accepts an **anonymous** bind — if it does, you can often pull the full directory structure (users, groups, computer objects, sometimes password policy) with no credentials at all.
+- **Example:** `ldapsearch -x -H ldap://10.0.0.15 -b "dc=corp,dc=local"`
+- **Explain:** `-x` selects simple authentication (and, without `-D`/`-w` to supply a bind DN and password, attempts an anonymous bind). `-H` gives the LDAP URI. `-b` sets the search base — the root of the directory tree to query, usually derived from the domain name (`corp.local` → `dc=corp,dc=local`).
+- **Why this matters:** Anonymous LDAP bind being allowed at all is a classic finding worth reporting on its own, even before looking at what data it exposes — production directories should require authentication for any query beyond the rootDSE.
+
+---
+
+## 14. SNMP enumeration
+
+### `snmpwalk` basic usage
+- **What it does:** Walks an SNMP agent's MIB tree and dumps every value it can read, given a community string.
+- **Use case:** Network devices, printers, and some servers still run SNMP for monitoring. A readable SNMP agent can leak system description, running processes, installed software, network interfaces, and sometimes routing tables — all without any login.
+- **Example:** `snmpwalk -v2c -c public 10.0.0.15`
+- **Explain:** `-v2c` selects SNMP version 2c (the common legacy version). `-c public` supplies the community string (SNMP's rough equivalent of a password).
+- **Why this matters:** `public` (read) and `private` (write) are the factory-default community strings for most SNMP implementations. Finding either one still active on a production device is a classic, high-impact finding — a writable `private` string in particular can sometimes be used to reconfigure the device outright.

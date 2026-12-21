@@ -28,12 +28,15 @@ theme:
 nav:
   - Home: index.md
   - Network Tools: network-tools.md
+  - SSH Remote Access: ssh-remote-access.md
   - Windows:
       - Red Team: windows-red-team.md
       - Blue Team: windows-blue-team.md
   - Linux:
       - Red Team: linux-red-team.md
       - Blue Team: linux-blue-team.md
+  - Exploitation Frameworks: exploitation-frameworks.md
+  - MITRE ATT&CK Mapping: mitre-attack-mapping.md
   - Virtualization & Labs:
       - Hyper-V: hyper-v.md
       - VirtualBox: virtualbox.md
