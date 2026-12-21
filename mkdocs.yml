@@ -30,15 +30,25 @@ theme:
 
 nav:
   - Home: index.md
-  - Network Tools: network-tools.md
-  - SSH Remote Access: ssh-remote-access.md
+  - Recon & Network:
+      - Network Tools: network-tools.md
+      - OSINT & Threat Intel: osint-threat-intel.md
+      - SSH Remote Access: ssh-remote-access.md
   - Windows:
       - Red Team: windows-red-team.md
       - Blue Team: windows-blue-team.md
   - Linux:
       - Red Team: linux-red-team.md
       - Blue Team: linux-blue-team.md
-  - Exploitation Frameworks: exploitation-frameworks.md
+  - Specialized Testing:
+      - Web App Security: web-appsec-testing.md
+      - Cloud Security: cloud-security.md
+      - Wireless Security: wireless-security.md
+      - Exploitation Frameworks: exploitation-frameworks.md
+  - Defense & Response:
+      - Digital Forensics & IR: digital-forensics.md
+      - Malware Analysis Basics: malware-analysis-basics.md
+      - SIEM & Log Analysis: siem-log-analysis.md
   - MITRE ATT&CK Mapping: mitre-attack-mapping.md
   - Virtualization & Labs:
       - Hyper-V: hyper-v.md

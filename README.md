@@ -61,12 +61,19 @@ Also:
 | File | What is inside |
 |------|----------------|
 | [network-tools.md](docs/network-tools.md) | Cross-platform networking: nmap, masscan, netcat, socat, tcpdump, tshark, DNS, VPN, TLS, fuzzing, Responder concept |
+| [osint-threat-intel.md](docs/osint-threat-intel.md) | theHarvester, Shodan, crt.sh, VirusTotal, Have I Been Pwned, recon-ng, Google dorking |
 | [ssh-remote-access.md](docs/ssh-remote-access.md) | SSH server setup, keys, connecting to every lab VM type, tunneling/pivoting, hardening |
 | [windows-red-team.md](docs/windows-red-team.md) | Windows enumeration, AD recon, Kerberos concepts, credential hygiene, PowerShell offense, LOLBins, WMI (authorized use) |
 | [windows-blue-team.md](docs/windows-blue-team.md) | Windows event logs, Sysmon, PowerShell logging, persistence hunting, BitLocker, WEF, Credential Guard, ASR |
 | [linux-red-team.md](docs/linux-red-team.md) | Linux enumeration, SUID/SGID/capabilities, sudo -l, SMB/LDAP/SNMP enum, web recon, shells, password cracking |
 | [linux-blue-team.md](docs/linux-blue-team.md) | Linux logs, auditd, SELinux/AppArmor, fail2ban, IDS basics, osquery, YARA, incident first response |
+| [web-appsec-testing.md](docs/web-appsec-testing.md) | Burp/ZAP workflow, SQLMap, XSS, API/IDOR testing, JWT, CSRF, secrets scanning (gitleaks/trufflehog) |
+| [cloud-security.md](docs/cloud-security.md) | AWS/Azure/GCP CLI enumeration, common misconfigurations, ScoutSuite/Prowler, cloud audit logs |
+| [wireless-security.md](docs/wireless-security.md) | aircrack-ng suite, WPA handshake capture/cracking, WPS, evil twin concept, wireless IDS |
 | [exploitation-frameworks.md](docs/exploitation-frameworks.md) | Metasploit, msfvenom, Impacket, CrackMapExec, Hydra, BloodHound - authorized engagement tooling |
+| [digital-forensics.md](docs/digital-forensics.md) | Chain of custody, disk/memory imaging, Volatility 3, timeline analysis, Windows/Linux artifacts |
+| [malware-analysis-basics.md](docs/malware-analysis-basics.md) | Static analysis (strings, PE headers), sandboxed dynamic analysis, automated sandboxes, YARA |
+| [siem-log-analysis.md](docs/siem-log-analysis.md) | Splunk SPL, ELK/KQL, Sigma rules, log correlation, free home-lab SIEM options |
 | [mitre-attack-mapping.md](docs/mitre-attack-mapping.md) | Every command above mapped to its real, verified MITRE ATT&CK tactic/technique ID |
 | [hyper-v.md](docs/hyper-v.md) | Microsoft Hyper-V: VM creation, virtual switches, checkpoints, nested virtualization, lab isolation |
 | [virtualbox.md](docs/virtualbox.md) | Oracle VirtualBox: VBoxManage CLI, networking modes, snapshots, cloning, OVA import/export |
